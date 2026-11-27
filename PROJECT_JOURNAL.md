@@ -40,6 +40,44 @@ Oldest first. "Tests" is the size of the passing suite at the end of the step.
 | 27 | 2026-11-27 | First steps of two §4.1 medium findings | A model target below the floor is refused; a line or advice whose database write fails is still shown | 802 | not committed |
 | 28 | 2026-11-27 | Both §4.1 findings closed (second steps) | One target everywhere: the model's figure is never displayed; a meeting whose end failed is ended later with its real end time | 807 | not committed |
 | 29 | 2026-11-27 | The model's price as a suggestion (owner decision; replaces step 2 of row 28) | "AI suggests $21k" beside the target, at or above the floor only; a Use button makes it the target everywhere; the pricing rule revised | 817 | not committed |
+| 30 | 2026-11-27 | Promo video (`saas-video/`) | A 39-second Remotion product video with music and sound effects; no application code changed | 817 (not re-run) | not committed |
+| 31 | 2026-11-27 | Launch film planned (no code changed) | Creative brief, claims register, script, 15-shot storyboard, motion and sound direction, 13 production phases; a checklist for the film | 817 (not re-run) | not committed |
+| 32 | 2026-11-27 | Check of the video project (no source code changed) | 16 findings in rough cut v0.1 listed (3 medium, 13 low); 8 errors in the brief, 7 corrected and 1 left as decision D10; a `.venv` for this checkout | 817 | not committed |
+| 33 | 2026-11-27 | Improvements for the rough cut recorded (no code changed) | 18 proposed improvements, I1–I18, in five groups by impact, each tied to the finding or decision it closes | 817 (not re-run) | not committed |
+
+## 2026-11-27 — Improvements for the rough cut recorded (no code changed)
+
+- **What:** 18 improvements to the 39-second cut, I1–I18, written into `saas-video/TODO_CHECKLIST.md` in order of impact: true to the application, readable, stronger story, smoother motion, sound.
+- **How they connect:** 10 of them close 11 findings from the check (F1–F7, F9, F10, F12, F13); the other 8 are parts of the 60-second plan brought forward or owner decisions (D2, D3, D6). I4 waits on decision D10.
+- **Not covered by any of them:** F8, F11 and F14–F16.
+- **State:** none started; the owner picks.
+
+## 2026-11-27 — Check of the video project for bugs and errors (no source code changed)
+
+- **Result:** nothing stops the film from rendering or playing. `npm run lint` is clean and the application's suite passes (817 tests, 8.5 s) in a new `.venv` at the repo root; this checkout had none before.
+- **Rough cut v0.1:** 16 findings, 3 medium and 13 low, listed as F1–F16 in `saas-video/TODO_CHECKLIST.md` and not fixed. The medium ones: a deal list in the Deals pane that the application does not have; three lines on screen for under a second; and numbers that contradict each other as a story ($15,000 traded, $19,500 – $25,350 quoted, $15,000 saved).
+- **The brief:** 8 errors, found by reading every label against `ui/tabs.py` and `ui/notch.py`. Seven are corrected in version 1.1 (its section 21): the invented deal list and `ABOVE FLOOR` badge are out, the save is confirmed by the application's real toast, and ⌘K is limited to the active window. The eighth, the contradicting numbers, is decision D10 and needs the owner.
+- **How:** 80 frames on five contact sheets covering every transition; every on-screen string searched for in the application and the mockup; the file probed (H.264 High, yuv420p, BT.709, 1170 frames, index at the front); the soundtrack measured from the file.
+- **A measurement that misled, and its correction:** the first audio pass resampled to 16 kHz mono and showed the clicks as buried under the music. Measured again at 48 kHz stereo they stand about 9 times above the surrounding level. The first reading was the resampling, not the mix. What is true: the effect files start with 120 to 150 ms of silence, so each sound lands a little late (F13).
+- **Not checked:** nobody has watched or listened to the film; loudness in LUFS (the bundled ffmpeg lacks the filter; the level in F12 is an estimate from RMS).
+
+## 2026-11-27 — Launch film planned: brief, script and storyboard (no code changed)
+
+- **What:** `saas-video/CREATIVE_BRIEF_AND_STORYBOARD.md` (the plan for a 60-second, 60 fps launch film, working title "The Beat") and `saas-video/TODO_CHECKLIST.md` (127 items across 13 phases, 35 done, all of them planning or the earlier rough cut). No source file changed; the 39-second render is now called rough cut v0.1.
+- **The idea:** the film opens inside the pause after "what would this cost us?", drops the pill in at 0:08 and never cuts away from it, shows three proofs (hear, hold, quote), and ends by replaying the opening question, answered.
+- **Decisions the plan makes:** a claims register that gates every word on screen; time in seconds on a 0.5 s grid at 120 BPM; motion tokens (springs by duration and bounce, three curves); a reading-time rule; muted-first with optional voiceover (93 words).
+- **What reading the code changed:** the idle pill reads `LIVE COPILOT`, and `LISTENING` only after Start Listening (v0.1 joins a call in progress and never shows the press); no response time may be shown, because audio goes out in 5-second chunks; "on your machine" may be said of deals and quotes only, because audio goes to Groq; platform and screen-share claims are held until Windows is checked.
+- **Researched online:** Apple's spring guidance, Material Design motion tokens, launch-film planning, interface-animation technique, video length, muted viewing, vertical safe zones. Listed in the brief, section 20.
+- **Open:** Reviews 1 and 2 by the owner, and nine decisions (call to action, voiceover, music licence, frame rate and others), each with a default.
+
+## 2026-11-27 — Promo video in `saas-video/` (no application code changed)
+
+- **What:** a 39-second, 1920×1080, 30 fps product video, rendered to `saas-video/out/alfred-promo.mp4` (17.5 MB, H.264 + AAC). Seven beats: the client's price question, the pill and wordmark, live copilot, trade levers, Smart Quoter, saving a deal, end card.
+- **How:** a Remotion (React) project scaffolded with `create-video`; the notch is rebuilt in code and morphs from pill to panel. Built following the Remotion agent skills (`remotion-dev/skills`) and the storyboard advice in `akcodez/promo-video-skill`.
+- **Truth to the app:** prices, levers and the quote formula are the ones in `core/quoter.py`; labels follow `ui/tabs.py`; colors follow `ui/theme.py`. The video claims nothing the app does not do: microphone only, a local database, no system audio, no cloud sync.
+- **Checked:** `npm run lint` (eslint and tsc) clean; 13 still frames read by eye across every beat; the rendered file probed for length, streams and a non-silent, unclipped audio track.
+- **Not checked:** the video was not watched or listened to end to end by a person. pytest was not run: no Python file changed and this checkout has no environment with pytest.
+- **Open:** the music file has no stated license (checklist §5).
 
 ## 2026-11-27 — The model's price is a suggestion the owner can use (owner decision; replaces the "never displayed" step)
 

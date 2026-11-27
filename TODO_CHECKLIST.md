@@ -591,6 +591,15 @@ Low
 - [x] Map of what data goes where (memory, disk, Groq), in `PROJECT_WALKTHROUGH_AND_LESSONS.md` ("Where the data goes"); the user-facing statement below is still open
 - [ ] Privacy and data-handling statement
 - [ ] Contribution notes and changelog
+- [x] Promo video: a 39-second Remotion project in `saas-video/`, rendered to `saas-video/out/alfred-promo.mp4` (2026-11-27)
+- [x] Launch film planned: brief, script and storyboard in `saas-video/CREATIVE_BRIEF_AND_STORYBOARD.md` (2026-11-27)
+- [ ] Launch film: build it, tracked item by item in `saas-video/TODO_CHECKLIST.md` (waiting on the owner's review of the brief)
+- [x] Video project checked for bugs and errors (2026-11-27): the brief corrected to version 1.1; 16 findings in the rough cut listed
+- [ ] Rough cut v0.1: findings F1–F16 in `saas-video/TODO_CHECKLIST.md` (3 medium, 13 low), none fixed
+- [ ] Rough cut v0.1: improvements I1–I18 in `saas-video/TODO_CHECKLIST.md`, in order of impact, none started
+- [ ] Promo video: confirm the license of `saas-video/public/audio/music.mp3` or replace it before publishing
+- [ ] Promo video: voiceover (needs a script and a text-to-speech key or a recording)
+- [ ] Promo video: vertical 9:16 cut for social
 
 ### Spec conflicts to settle and write down
 

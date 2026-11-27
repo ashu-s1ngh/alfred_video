@@ -1,0 +1,670 @@
+# ALFRED launch film: creative brief, script and storyboard
+
+| | |
+| :--- | :--- |
+| Document | Creative brief, script, storyboard, motion and sound direction, production plan |
+| Version | 1.1, 2026-11-27. Written as 1.0; corrected the same day after a check against the application (section 21) |
+| State | Planning complete. Implementation of this plan has **not** started |
+| Progress tracker | `TODO_CHECKLIST.md` in this folder |
+| What exists today | Rough cut v0.1: `out/alfred-promo.mp4`, 39 s, 1920×1080, 30 fps. It proves the look and the pill-to-panel morph. This plan replaces its structure; section 19 lists what carries over |
+
+How to read it: sections 1–6 say what the film must do and what it may claim. Sections 7–11 fix the look, the motion and the sound. Sections 12–14 are the script and the storyboard, shot by shot. Sections 15–18 are the production lifecycle, the build approach, the acceptance tests and the open decisions. Sources are in section 20.
+
+---
+
+## 1. The film in one paragraph
+
+Every agency sales call reaches the same moment: the client asks what it will cost, and the person selling goes quiet while they do the sums. The film opens inside that silence, lets it run long enough to hurt, then drops ALFRED's pill into the frame and never lets it leave. One continuous object opens into the panel and shows three proofs, one at a time: it hears the question and hands you the next line, it holds your floor while you trade scope, and it produces a price range on the spot. The film ends by replaying the opening question, this time answered without a pause.
+
+**Working title:** "The Beat". **Length:** 60 seconds. **Feeling:** calm, exact, quietly confident.
+
+## 2. Background
+
+- **Product.** ALFRED is a desktop copilot for agency sales calls. A small always-on-top notch at the top of the screen listens to the meeting, transcribes it, and shows short negotiation cues and price quotes. Quotes and deals are saved to a local SQLite database.
+- **State of the product (2026-11-27).** The notch, the four tabs, the pricing engine and the local store work and are covered by 817 offline tests. The audio, transcription and advice pipeline is written and tested with stand-ins; it has not yet run against a real microphone or the Groq service. Nothing has been checked on Windows. This limits what the film may claim (section 6) and when it may be published (decision D5).
+- **Why a film.** Software is hard to film: a screen recording is flat and the value, a calmer and better-priced call, is invisible. Rebuilding the interface as simplified, animated shapes makes one task readable in seconds and stays valid longer as the product changes (Motionimo, source 3).
+
+## 3. Objective and measures
+
+| | |
+| :--- | :--- |
+| Business objective | Make an agency owner want to try ALFRED on their next client call |
+| Communication objective | After one viewing the viewer can say: "it listens to my sales call and tells me what to say and what to charge" |
+| The one thing to remember | You will never freeze on the price question again |
+| Primary measure | Share of viewers who reach the product reveal at 0:08 and the end card at 0:54 (retention at those two marks) |
+| Secondary measures | Click-through on the call to action, once one exists (decision D1); replays of the 6-second loop on the README |
+
+Length is set by the objective. For brand awareness and social, videos under a minute hold viewers best: about half of the running time is watched on average (Wistia, source 5). Launch films for software usually run 45 to 90 seconds (source 3). Sixty seconds gives three proofs room without padding.
+
+## 4. Audience
+
+| | Who | What they feel on a call | What they need from the film |
+| :--- | :--- | :--- | :--- |
+| Primary | Owner or lead of a small digital agency (1–15 people) who sells and scopes their own projects | Exposed when asked for a number; afraid of underpricing, or of sounding unsure | To recognise the moment, then see it handled |
+| Secondary | Freelance developers and studio leads who quote custom work | The same, with less pricing discipline | To see that floor and levers are set up for them |
+| Not for | Enterprise sales teams with a deal desk and a CRM administrator | | |
+
+**Insight.** The price question is not hard because the seller lacks a price. It is hard because the answer has to be produced live, while being watched. The enemy is the pause.
+
+## 5. Proposition, proof and tone
+
+- **Single-minded proposition:** ALFRED gives you the next line and the right number while the client is still on the call.
+- **Reasons to believe (one per act):**
+  1. *Hear.* A live transcript in, a ready-to-say cue out.
+  2. *Hold.* Trade levers with a price on each, measured against your target and your floor.
+  3. *Quote.* Services, timeline and retainer in; a price range out.
+  4. *Keep.* The deal is saved on your own computer; you decide when it listens.
+- **Tone of voice:** a senior colleague at your shoulder. Short declarative sentences. No hype words, no exclamation marks, no "revolutionary", "AI-powered" or "10x". The product is named once at the reveal and once at the end.
+- **Tagline (existing, from the mockup):** "Your agency. In sync."
+- **Descriptor:** "The live copilot for agency sales calls."
+
+## 6. Claims register
+
+Everything shown or said must be traceable to the repository. This table is the gate: a line that is not here does not go in the film.
+
+| Claim in the film | Basis | Status |
+| :--- | :--- | :--- |
+| Sits at the top of the screen as a pill that opens into a panel | `ui/notch.py` | Allowed |
+| Idle pill reads "Live Copilot"; while capturing it reads "Listening" and its dot pulses | `PILL_MODE`, `PILL_MODES` in `ui/notch.py` | Allowed; the film must show these exact states |
+| Listening starts only when the user presses Start Listening | Standing decision "Consent"; `CopilotTab.LISTEN_TEXT` | Allowed |
+| Transcribes the call and shows a short cue to say next | `core/session.py`, `core/stt.py`, `core/llm.py` | Allowed to show. Proven with stand-ins only; see D5 |
+| Leverage badge and "Why this suggestion" | `ui/tabs.py` | Allowed |
+| Target $18,500, floor $14,000, three levers (−$2,500, −$1,000, +$600 ARR) | `core/quoter.py`, `context/context.md` | Allowed; sample data |
+| "Your floor holds" | The floor is a fixed input; the panel warns when a quote falls below it (`margin_warning`, `below_floor`) | Allowed. Do not say ALFRED *prevents* a price below the floor |
+| Quote range $19,500 – $25,350, build $16,250, support $1,200/mo | `quote()` in `core/quoter.py`: two services, 4–6 weeks, 3-month retainer | Allowed; sample data |
+| Deals and quotes are saved on your machine | `core/store.py`; Privacy tab disclosure | Allowed |
+| A saved deal is confirmed by a toast: "Saved to Deals DB · name · value" | `ui/notch.py` | Allowed; this is the confirmation the film shows |
+| A list of saved deals inside the notch | The Deals tab holds a form and a save button only; a deal list exists only in the dashboard mockup, which is not built | **Not allowed** |
+| Mute listening; ⌘K / Ctrl+K toggles the panel | `PrivacyTab`; `TOGGLE_SHORTCUT` in `ui/notch.py`; checklist §2.10 | Allowed, shown only while the notch is the active window. The shortcut does not fire from another application; the global hotkey is Windows-only and unchecked |
+| Works on macOS and Windows | Windows code exists but has never run on Windows | **Held** until checked (D4) |
+| Hidden from screen shares | Windows only, unverified | **Held** until checked (D4) |
+| Any response time ("in 0.4 s", "instantly" about the cue) | Audio is sent in 5-second chunks by default (`DEFAULT_CHUNK_SECONDS`) | **Not allowed.** Film time may be compressed, but no latency figure is shown or spoken. "Instantly" may describe the quoter only, which is a local calculation |
+| "Private", "offline", "nothing leaves your computer" | While listening, audio, transcript and context files go to Groq | **Not allowed.** Say "saved on your machine" about deals and quotes only |
+| System audio capture, calendar titles, CRM sync, dashboard | Not built | **Not allowed** |
+| Customer numbers, testimonials, logos, statistics | None exist | **Not allowed** |
+
+Acme is the demo client throughout. No other client appears: the film shows no deal list.
+
+**Interface text and film text.** Text inside the panel is the application's own (`ui/tabs.py`, `ui/notch.py`). Anything the film adds to explain the interface (a marker on the margin bar, a figure such as "$1,000 above your floor") is drawn outside the panel in the caption typeface, so it reads as the film speaking and not as a label the application has.
+
+## 7. Deliverables and specifications
+
+| ID | Deliverable | Format | Length | Use | Priority |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| A | Hero film | 16:9, 1920×1080, 60 fps, H.264 + AAC stereo 48 kHz, `.mp4` | 60 s | Website, README, YouTube | 1 |
+| A2 | Hero film, 4K | 3840×2160, same source rendered at scale 2 | 60 s | Archive, large screens | 3 |
+| B | Social cut | 9:16, 1080×1920, 60 fps | 30 s | Reels, Shorts, TikTok | 2 |
+| C | Teaser | 16:9 and 9:16 | 15 s | Ads, posts, email | 2 |
+| D | Loop | 16:9, 1280×720, no sound, `.mp4` and `.webm` | 6 s, seamless | README, changelog | 1 |
+| E | Stills | 1920×1080 `.png`: one poster frame, three feature frames | | Thumbnails, posts | 1 |
+| F | Captions | `.srt` and `.vtt` of the voiceover, per language | | Accessibility, muted viewing | 1 if there is voiceover |
+
+Rules that apply to all of them:
+
+- **Muted-first.** Most social viewing is silent: 69% of people surveyed watch with the sound off in public places (Verizon Media and Publicis, source 6). Every idea in the voiceover also appears as on-screen text. The film must make sense with no sound at all.
+- **Safe areas.** 16:9: key text at least 100 px from every edge. 9:16: platform buttons and captions cover the top and bottom; as a starting point keep text out of the top 270 px and the bottom 670 px of a 1080×1920 frame (source 7), and check each platform's current overlay before delivery.
+- **Frame rate.** 60 fps for interface motion (decision D6). All timing in this document is in seconds and milliseconds; frame numbers in section 13 assume 60 fps.
+- **Loudness.** Target about −14 LUFS integrated and a true peak at or below −1 dBTP, the level commonly used for online video. Confirm each platform's current figure at delivery.
+
+## 8. Creative concept
+
+**"The Beat."** The film is built around one unit of time: the pause after the price question.
+
+1. **A clock for the problem.** A counter of silence runs on screen in the opening. It is the only "statistic" in the film and it is honest, because the viewer is living it.
+2. **One object, one take.** From its arrival at 0:08 the notch never leaves the frame. It is a pill, a panel, a pill again. Scenes change inside it and around it; the film never cuts away from it. This is the product truth (it is always there) turned into film grammar.
+3. **A color script that resolves.** Amber for the question and the silence. Black for one held breath. Emerald from the moment ALFRED lands, and for the rest of the film.
+4. **A callback instead of a summary.** The last scene replays the first, same framing and same words, and resolves it. The viewer measures the product against their own memory of the opening.
+
+**Creative pillars** (used to judge every shot): *Recognition before explanation. One idea per shot. The interface is the hero. Calm beats clever.*
+
+## 9. Visual identity
+
+### 9.1 Color
+
+From `ui/theme.py` and the "Obsidian Kinetic" system in `design/DESIGN.md`.
+
+| Role | Value | Use |
+| :--- | :--- | :--- |
+| Ground | `#09090b` | Frame background |
+| Panel | `#0e0e11` | Notch body |
+| Card / raised card | `#141418` / `#1b1c22` | Surfaces inside the panel |
+| Hairline | white at 8% and 16% | Borders; no drop borders heavier than 1 px at 1080p |
+| Text | `#ffffff`, `#e5e1e4`, `#a3a3a3`, `#737373` | Strong, body, muted, faint |
+| Emerald | `#34d399` | The only accent after 0:08: live state, selected, money that is safe |
+| Amber | `#fbbf24` | Tension, 0:00–0:08. One exception: the `MUTED` badge in shot 13, which is amber in the application |
+| Red | `#f87171` | Not used in the film. The floor is never crossed on screen |
+
+Accent discipline: at most one emerald focal point per frame. If two things are emerald, one of them is wrong.
+
+### 9.2 Type
+
+| Role | Face | Size at 1920×1080 | Notes |
+| :--- | :--- | :--- | :--- |
+| Wordmark | Inter 800 | 250 px | Tracking −0.055em, white-to-grey vertical gradient |
+| Hero line (centred) | Inter 700 | 120–132 px | Tracking −0.045em, two lines at most |
+| Headline (split layout) | Inter 700 | 86 px | Three lines at most, 15 characters a line |
+| Supporting line | Inter 400 | 36 px | Two lines at most |
+| Eyebrow and labels | JetBrains Mono 500 | 22–23 px | Uppercase, tracking 0.16em |
+| Interface text | Inter 500–600 | 17–31 px in the panel | At least 28 px on screen for anything the viewer must read; smaller text is texture and must not carry meaning |
+
+Minimums follow the Remotion layout rule scaled to this width: a main headline of about 150 px and supporting text of about 78 px would be the strict reading for a 1920 px frame with nothing else in it; in split layouts the panel shares the frame, so the headline is 86 px and is held longer instead (section 10.5).
+
+No arrows or ticks typed as characters: Inter's Latin subset lacks them. They are drawn as vector shapes.
+
+### 9.3 Layout templates
+
+Four templates cover every shot. Positions are for 1920×1080.
+
+```
+T1  CENTRED TYPE                      T2  SPLIT: CAPTION + PANEL
++----------------------------------+  +----------------------------------+
+|                                  |  |                 +--------------+ |
+|          (pill, y 236)           |  | 01 -- LABEL     | header       | |
+|                                  |  | Headline        | tabs         | |
+|        HERO LINE / WORDMARK      |  | headline        | content      | |
+|          supporting line         |  | supporting      |              | |
+|                                  |  | ====--- progress+--------------+ |
++----------------------------------+  +----------------------------------+
+ text block centred on y 520           caption x 100-840, panel x 880-1820
+
+T3  CLOSE-UP (camera pushed in)       T4  CONTEXT (desktop)
++----------------------------------+  +----------------------------------+
+|  ..blurred panel edge..          |  |  menu bar      (pill)            |
+|  +----------------------------+  |  |  +------------------+            |
+|  |  ONE CARD, 1.7-2.0x        |  |  |  | call window      |   caption  |
+|  |  the thing being proved    |  |  |  |  [AC]    [You]   |            |
+|  +----------------------------+  |  |  +------------------+            |
+|  one short super, bottom left    |  |                                  |
++----------------------------------+  +----------------------------------+
+ card fills 70-80% of frame width      simplified shapes, no real brands
+```
+
+### 9.4 Interface simplification rules
+
+- Rebuild, never record. Keep the real labels and numbers; remove anything the shot does not need.
+- One card is the subject of each shot. Other cards drop to 55% opacity when the camera is close.
+- The call window in T4 is abstract: two rounded tiles with initials ("AC", "You"), no faces, no brand of meeting software.
+- The cursor is 46 px, white with a dark outline, and appears only when a click drives the story.
+
+### 9.5 Background, light and texture
+
+- Three soft radial lights drift on slow sine paths (period 8–14 s). One carries the mood color.
+- A faint 96 px grid, masked to fade toward the edges, drifts diagonally at under 1 px per frame. It gives the eye a reference for camera moves.
+- A vignette of 55% at the corners.
+- New in v1.0: film grain at 3–4% opacity, and a soft emerald light on the ground behind the panel that follows it.
+- Depth: the panel sits on a tilted plane (about −5° yaw, 1.6° pitch) with a slow float of ±6 px. Close-ups flatten the tilt to 0° so text is square to the lens.
+
+## 10. Motion language
+
+### 10.1 Principles
+
+1. **One thing moves at a time.** The cursor travels, then the click lands, then the interface answers, then the label appears. Professional interface animation is sequenced; moving everything at once buries the product (source 4).
+2. **Springs for objects, curves for text and camera.** Objects that have mass in the story (pill, panel, knob, tab highlight, badges) move on springs, which start and stop without a jump in speed and settle the way physical things do (Apple, source 1). Text and camera use deceleration curves.
+3. **A spring does not have to bounce.** The default is no bounce. Bounce is a spice: about 15% reads as brisk, 30% as playful, and above 40% as exaggerated for interface elements (source 1). ALFRED is a serious tool; bounce is used in exactly two places.
+4. **Never fully stop.** The next action begins 60–120 ms before the last one settles, and the background and float never rest. This overlap is what makes the film read as fluid rather than as a list of animations.
+5. **Exits are quicker than entrances.** Leaving takes about 60% of the time of arriving.
+6. **The camera moves once per shot,** never while a line of text is arriving.
+
+### 10.2 Tokens
+
+At 60 fps one frame is 16.7 ms. Springs are specified the way Apple specifies them, as a perceptual duration and a bounce (source 1), and converted to mass, stiffness and damping in code. Curves and duration bands follow Material Design 3 (source 2).
+
+| Token | Definition | Used for |
+| :--- | :--- | :--- |
+| `spring.morph` | 550 ms, bounce 0 | Pill to panel and back; panel height changes |
+| `spring.glide` | 450 ms, bounce 0 | Tab highlight, segmented control, margin knob, scroll |
+| `spring.settle` | 500 ms, bounce 0.12 | Cards and rows arriving |
+| `spring.pop` | 350 ms, bounce 0.25 | Pill drop at 0:08; badges and ticks. The only bouncy token |
+| `ease.enter` | `cubic-bezier(0.05, 0.7, 0.1, 1)` | Text and panes arriving, 400–500 ms |
+| `ease.exit` | `cubic-bezier(0.3, 0, 0.8, 0.15)` | Text and panes leaving, 200–300 ms |
+| `ease.move` | `cubic-bezier(0.2, 0, 0, 1)` | Cursor travel 450–700 ms; camera moves 700–1000 ms |
+| `linear` | | Typing, counters' clock, progress bar. Never for position |
+
+| Duration band | Range | Examples |
+| :--- | :--- | :--- |
+| Micro | 100–200 ms | Button press, tick draw, cursor press |
+| Small | 250–350 ms | Chip select, badge, tab label color |
+| Medium | 400–600 ms | Pane change, card arrival, morph |
+| Large | 700–1000 ms | Camera push, scroll to the quoter |
+| Ambient | 4–14 s | Background lights, float, grid drift |
+
+| Stagger | Value |
+| :--- | :--- |
+| Words in a headline | 50 ms, total spread at most 400 ms |
+| Words in the cue card | 45 ms |
+| Cards or rows | 80 ms |
+| Letters of the wordmark | 50 ms |
+
+### 10.3 Signature moves
+
+| Move | Description |
+| :--- | :--- |
+| **The morph** | The pill widens first, then grows tall (height starts 100 ms after width); on the way back height leads. Corner radius goes from 30 px to 38 px. Contents fade in only after the panel passes 45% of its height |
+| **Word rise** | Each word rises 0.4 em out of a 14 px blur to sharp. Used for every headline and for the cue |
+| **Odometer** | Money changes digit by digit: each digit column rolls vertically with `spring.glide`, lowest digit first, 30 ms apart. Replaces the simple count-up of v0.1 |
+| **Absorb** | Loose fragments are drawn into the pill on curved paths, shrinking and losing opacity as they arrive. Used once, at 0:08 |
+| **Press** | The cursor shrinks to 84% for 150 ms, a ring grows from 14 to 96 px and fades, the target dips 3.5% |
+| **Push-in** | Camera scales 1.0 to 1.7–2.0 toward one card over 800 ms; everything outside it blurs 6 px and dims to 55% |
+
+### 10.4 Transitions between shots
+
+There are only three kinds, so each one means something.
+
+| Kind | Where | Meaning |
+| :--- | :--- | :--- |
+| Hard cut to black, 2 frames of silence | 0:08 only | The breath before the answer |
+| Continuous move (no cut) | Every change from 0:08 to 0:54 | It is one tool and one call |
+| Match cut | 0:48, into the callback | "Here is that moment again" |
+
+No wipes, flips, glitch effects or spinning 3D transitions.
+
+### 10.5 Reading time
+
+A line stays on screen, fully formed, for at least **0.3 s per word plus 0.5 s**. A number that changes holds its final value for at least 0.8 s. For a line that is typed, reading starts when typing starts, and the finished line must stay for at least half of that time. These are checked per shot in the acceptance tests (section 17).
+
+### 10.6 Motion blur
+
+At 60 fps most moves need none. Test motion blur only on the two fastest moves (pill drop, absorb). If it smears text, leave it off.
+
+## 11. Sound
+
+### 11.1 Music brief
+
+| | |
+| :--- | :--- |
+| Role | Carries the arc: tension, release, steady confidence, resolve |
+| Style | Minimal electronic. Warm analog pad, soft plucked or mallet pulse, restrained low end. No vocals, no risers that shout, no "corporate ukulele" |
+| Tempo | 120 BPM, 4/4. One beat is 0.5 s and one bar is 2 s, so every shot boundary in section 13 lands on a beat and every act change lands on a bar line |
+| Structure | 0:00–0:08 pad only, sparse, slightly unresolved · 0:08 downbeat after two frames of silence · 0:08–0:18 pulse enters · 0:18–0:44 full but light groove, small lift every 8 s · 0:44–0:48 thins · 0:48–0:54 breakdown to pad, echo of the opening · 0:54 resolve to the home chord, tail rings to 1:00 |
+| Licence | Must have a written licence that covers commercial use online, kept in `public/audio/LICENSES.md`. The track in v0.1 has no stated licence and is temporary (decision D3) |
+
+If a licensed track at another tempo is chosen, the shot grid in section 13 is re-timed to that tempo before animation starts.
+
+### 11.2 Sound effects
+
+Quiet, dry, close. Effects confirm what the eye already saw; none is louder than the voice.
+
+| Event | Sound | Shots |
+| :--- | :--- | :--- |
+| Client speaking | Low, wordless voice-like murmur under the waveform (no intelligible words) | 01, 14 |
+| Silence counter | One soft tick per 0.5 s, getting drier | 02, 03 |
+| Cut to black | Everything stops for 2 frames | 03 to 04 |
+| Pill lands | Soft low thud with a short bright tail | 04 |
+| Absorb | Reverse-swell whisper, 400 ms | 04 |
+| Morph open / close | Airy whoosh, 300 ms, pitch up to open and down to close | 07, 15 |
+| Typing | Barely audible key ticks, randomised | 01, 07, 14 |
+| Cue arrives | Two-note soft chime, rising | 07 |
+| Click | Short mouse click | Every press |
+| Tab or control slide | Soft switch | 09, 11, 12, 13 |
+| Odometer | Fine ratchet under each roll | 09, 10, 11 |
+| Floor holds | Low, short confirm tone | 10 |
+| Saved | Single warm ding | 12 |
+| Answer delivered | The rising chime from shot 07, resolved | 14 |
+
+### 11.3 Voiceover direction
+
+One narrator. Unhurried, warm, lower register, close to the microphone; the delivery of someone explaining a tool they use, not selling it. About 150 words a minute. Pauses are part of the script: the voice does not speak during the first second of the silence, during the cut to black, or during the first 0.8 s of the callback.
+
+Voiceover is optional (decision D2). The film is complete without it.
+
+### 11.4 Mix
+
+| Layer | Level relative to voice |
+| :--- | :--- |
+| Voice | Reference |
+| Music under voice | 14–16 dB below, ducked 300 ms before each line and released 500 ms after |
+| Music with no voice | 8 dB below |
+| Effects | 10–14 dB below; the ding and the pill thud may reach 6 dB below |
+
+## 12. Script
+
+Voiceover lines and the on-screen text that carries the same idea for muted viewing. Word counts assume 2.5 words a second; "Fill" is speaking time divided by the window, and must stay under 90%.
+
+| Line | Window | Voiceover | Words | Speaks for | Fill | On-screen text |
+| :--- | :--- | :--- | ---: | ---: | ---: | :--- |
+| V1 | 0:04.0–0:08.0 | "Every call hits this moment. Silence is expensive." | 8 | 3.2 s | 80% | "So… what would this cost us?" · silence counter · "Silence is expensive." |
+| V2 | 0:09.2–0:14.0 | "Meet ALFRED. The live copilot for agency sales calls." | 9 | 3.6 s | 75% | ALFRED · "Your agency. In sync." · THE LIVE COPILOT FOR AGENCY SALES CALLS |
+| V3 | 0:14.3–0:18.0 | "It listens only when you say so." | 7 | 2.8 s | 76% | "Top of your screen." · "Listens only when you say so." |
+| V4 | 0:18.8–0:26.0 | "It hears the question, and hands you the next line. Ready to say out loud." | 15 | 6.0 s | 83% | 01 LIVE COPILOT · "Hears the call. Tells you what to say next." |
+| V5 | 0:26.5–0:34.0 | "When they push on price, trade scope, not margin. Your floor holds." | 12 | 4.8 s | 64% | 02 NEGOTIATION · "Trade scope, not margin." · "Your floor holds." |
+| V6 | 0:34.5–0:40.0 | "Need a number? Services, timeline, retainer. The range is already there." | 11 | 4.4 s | 80% | 03 SMART QUOTER · "A quote before they finish asking." |
+| V7 | 0:40.4–0:44.0 | "One click saves the deal, on your machine." | 8 | 3.2 s | 89% | 04 DEALS · "Every deal saved. On your machine." |
+| V8 | 0:44.3–0:48.0 | "Mute it or tuck it away. One shortcut." | 8 | 3.2 s | 86% | "You stay in control." · MUTE · ⌘K |
+| V9 | 0:48.8–0:54.0 | "Next time they ask what it costs, you already know." | 10 | 4.0 s | 77% | "So… what would this cost us?" · the answer, typed |
+| V10 | 0:55.0–1:00.0 | "ALFRED. Your agency, in sync." | 5 | 2.0 s | 40% | ALFRED · "Your agency. In sync." · end line |
+
+Total: 93 words, about 37 seconds of speech in 60, so the music and the interface have room. "Speaks for" excludes the pauses inside a line; V4 and V5 each hold their last sentence for the close-up that follows.
+
+**Lines spoken by the interface** (typed on screen, never voiced):
+
+- Client, shots 01 and 14: "So… what would this cost us?"
+- Live transcript, shot 07: Client: "Could you build the platform in six weeks? And what kind of budget would we be looking at?"
+- Cue, shots 07 and 08: "A six-week MVP is completely achievable at $18,500. Let's confirm your core workflows and API integrations first."
+- Leverage, shot 08: High Power. "Firm 6-week launch. Hold target price; trade scope if pushed."
+- The answer, shot 14: You: "Six weeks, at $18,500. Let's confirm your core workflows first."
+
+**End line** (bottom of the end card): `LIVE CUES · MARGIN GUARD · SMART QUOTER` until a call to action exists (decision D1), then the call to action replaces it.
+
+## 13. Storyboard
+
+Sixty seconds, fifteen shots, four acts. Frames are at 60 fps. Every boundary is on a 0.5 s beat; act changes are on even seconds.
+
+### 13.1 Shot list
+
+| # | Shot | In | Out | Length | Frames | Act | Layout |
+| :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
+| 01 | The question | 0:00.0 | 0:03.0 | 3.0 s | 0–180 | I. The beat | T1 |
+| 02 | The silence | 0:03.0 | 0:06.0 | 3.0 s | 180–360 | I | T1 |
+| 03 | The cost | 0:06.0 | 0:08.0 | 2.0 s | 360–480 | I | T1 |
+| 04 | Arrival | 0:08.0 | 0:10.5 | 2.5 s | 480–630 | II. The arrival | T1 |
+| 05 | Wordmark | 0:10.5 | 0:14.0 | 3.5 s | 630–840 | II | T1 |
+| 06 | Where it lives | 0:14.0 | 0:18.0 | 4.0 s | 840–1080 | II | T4 |
+| 07 | Hear | 0:18.0 | 0:23.0 | 5.0 s | 1080–1380 | III. Three proofs | T2 |
+| 08 | Hear, close | 0:23.0 | 0:26.0 | 3.0 s | 1380–1560 | III | T3 |
+| 09 | Hold | 0:26.0 | 0:31.0 | 5.0 s | 1560–1860 | III | T2 |
+| 10 | Hold, close | 0:31.0 | 0:34.0 | 3.0 s | 1860–2040 | III | T3 |
+| 11 | Quote | 0:34.0 | 0:40.0 | 6.0 s | 2040–2400 | III | T2 |
+| 12 | Save | 0:40.0 | 0:44.0 | 4.0 s | 2400–2640 | III | T2 |
+| 13 | Control | 0:44.0 | 0:48.0 | 4.0 s | 2640–2880 | III | T2 |
+| 14 | Callback | 0:48.0 | 0:54.0 | 6.0 s | 2880–3240 | IV. The resolve | T1 |
+| 15 | End card | 0:54.0 | 1:00.0 | 6.0 s | 3240–3600 | IV | T1 |
+
+### 13.2 Shot by shot
+
+Each shot lists what is seen, how it moves (times are from the start of the shot), text, sound, and why the shot exists.
+
+#### Act I. The beat (0:00–0:08). Amber.
+
+**Shot 01. The question.** 0:00.0–0:03.0
+
+- **Seen:** Near-black frame with one amber light, upper right. Centre: a mono label `CLIENT · LIVE CALL` with an amber dot and a moving voice waveform. Below it the question, large.
+- **Motion:** 0.0 s label fades up (300 ms). 0.2 s the waveform is already speaking. 0.3–2.0 s the question arrives by word rise over 1.7 s, slower than any other line in the film, so it lands as speech: "So…" then a 300 ms pause, then the rest. 2.0–3.0 s hold; the waveform's bars shorten toward the end of the sentence.
+- **Text:** `CLIENT · LIVE CALL` · "So… what would this cost us?" (132 px, two lines).
+- **Sound:** Pad only. Wordless voice murmur following the waveform. No voiceover.
+- **Why:** Recognition in the first three seconds. No logo, no product. The opening has to earn the rest.
+
+**Shot 02. The silence.** 0:03.0–0:06.0
+
+- **Seen:** Same frame. The waveform is a flat line. Under the question: `You:` with a blinking caret, and an amber counter chip.
+- **Motion:** 0.0 s waveform flattens (200 ms). 0.2 s `You:` and the caret rise in (`ease.enter`, 400 ms). 0.4 s the counter chip pops in and runs in real time from 0.0 s; it shows the film's own clock, so it reads 2.6 s at the end of the shot. 1.0 s onward, three small fragments drift up from the lower edge, one at a time, 600 ms apart, slightly rotated and soft: a spreadsheet tab `pricing-v7.xlsx`, a note `what did we quote last time?`, a note `margin??`. They jostle slowly. The light tightens: vignette deepens from 55% to 70%.
+- **Text:** `You:` · `0.0s of silence` counting · the three fragments (texture; they need not be read in full).
+- **Sound:** The murmur stops dead at 0.0 s. A soft tick every 0.5 s. One full second with no voice, then voiceover V1 at 0:04.0: "Every call hits this moment."
+- **Why:** Make the pause physical. The counter is the film's one statistic and the viewer is living it.
+
+**Shot 03. The cost.** 0:06.0–0:08.0
+
+- **Seen:** The question and the fragments dim to 30%. One line arrives in front of them, centred.
+- **Motion:** 0.0 s everything behind dims and blurs 6 px (300 ms) while the line arrives by word rise, complete by 0.5 s. The counter keeps running in the corner of the eye, past 2.6 s and climbing. 1.75 s all motion freezes for a quarter second with the counter at 4.3 s. 1.97 s hard cut to black.
+- **Text:** "Silence is expensive." (120 px).
+- **Sound:** Voiceover: "Silence is expensive." Ticks continue, drier. At the cut: total silence for 2 frames.
+- **Why:** Name the enemy in three words, then take everything away so the arrival has somewhere to land.
+
+#### Act II. The arrival (0:08–0:18). Amber turns emerald.
+
+**Shot 04. Arrival.** 0:08.0–0:10.5
+
+- **Seen:** Black. The pill drops in from above to top centre (y 236): black capsule, hairline border, a still emerald dot, `ALFRED`, and the mode label `LIVE COPILOT`. The fragments from shot 02 reappear at 40%, scattered, and are drawn into it.
+- **Motion:** 0.0 s pill drops with `spring.pop`. 0.1 s the background light crossfades amber to emerald over 800 ms and the grid returns. 0.35–1.3 s absorb: the three fragments curve into the pill one after another, 150 ms apart, shrinking to nothing; the pill swells 4% as each lands and settles. 1.3–2.5 s the pill rests; a single slow emerald ring expands from it and fades.
+- **Text:** Pill: `ALFRED` · `LIVE COPILOT`. The dot does **not** pulse: it is idle (claims register).
+- **Sound:** Downbeat of the music on the landing, with a soft low thud. Reverse-swell whisper for each fragment. Voiceover V2 begins at 0:09.2: "Meet ALFRED."
+- **Why:** The product enters as the answer to the mess, and takes the mess away. This is the only bouncy move in the film.
+
+**Shot 05. Wordmark.** 0:10.5–0:14.0
+
+- **Seen:** Pill at top centre. Under it the wordmark, the tagline, and the descriptor in mono.
+- **Motion:** 0.0 s wordmark letters rise from behind a baseline mask, 50 ms apart, 430 ms each. 0.6 s the tagline arrives by word rise. 1.2 s the descriptor fades up with its dot. 1.6–3.0 s hold; the camera drifts in 3%. 3.0 s the wordmark block starts to leave: it slides 220 px left, blurs and fades (350 ms), handing the frame to shot 06.
+- **Text:** `ALFRED` (250 px) · "Your agency. In sync." (58 px) · `THE LIVE COPILOT FOR AGENCY SALES CALLS`.
+- **Sound:** Pulse enters the music. Voiceover: "The live copilot for agency sales calls."
+- **Why:** Name, promise, category, once and clearly, at the point of highest attention.
+
+**Shot 06. Where it lives.** 0:14.0–0:18.0
+
+- **Seen:** The camera pulls back and the pill is revealed to be sitting at the top of a simplified desktop: a thin menu bar line, and a call window with two rounded tiles marked `AC` and `You`. Caption at the right. The cursor enters and clicks the pill, which opens into the panel over the call window; the cursor then presses `Start Listening`.
+- **Motion:** 0.0–0.8 s camera pull-back to 0.7× (`ease.move`): the desktop elements fade and scale up from 92% as they are revealed. 0.5 s caption arrives by word rise. 1.1 s cursor enters from the lower right and travels to the pill (500 ms). 1.7 s press: the pill opens into the full panel (`spring.morph`), showing the copilot tab with its idle status line and the `Start Listening` button. 2.3 s cursor moves to the button (400 ms). 2.8 s press: the button changes to `Stop Listening`, the header badge changes to `LISTENING`, and the dot begins to pulse. 3.0 s the `AC` tile's border lights softly as the client starts to speak. 3.4–4.0 s the camera begins to move right and in, toward the T2 position.
+- **Text:** Caption headline: "Top of your screen." Supporting line: "Listens only when you say so." Pill: `LIVE COPILOT`; header badge after the press: `LISTENING`. Idle wording from `STATUS` in `ui/notch.py`: badge `Idle`, status line "Not listening".
+- **Sound:** Click, morph whoosh, click, soft switch. Voiceover V3: "It listens only when you say so."
+- **Why:** Answers "where is it and is it always recording?" before the viewer asks. Consent is a product decision; showing it earns the trust the next three shots spend.
+
+#### Act III. Three proofs (0:18–0:48). Emerald.
+
+**Shot 07. Hear.** 0:18.0–0:23.0
+
+- **Seen:** T2. The camera closes on the open panel until it stands on the right of the frame; the desktop falls away behind it. Left: eyebrow, headline, supporting line, and a four-part progress bar. In the panel: header, tabs, the cue card (empty, shimmering), the leverage card, the live transcript, two buttons.
+- **Motion:** 0.0–0.8 s the camera move completes (`ease.move`) while the call window and menu bar fade and slide out left. 0.8 s eyebrow line draws and the headline arrives by word rise; supporting line 400 ms later. 1.0–2.4 s the transcript types the client's sentence at about 65 characters a second; the header waveform is tall while it types. 1.8 s the cue card's skeleton lines begin to shimmer. 2.6 s the cue resolves by word rise, 45 ms a word, `$18,500` in emerald; the card's border and glow rise with it; two-note chime. 3.6–4.4 s hold. 4.4 s the camera begins the push-in for shot 08.
+- **Text:** `01 LIVE COPILOT` · "Hears the call. Tells you what to say next." · "Live transcript in. A ready-to-say cue out." Panel text as in section 12.
+- **Sound:** Soft air on the camera move. Key ticks under the transcript. Chime on the cue. Voiceover V4: "It hears the question, and hands you the next line."
+- **Why:** Proof one, and the centre of the film: question in, sentence out.
+
+**Shot 08. Hear, close.** 0:23.0–0:26.0
+
+- **Seen:** T3. The cue card fills most of the frame, square to the lens. The leverage card is visible beneath it; everything else is blurred and dim. The left caption has left the frame.
+- **Motion:** 0.0–0.8 s push-in to 1.8×, tilt flattens to 0°. 0.9 s the leverage badge `High Power` pops (`spring.pop`) and its sentence rises in. 1.3 s a thin emerald underline draws under `$18,500`. 1.5–2.5 s hold. 2.5 s pull back begins (500 ms), tilt returns.
+- **Text:** The cue, now 55 px on screen. Super, bottom left: "Ready to say out loud."
+- **Sound:** Music lifts slightly. Voiceover: "Ready to say out loud."
+- **Why:** Lets the viewer actually read the product's best output. The wide shot shows that it works; the close shot shows that it is good.
+
+**Shot 09. Hold.** 0:26.0–0:31.0
+
+- **Seen:** T2. The tab highlight slides to `Negotiation`. The pane shows the target, floor and maximum concession, the margin bar, the live price, and three trade levers. New caption on the left.
+- **Motion:** 0.0 s cursor clicks `Negotiate & Estimate`; the tab highlight glides right, stretching 14% in transit; the copilot pane leaves left (250 ms) as the negotiation pane arrives from the right (450 ms). 0.3 s the old caption exits up; 0.5 s the new one arrives. 1.2 s cursor to lever one, press at 1.5 s: tick draws, row tints emerald, the price rolls by odometer from $18,500 to $16,000, the knob glides left. 2.5 s cursor to lever two, press at 2.8 s: $16,000 to $15,000. 3.8 s cursor to lever three, press at 4.1 s: the `+$600 ARR` badge pops beside the price. 4.5 s the camera begins the push-in for shot 10.
+- **Text:** `02 NEGOTIATION` · "Trade scope, not margin." · "Every concession has a price." Levers as in `core/quoter.py`.
+- **Sound:** Switch on the tab. Click and a fine ratchet on each roll. Voiceover V5: "When they push on price, trade scope, not margin."
+- **Why:** Proof two. Each click is a trade, and the price visibly answers each one.
+
+**Shot 10. Hold, close.** 0:31.0–0:34.0
+
+- **Seen:** T3. The margin card as the application draws it: the bar, the knob, `Live quoted $15,000`, `+$600 ARR`, `Conceded $3,500`. The film adds two annotations outside the card, in the caption typeface: a fine marker line at the left end of the bar with `FLOOR $14,000`, and a bracket over the remaining emerald span reading `$1,000 above your floor`.
+- **Motion:** 0.0–0.8 s push-in to 2.0×. 0.9 s the floor marker draws upward (300 ms) and a soft pulse runs along the remaining emerald span between the floor and the knob. 1.1 s the bracket and its figure rise in. 1.3–2.4 s hold. 2.4 s the annotations fade; pull back and the scroll for shot 11 begin together (the one place two large moves overlap; the scroll is inside the panel, so it reads as one gesture).
+- **Text:** In the panel: `$15,000` · `+$600 ARR` · `Conceded $3,500`. Film annotations: `FLOOR $14,000` · `$1,000 above your floor`. Super: "Your floor holds."
+- **Sound:** Low confirm tone on the floor pulse. Voiceover: "Your floor holds."
+- **Why:** The emotional payoff of the negotiation: there is still room, and you can see it.
+
+**Shot 11. Quote.** 0:34.0–0:40.0
+
+- **Seen:** T2. Inside the same tab the content has scrolled to the Smart Quoter: three service chips, two segmented controls, a large result card reading `Select a service`, two buttons.
+- **Motion:** 0.0–0.7 s scroll settles (`spring.glide`); caption changes as in shot 09. 1.0 s press `FastAPI backend`: tick, chip tints, the result card swaps to a range and rolls to $8,000 – $10,400. 1.8 s press `Web application`: $13,000 – $16,900. 2.7 s press `4–6 weeks`: the segment highlight glides; $16,250 – $21,125. 3.6 s press `3 months`: highlight glides; $19,500 – $25,350, the `SUPPORT $1,200/MO` badge pops, the card's border and glow rise. 4.2–5.4 s hold on the final range. 5.4 s cursor to `Log Deal to CRM & Pipeline`, press at 5.8 s.
+- **Text:** `03 SMART QUOTER` · "A quote before they finish asking." · "Services, timeline, retainer. One price range."
+- **Sound:** Clicks, switch on each segment, ratchet on each roll, slightly brighter each time. Voiceover V6: "Need a number? Services, timeline, retainer. The range is already there."
+- **Why:** Proof three. Four clicks, four visible answers, one number big enough to read from across a room.
+
+**Shot 12. Save.** 0:40.0–0:44.0
+
+- **Seen:** T2. Tab highlight on `Deals CRM`. The pane as the application draws it: the heading "Log Deal to Agency CRM & Ledger", the line "Saved to the local deals database and pipeline", a short form already filled, and a wide save button. After the press, the application's toast.
+- **Motion:** 0.0 s tab glide and pane change. 0.4 s the five field values slide in, 80 ms apart. 0.3 s caption change. 1.6 s cursor to the save button, press at 2.0 s: the button dips. 2.1 s the toast rises from the lower edge of the panel with `spring.settle`: a tick that draws itself, then `Saved to Deals DB · Acme · SaaS MVP Build & Retainer · $15,000`. 2.4 s the line "Saved to the local deals database and pipeline" under the heading brightens once. 2.6–4.0 s hold.
+- **Text:** `04 DEALS` · "Every deal saved. On your machine." · "Quotes and deals go into a local database." Toast as above.
+- **Sound:** Click, then one warm ding. Voiceover V7: "One click saves the deal, on your machine."
+- **Why:** Closes the loop of the call and makes the one privacy statement the film is entitled to make.
+
+**Shot 13. Control.** 0:44.0–0:48.0
+
+- **Seen:** T2. Tab highlight on `Privacy`. The pane shows two controls, large: a `Mute listening` button and the audio source row. Then the panel folds to the pill and opens again.
+- **Motion:** 0.0 s tab glide and pane change; caption change. 0.9 s cursor presses `Mute listening`: the button reads `Resume listening`, the header badge changes to `MUTED`, the dot stops pulsing. 1.6 s press again: `LISTENING`, pulse returns. 2.2 s a keycap pair `⌘` `K` rises into the lower left of the caption column and presses down (150 ms); the panel folds to the pill with `spring.morph`. 2.9 s the keycaps press again; the panel opens. 3.4 s the left caption exits; the camera begins to centre on the panel for the match cut.
+- **Text:** "You stay in control." · "Mute it, or tuck it away with one shortcut." · keycaps `⌘ K`.
+- **Sound:** Switch on each press, morph whooshes. Music thins. Voiceover V8: "Mute it or tuck it away. One shortcut."
+- **Why:** A copilot that listens has to be easy to silence and dismiss. It also shows the morph twice more, quickly, which makes the pill-and-panel idea stick.
+
+#### Act IV. The resolve (0:48–0:54 and 0:54–1:00). Emerald.
+
+**Shot 14. Callback.** 0:48.0–0:54.0
+
+- **Seen:** The framing of shot 01 exactly, now lit emerald, with the pill resting at top centre reading `LISTENING`. The same label, the same question. Under it `You:`, and this time an answer.
+- **Motion:** 0.0 s match cut: the panel folds to the pill and travels to top centre while the centred text block of shot 01 fades up in the same position and size as before (500 ms). 0.2–1.6 s the question arrives exactly as in shot 01. 1.6 s the waveform flattens; `You:` and the caret appear as in shot 02. 1.9 s the pill's dot gives one brighter pulse and a hairline of light runs from the pill down to the caret (300 ms). 2.1–3.6 s the answer types at a steady, human speed. No counter appears. 3.7 s a small emerald tick draws at the end of the line. 3.8–6.0 s hold.
+- **Text:** `CLIENT · LIVE CALL` · "So… what would this cost us?" · You: "Six weeks, at $18,500. Let's confirm your core workflows first."
+- **Sound:** Music breaks down to the pad of the opening, now in a major colour. Murmur under the question; key ticks under the answer; the cue chime from shot 07 resolves on the tick. Voiceover V9 begins at 0:48.8: "Next time they ask what it costs, you already know."
+- **Why:** The whole argument in six seconds, measured against the viewer's memory of the opening. No latency figure is shown or implied by a counter (claims register); the point is the absence of the scramble, not a stopwatch.
+
+**Shot 15. End card.** 0:54.0–1:00.0
+
+- **Seen:** As shot 05: pill, wordmark, tagline, end line.
+- **Motion:** 0.0 s the question and answer rise and fade (300 ms). 0.3 s wordmark letters rise as in shot 05; 0.9 s tagline; 1.5 s end line. 2.0–5.2 s hold with a 3% drift in; the pill's dot pulses slowly. 5.2–6.0 s fade to black; the music's tail rings out.
+- **Text:** `ALFRED` · "Your agency. In sync." · end line or call to action.
+- **Sound:** Resolve to the home chord at 0.0 s. Voiceover V10 at 0:55.0: "ALFRED. Your agency, in sync."
+- **Why:** End on the name and one action, held long enough to act on.
+
+### 13.3 Attention map
+
+Where the eye should be, shot by shot. If a styleframe pulls the eye elsewhere, the frame is wrong.
+
+| Shots | First look | Second look |
+| :--- | :--- | :--- |
+| 01–03 | The question | The counter |
+| 04–05 | The pill | The wordmark |
+| 06 | The pill in its place | The Start Listening press |
+| 07 | The headline | The cue card resolving |
+| 08 | `$18,500` | The leverage badge |
+| 09 | The lever being pressed | The price rolling |
+| 10 | The gap between knob and floor | The badge |
+| 11 | The chip being pressed | The range |
+| 12 | The save button | The toast |
+| 13 | The mute button | The keycaps |
+| 14 | The question | The answer |
+| 15 | The wordmark | The end line |
+
+## 14. Cut-downs
+
+All are assembled from the hero film's shots; none needs new design, only re-timing and the layout for the aspect ratio.
+
+| Deliverable | Length | Shots used | Notes |
+| :--- | :--- | :--- | :--- |
+| B. Social cut, 9:16 | 30 s | 01+02 (0–4 s) · 04+05 (4–7.5) · 07 (7.5–13) · 09 with the end of 10 (13–19) · 11 (19–24) · 14 shortened (24–27) · 15 (27–30) | Caption above, panel below at full width. Text inside the safe area of section 7. The question appears in the first second |
+| C. Teaser | 15 s | 01 (0–2.5) · 04 (2.5–4.5) · 08 (4.5–8) · 10 (8–11) · 15 (11–15) | Two close-ups carry it. No voiceover; three supers |
+| D. Loop | 6 s | Pill at rest (0–0.8) · morph open (0.8–1.4) · cue resolves (1.4–4.0) · morph closed (4.4–5.0) · rest (5.0–6.0) | First and last frames identical. No sound, no text outside the panel |
+| E. Stills | | Poster: shot 08 at 1.5 s. Features: shot 07 at 3.8 s, shot 10 at 1.3 s, shot 11 at 4.2 s | Rendered as PNG from the same source |
+
+## 15. Production lifecycle
+
+Thirteen phases. Each has an output, and a gate that must be passed before the next one starts. The owner approves at the gates marked **Review**. Changes are cheapest in phases 2–5 and most expensive after phase 7, so decisions are pulled forward.
+
+| # | Phase | What happens | Output | Gate to pass |
+| :--- | :--- | :--- | :--- | :--- |
+| 0 | Discovery | Read the product, its state and its rules. Collect facts and limits. Study references | Background, audience, claims register (sections 2–6) | Every claim has a source |
+| 1 | Strategy | Fix the objective, the audience, the single proposition and the measures | Sections 3–5 | **Review 1:** proposition agreed |
+| 2 | Script | Write the voiceover and the on-screen text; time it; make it work muted | Section 12 | Every line under 90% fill; every line has a muted equivalent |
+| 3 | Art direction | Fix color, type, layouts, motion tokens, sound direction | Sections 8–11 | Tokens complete enough to build from |
+| 4 | Storyboard | Break the script into shots: framing, motion, text, sound, purpose | Sections 13–14 | **Review 2:** storyboard and open decisions (section 18) signed off |
+| 5 | Styleframes | Build one finished still for each of the four layouts and each new element (desktop, close-up, keycaps, fragments) | 8 stills in `out/styleframes/` | **Review 3:** the look is approved on stills, before anything moves |
+| 6 | Animatic | Block all fifteen shots at final timing with static frames and simple moves, a scratch voice and the temp music | A 60 s animatic | **Review 4:** timing, order and readability approved. The script is locked here |
+| 7 | Build system | Refactor the project for the plan: time in seconds, 60 fps, tokens, camera, odometer, layout context for aspect ratios, one file per shot | Working scaffolding; the animatic runs on it | Lint clean; duration check passes |
+| 8 | Animation | Animate shot by shot, in story order, each to finished motion | Fifteen finished shots | Each shot passes its acceptance checks (section 17) |
+| 9 | Sound | Licensed music fitted to the grid; effects placed; final voice recorded or generated; mix; captions written | Final soundtrack, `.srt`, licence file | Loudness in range; sync within 2 frames |
+| 10 | Polish | Grain, light, close-up focus, motion blur test, color check on a phone and a laptop | Picture lock | **Review 5:** final picture and sound approved |
+| 11 | Versions | Build the social cut, the teaser, the loop and the stills from the locked shots | Deliverables B–E | Each passes the format checks |
+| 12 | Delivery and upkeep | Render masters, verify files, write the release notes, archive the source. Record what must change when the interface changes | Files in `out/`, a delivery table, an upkeep note | **Review 6:** release approved (decision D5 satisfied) |
+
+Reviews 1 and 2 are requested with this document. Reviews 3 to 6 each produce something to look at before more work is spent.
+
+**Upkeep after release.** The film is code, so it can follow the product. When a label, price or tab changes in the application, the matching text in `src/panes/` changes and the film is re-rendered. The claims register is re-read before every re-render.
+
+## 16. Build approach
+
+A plan for phase 7; nothing here is built yet.
+
+| Area | Approach |
+| :--- | :--- |
+| Tool | Remotion 4 (React), already set up in this folder. Free for individuals and teams of up to three |
+| Time | All timing written in seconds and converted with the composition's frame rate, so 60 and 30 fps both render correctly. v0.1 is written in frames at 30 fps and is converted |
+| Structure | `src/shots/Shot01…Shot15.tsx`, one file per shot, each reading its window from `timeline.ts`. The notch, the cursor and the camera stay in one persistent layer above the shots, because the notch must never be cut |
+| Tokens | `src/motion.ts` holds the springs, curves, bands and staggers of section 10.2, with the duration-and-bounce conversion. No shot defines its own easing |
+| Camera | One `Camera` wrapper with keyframed position, scale and tilt, plus a focus setting that blurs and dims everything outside a named card |
+| New components | `Odometer`, `Desktop` (menu bar and call window), `Keycaps`, `Fragments`, `Grain`, `PrivacyPane` |
+| Aspect ratios | A layout context gives every shot the frame size and orientation, so the same shots render at 16:9 and 9:16 |
+| Sound | `Soundtrack.tsx` reads the same timeline. Loudness needs a full ffmpeg build; the one bundled with Remotion lacks the filters, so `ffmpeg-static` is added as a development dependency inside this folder |
+| Checks | `npm run lint`; a script that fails if the shots do not sum to 60 s or a voiceover line exceeds 90% fill; a script that renders one still per shot into a contact sheet for review |
+| Renders | `npm run render` for the hero; one script per deliverable |
+
+## 17. Acceptance criteria
+
+A shot, and then the film, is done when all of these are true.
+
+| Area | Test |
+| :--- | :--- |
+| Truth | Every word and number on screen appears in the claims register as Allowed |
+| Readability | Every line holds for at least 0.3 s a word plus 0.5 s; every final number holds 0.8 s |
+| Legibility | Anything the viewer must read is at least 28 px tall on a 1080p frame; text contrast is at least 4.5:1 against what is behind it |
+| Safe area | No key text within 100 px of the edge at 16:9, or inside the platform zones at 9:16 |
+| One mover | At no moment are two unrelated primary elements in motion (the single exception is noted in shot 10) |
+| Tokens | No easing or duration outside section 10.2 |
+| Accent | At most one emerald focal point per frame; no red anywhere |
+| Muted | The film is understood with the sound off (checked by watching it that way) |
+| Sync | Every effect lands within 2 frames of its picture event; act changes land on bar lines |
+| Loudness | About −14 LUFS integrated, true peak at or below −1 dBTP, no clipping |
+| Comfort | No full-frame flash; nothing blinks faster than three times a second |
+| Files | Resolution, frame rate, codec, length and audio format match section 7, checked with ffprobe |
+| Licences | Every audio file and font has an entry in `public/audio/LICENSES.md` |
+| Human check | The finished film has been watched and heard from start to finish by the owner on a laptop and on a phone |
+
+## 18. Open decisions and risks
+
+Each decision has a default. Work proceeds on the default unless the owner says otherwise.
+
+| ID | Decision | Default | Affects |
+| :--- | :--- | :--- | :--- |
+| D1 | Call to action and address for the end card | None. The end line lists the three features; a slot is ready | Shot 15, measures |
+| D2 | Voiceover: none, generated, or recorded; which voice | Muted-first, no final voice. A scratch voice from the Mac's built-in speech is used for timing only and never shipped | Phases 6 and 9, deliverable F |
+| D3 | Music track and its licence | The v0.1 track is treated as temporary. A track with a written licence is chosen in phase 9; its tempo may re-time the grid | Section 11, phase 9 |
+| D4 | Platform and screen-share claims | Held out of the film until checked on real Windows | Claims register |
+| D5 | Publishing before the live pipeline has run on a real call | Build the film now; do not publish until one real call has run end to end | Review 6 |
+| D6 | Frame rate | 60 fps | Section 7, render time |
+| D7 | Length of the hero film | 60 s. A 45 s version would drop shots 08, 10 and 13 | Section 13 |
+| D8 | Typeface | Inter and JetBrains Mono in the film, although the application uses system fonts | Section 9.2 |
+| D9 | Which deliverables | A, D and E first; B and C after picture lock; A2 on request | Section 7, phase 11 |
+| D10 | The numbers do not tell one story: the price is traded from $18,500 to $15,000 (shot 09), then the quoter shows $19,500 – $25,350 (shot 11), then the deal is saved at $15,000 (shot 12). Each figure is what the application computes, but the quote sits above both the target and the saved deal | **Not settled; needs the owner.** Recommended: put Quote before Hold and quote without a retainer, which gives $16,250 – $21,125. The $18,500 target then sits inside the range, the levers trade it down to $15,000 by cutting scope, and the retainer arrives as the third lever. This swaps shots 09–10 with 11 and changes V5 and V6 | Shots 09–12, script, cut-downs |
+
+| Risk | Likelihood | Effect | Response |
+| :--- | :--- | :--- | :--- |
+| The film shows the live cue before the pipeline has run for real | Certain today | A claim that cannot yet be demonstrated | D5: hold publication; the film itself is unaffected |
+| Music licence unclear | Certain for the temp track | Cannot publish | D3: replace in phase 9; keep the licence file |
+| The interface changes after picture lock | Likely | The film shows old labels | The film is code; upkeep rule in section 15 |
+| 60 fps doubles render time and file size | Certain | Slower reviews | Review renders at 30 fps and half scale; masters at 60 |
+| Small interface text is unreadable on a phone | Likely | Proofs are missed | The two close-up shots exist for this; the 28 px rule |
+| The product first appears at 0:08, later than source 3 advises | Certain by design | Some viewers leave before the reveal | The opening shows a call the audience recognises; the animatic tests retention of attention; the fallback is a 5 s Act I (shot 03 shortened to its line and the cut). The social cut reveals at 0:04 and the teaser at 0:02.5 |
+| Too many ideas for 60 s | Possible | Rushed reading | The animatic is the test; shot 13 is the first to go |
+| Nobody has watched the result | Certain until done | Motion feel and mix unjudged | The human check in section 17 is a gate, not a courtesy |
+
+## 19. What carries over from rough cut v0.1
+
+| v0.1 | In this plan |
+| :--- | :--- |
+| Look: palette, type, background, panel, tilt | Kept; grain and the following light added |
+| Pill-to-panel morph | Kept; respecified with the tokens of section 10.2 |
+| Panes: copilot, negotiation and quoter, deals | Kept; a privacy pane is added |
+| Cursor path and press | Kept; travel and press re-timed to tokens |
+| Hook with the question and the counter | Kept and extended into shots 01–03, with the fragments and the cut to black |
+| Pill reading `LISTENING` at the reveal (v0.1 joins a call already in progress, so this is not false) | Changed: the film now shows the idle pill, `LIVE COPILOT`, and the Start Listening press before anything is heard |
+| Deal list in the Deals pane, the `ABOVE FLOOR` badge, the button that turns into "Saved" | Removed: none of them is in the application (section 21). Replaced by the real toast and by annotations outside the panel |
+| Count-up numbers | Replaced by the odometer |
+| 30 fps, frames as the unit | 60 fps, seconds as the unit |
+| Missing | Desktop context and consent (06), both close-ups (08, 10), control (13), callback (14), voiceover, captions, cut-downs |
+
+## 20. Sources
+
+Read for this brief on 2026-11-27.
+
+1. Apple, "Animate with springs", WWDC 2023. Springs keep position and speed continuous; duration and bounce as the two parameters; bounce 0 as the default, about 0.15 as brisk, 0.3 as noticeably bouncy, above 0.4 as too much for interface elements. https://developer.apple.com/videos/play/wwdc2023/10158/
+2. Google, Material Design 3, "Easing and duration: tokens and specs". The emphasized decelerate and accelerate curves and the short, medium, long and extra-long duration bands used in section 10.2. The page notes that Material's newer expressive system uses springs. https://m3.material.io/styles/motion/easing-and-duration/tokens-specs
+3. Motionimo, "SaaS Launch Videos: Product Animation Examples and How to Plan One" (2026). Four styles of launch film; script before style; simplify the interface; styleframes then animatic; plan every format; 45 to 90 seconds; show the product early; end on the name and one action. https://motionimo.xyz/blog/saas-launch-video-examples
+4. Earnedits, "How SaaS UI Animations Are Built" (2026). Six techniques (mockup stage, cursor choreography, micro-interactions, eased camera, flows, polish) and the rule that one element moves at a time. https://earnedits.com/how-saas-ui-animations-are-built/
+5. Wistia, "How to Choose the Right Marketing Video Length for Any Goal" (2025), from its State of Video analysis of over 13 million videos. Under one minute for awareness and social; about 52% average engagement for videos under a minute. https://wistia.com/blog/optimal-video-length
+6. Forbes, "Verizon Media Says 69 Percent Of Consumers Watching Video With Sound Off" (2019), reporting the Verizon Media and Publicis Media survey. https://www.forbes.com/sites/tjmccue/2019/07/31/verizon-media-says-69-percent-of-consumers-watching-video-with-sound-off/
+7. bundle.social, safe-zone checker for Reels, TikTok and Shorts. Source of the starting margins for 1080×1920; platform overlays change, so these are re-checked at delivery. https://bundle.social/tools/safe-zone-checker
+8. Remotion agent skills (`remotion-best-practices`): layout minimums for video, timing in seconds from the frame rate, transitions. https://github.com/remotion-dev/skills
+9. akcodez, `promo-video-skill`: narrative templates and the two-format layout pattern. https://github.com/akcodez/promo-video-skill
+
+Films named in source 3 as examples of the product-interface style, to watch during phase 5 (not viewed for this brief): Zenflow promo by Anyway Studio, n8n product video by Giovane Alencar, Weavy timeline by MO MO.
+
+Not verified from a primary source: the −14 LUFS loudness target (common practice for online platforms) and the 150-words-a-minute narration pace (a planning assumption, replaced by the measured scratch voice in phase 6).
+
+## 21. Corrections in version 1.1
+
+A check of this document against the application on 2026-11-27 found these errors in version 1.0. All are corrected above except the last, which is a decision.
+
+| Error in 1.0 | Correction |
+| :--- | :--- |
+| Shot 12 showed a list of saved deals inside the notch, although section 6 rules the dashboard out. The Deals tab has no list | Shot 12 now ends on the application's toast; the claims register names the list as not allowed |
+| Shot 10 put `$1,000 ABOVE FLOOR` and a floor line inside the panel. The application shows `Conceded $3,500` there | The panel keeps its real labels; the floor marker and the figure are film annotations outside it. Section 6 states the rule |
+| Section 6 said the two extra deals came from the mockup. The mockup's rows are "Forma Studio · 3D Design Suite, $24,000" and "Northstar · Enterprise Cloud Migration, $32,000", and they belong to the unbuilt dashboard | The rows are gone with the list |
+| The ⌘K claim had no limit | It is allowed only while the notch is the active window |
+| Section 19 called the `LISTENING` pill of v0.1 a mistake | v0.1 joins a call in progress, so it is not false; the plan changes it to show consent first |
+| Shot 06 pointed to `ui/tabs.py` for the idle wording | It is `STATUS` in `ui/notch.py` |
+| The color rule allowed amber only before 0:08, but the application's `MUTED` badge is amber | One exception written into section 9.1 |
+| The quote range sits above the target and the saved deal | Open as decision D10 |

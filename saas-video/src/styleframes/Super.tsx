@@ -28,13 +28,19 @@ export const Super: React.FC<{
    * starts under it and is whole where the line begins.
    */
   readonly under: number;
+  /**
+   * The top of the highest label of the film's that stands between that card
+   * and the line, in frame px: the ground is whole from there (section 9.2).
+   * Without one it is whole where the line begins.
+   */
+  readonly labelsFrom?: number;
   readonly children: string;
-}> = ({under, children}) => (
+}> = ({under, labelsFrom = LINE_TOP, children}) => (
   <>
     <AbsoluteFill
       style={{
         opacity: GROUND.strength,
-        backgroundImage: `linear-gradient(to bottom, transparent ${under}px, ${GROUND.color} ${LINE_TOP}px)`,
+        backgroundImage: `linear-gradient(to bottom, transparent ${under}px, ${GROUND.color} ${Math.min(labelsFrom, LINE_TOP)}px)`,
       }}
     />
     <div

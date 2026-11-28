@@ -29,17 +29,33 @@ const LABEL_INSET = 14;
 // The eyebrow's setting (section 9.2). Its baseline is the marker's foot.
 const FLOOR_LABEL = {size: 23, weight: 500, tracking: '0.16em', color: MARKER.color};
 
-// The bracket's line is the shot's second look and has to be read. The amount
-// is the accent: at 36 px it is the largest emerald text on screen (the
-// card's `+ $600 ARR` is drawn at 34 px). The words are white at the 28 px
-// that anything to be read needs, which ends the line under the bracket's
-// end. Its capitals begin 46 px under the card's edge.
+// The bracket's line is the shot's second look and has to be read (section
+// 9.2, `Annotation labels`). The amount is the shot's emerald focal point: at
+// 56 px it stands with the card's figures, which the camera draws at 54 px,
+// under its live price (62 px) and over its `+ $600 ARR` (34 px). The words
+// are white at the 28 px that anything to be read needs, on the amount's
+// baseline. The line is anchored at its left and runs past the bracket's end.
+// Its digits begin 46 px under the card's edge.
 const FIGURE = {
-  baseline: 72,
+  baseline: 87,
+  // The line's highest ink over its baseline, as rendered: the `$`, taller
+  // than a digit (41 px).
+  ascent: 47,
   gap: 9,
-  amount: {size: 36, weight: 600, tracking: '-0.02em', color: C.emerald},
+  amount: {size: 56, weight: 600, tracking: '-0.02em', color: C.emerald},
   words: {size: 28, weight: 500, tracking: '-0.01em', color: C.strong},
 };
+
+/** The card's lower edge as the camera draws it, on a whole pixel of the frame. */
+const cardEdge = (camera: Camera) =>
+  Math.round(pushedIn(camera, {x: MARGIN_CARD.x, y: MARGIN_CARD.y + MARGIN_CARD.h}).y);
+
+/**
+ * The top of the higher label, the bracket's line, in frame px: a ground
+ * behind the labels has to be whole from here down (section 9.2).
+ */
+export const floorLabelsTop = (camera: Camera) =>
+  cardEdge(camera) + FIGURE.baseline - FIGURE.ascent;
 
 export type FloorAnnotationsProps = {
   /** The push-in the panel is drawn with. */
@@ -71,7 +87,7 @@ export const FloorAnnotations: React.FC<FloorAnnotationsProps> = ({
   const under = MARGIN_CARD.y + MARGIN_CARD.h;
   const floorEnd = pushedIn(camera, {x: MARGIN_BAR.x, y: under});
   const fillEnd = pushedIn(camera, {x: marginBarX(share), y: under});
-  const edge = Math.round(floorEnd.y);
+  const edge = cardEdge(camera);
   const left = Math.round(floorEnd.x);
   const right = Math.round(fillEnd.x);
   const labelX = left + LABEL_INSET;

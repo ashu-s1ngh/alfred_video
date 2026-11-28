@@ -29,11 +29,14 @@ export const HEAR_PANEL: PanelContent = {
     cueCaption: 'Say this next · real-time cue',
     // ui/tabs.py 98 with money_short(18500); the stylesheet leaves its case alone.
     targetBadge: 'Target $18.5k',
-    cue: '“A six-week MVP is completely achievable at $18,500. Let’s confirm your core workflows and API integrations first.”',
+    // ui/tabs.py DEMO_CUE in full (D13). Its apostrophe is typed straight;
+    // here it is the curly one that goes with its own curly quotes.
+    cue: '“A six-week MVP is completely achievable at $18,500. Let’s confirm your core workflows and API integrations first before finalizing scoping.”',
     cueAccent: ['$18,500'],
     leverageCaption: 'Leverage detected',
+    // ui/tabs.py DEMO_LEVERAGE, both parts in full (D13).
     leverageBadge: 'High Power',
-    leverageLine: 'Firm 6-week launch. Hold target price; trade scope if pushed.',
+    leverageLine: 'Client has firm 6-week launch. Hold target price; trade scope if pushed.',
     matrixButton: 'Open Matrix',
     transcriptCaption: 'Live transcript',
     speaker: 'Client:',
@@ -44,7 +47,7 @@ export const HEAR_PANEL: PanelContent = {
   },
 };
 
-/** The panel's state in shot 07's hold (3.6–4.4 s), which shot 08 starts from. */
+/** The panel's state in shot 07's hold (3.9–4.4 s), which shot 08 starts from. */
 export const HEAR_HOLD: CopilotState = {
   // Shot 07: the card's border and glow rise with the cue at 2.6 s and hold.
   cueGlow: 1,

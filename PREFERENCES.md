@@ -41,7 +41,7 @@ Every standing preference the owner has given, in one place. They apply to the m
 
 ## Background work
 
-- Nothing is left running in the background after a turn: no background tasks, monitors, routines or agents.
+- Nothing is left running in the background after a turn: no background tasks, monitors, routines or agents. A routine the owner asks for is made easy to remove and is deleted as soon as the owner says so.
 
 ## Workspace
 

@@ -13,25 +13,26 @@ Tracks the plan in `CREATIVE_BRIEF_AND_STORYBOARD.md` ("the brief"). Phase numbe
 
 | | |
 | :--- | :--- |
-| Phase | Phases 0–4 of 0–12 are written: discovery, strategy, script, art direction, storyboard. Review 2 was given on 2026-11-28, so building may start. Decision D10 is settled and written into the script, the shot list, shots 09–12, the claims register, the attention map and the cut-downs; only the reasons to believe (§5) still show the old order. Phase 5 has started: stills can be rendered and the baseline is compared with the brief |
+| Phase | Phases 0–4 of 0–12 are written: discovery, strategy, script, art direction, storyboard. Review 2 was given on 2026-11-28, so building may start. Decisions D11 (the 28 px rule is a font size) and D12 (the quote selects `3D rendering`, not `Web application`) were settled the same day and are in the brief. Decision D10 is settled and written into the script, the shot list, shots 09–12, the claims register, the attention map, the cut-downs and the reasons to believe (§5); the brief still has to be marked version 1.2. Phase 5 has started: stills can be rendered and the baseline is compared with the brief |
 | Waiting on | Nothing that blocks. Review 1 (proposition and audience) was not asked separately and stays open |
-| Next item | Lane A: D10 step 3d, the reasons to believe (phase 4). Lane B: styleframe 07, step 4a, the still rebuilt from static parts (phase 5). After the D10 steps: phase 5's first styleframe (layout T2, shot 07) |
-| Last check | 2026-11-27: 16 findings in rough cut v0.1 (3 medium, 13 low, none fixed); 8 errors in the brief (7 corrected, 1 open as D10) |
-| Built so far | Rough cut v0.1: 39 s, 30 fps, `out/alfred-promo.mp4`. One baseline still of it: `out/styleframes/shot07-baseline.png` (`npm run styleframes`) |
+| Next item | Lane A: D13 written in once the owner has chosen (phase 4), then step 4b, the version 1.2 mark. Lane B: styleframe 07, step 5, the final still measured against §9.2 (phase 5). After the D10 steps: phase 5's first styleframe (layout T2, shot 07) |
+| Last check | 2026-11-28: the video code checked for bugs by two agents; 11 new items B1–B11 (4 on screen, 7 project faults and cleanups), B1, B2, B3, B5 and B6 fixed; lint, render, stills and bundle run clean. 2026-11-27: 16 findings in rough cut v0.1 (3 medium, 13 low; F10 and F13 fixed); 8 errors in the brief (7 corrected, 1 open as D10) |
+| Built so far | Rough cut v0.1: 39 s, 30 fps, `out/alfred-promo.mp4` (re-rendered 2026-11-28 with fixes B1, B2, B3, F10 and F13). Two stills (`npm run styleframes`): `out/styleframes/shot07-baseline.png`, the rough cut held at frame 396, and `shot07.png`, a static panel set by props whose status row, timer and target badge follow the application whose state and tilt are shot 07 at 3.8 s, and whose type and colors follow §9.1 and §9.2 |
 | Implementation of the brief | Started 2026-11-28 with the styleframe tooling; nothing of the new look is built yet |
 
 | Phase | Items | Done |
 | :--- | ---: | ---: |
 | Rough cut v0.1 | 6 | 6 |
-| Findings from the check of 2026-11-27 | 16 | 0 |
+| Findings from the check of 2026-11-27 | 16 | 2 |
+| Bugs found in the check of 2026-11-28 | 11 | 5 |
 | Improvements for the rough cut | 18 | 0 |
 | 0 Discovery | 6 | 6 |
 | 1 Strategy | 5 | 4 |
 | 2 Script | 6 | 6 |
 | 3 Art direction | 7 | 7 |
-| 4 Storyboard | 18 | 14 |
-| Owner decisions | 10 | 10 |
-| 5 Styleframes | 17 | 3 |
+| 4 Storyboard | 21 | 18 |
+| Owner decisions | 12 | 12 |
+| 5 Styleframes | 17 | 7 |
 | 6 Animatic | 8 | 0 |
 | 7 Build system | 13 | 0 |
 | 8 Animation | 17 | 0 |
@@ -39,7 +40,7 @@ Tracks the plan in `CREATIVE_BRIEF_AND_STORYBOARD.md` ("the brief"). Phase numbe
 | 10 Polish | 7 | 0 |
 | 11 Versions | 7 | 0 |
 | 12 Delivery and upkeep | 8 | 0 |
-| **Total** | **180** | **56** |
+| **Total** | **196** | **73** |
 
 ---
 
@@ -52,7 +53,7 @@ Tracks the plan in `CREATIVE_BRIEF_AND_STORYBOARD.md` ("the brief"). Phase numbe
 - [x] Rendered to `out/alfred-promo.mp4`; lint clean; 13 frames checked by eye; audio track present and unclipped
 - [x] Known gaps recorded: not watched end to end by a person; music licence unconfirmed; the film never shows the Start Listening press (the brief adds it, shot 06)
 
-## Check of 2026-11-27: findings in rough cut v0.1 (none fixed)
+## Check of 2026-11-27: findings in rough cut v0.1 (F10 and F13 fixed)
 
 What was checked: lint and type-check (clean); the application's 817 tests (all pass); 80 frames of the film on contact sheets, including every transition; every label and number in the film against `ui/tabs.py`, `ui/notch.py`, `core/quoter.py` and the mockup; the rendered file's streams, color tags and web layout; the soundtrack's levels and the timing of each effect, measured from the file. Not checked: nobody has watched or listened to it; loudness in LUFS could not be measured with the bundled ffmpeg.
 
@@ -75,13 +76,13 @@ No finding stops the film from rendering or playing. "Carries over" marks a faul
 
 - [ ] **F8** The first 8 frames are an empty dark frame, so the default thumbnail is blank. Carries over: yes (shot 01 opens on a fade; set a poster frame or start with the label visible)
 - [ ] **F9** The notch is an empty black shape for about 8 frames while opening (209–216) and 12 while closing (1044–1056): the pill's face fades out before the panel's contents fade in. `src/Notch.tsx`. Carries over: yes (the morph is reused)
-- [ ] **F10** Each tab change passes through an empty panel for about 3 frames (449–452, 879–882): the old pane has gone before the new one appears. `src/Notch.tsx` (`Pane`). Carries over: yes
+- [x] **F10** (fixed 2026-11-28, with B1) Each tab change passed through an empty panel for about 3 frames (449–452, 879–882): the old pane had gone before the new one appeared. `src/Notch.tsx` (`Pane`): the two panes now overlap. Carries over: no longer
 - [ ] **F11** About 5 empty frames between the hook leaving and the pill arriving (109–114). Carries over: no (the brief makes this a deliberate cut to black)
 
 **Low: sound**
 
 - [ ] **F12** The mix is quiet: about −21 dBFS RMS with a peak of −3.9 dBFS, an estimated 6 dB under the usual online level. Carries over: yes (phase 9 measures it)
-- [ ] **F13** The effect files begin with 120 to 150 ms of silence that the timing does not allow for: each click sounds about 2 frames after the press, the ding about 8 frames after the save click. `src/Soundtrack.tsx`. Carries over: yes
+- [x] **F13** (fixed 2026-11-28) The effect files begin with silence that the timing did not allow for: each click sounded about 2 frames after the press, the ding about 8 frames after the save click. `src/Soundtrack.tsx` cuts the measured lead-in with `trimBefore` (click 122 ms, switch 100 ms, ding 142 ms) and places each click on its press frame. Measured on the rendered sound at 48 kHz: clicks start on their frame (+0.00), the switches +0.09 frames, the ding +0.21 frames after its frame. The whoosh has no silence, it fades in, and is left. Carries over: yes (phase 9 trims the new effects the same way)
 
 **Low: project**
 
@@ -90,6 +91,26 @@ No finding stops the film from rendering or playing. "Carries over" marks a faul
 - [ ] **F16** `tsc` checks every `.ts` and `.tsx` in the folder, including scratch files under `out/`, because `tsconfig.json` has no `include`
 
 **Already known, still open:** music licence unconfirmed; fonts load from the network at render time; the live pipeline has not run on a real call (D5).
+
+## Check of 2026-11-28: bugs in the video code
+
+Asked by the owner: check the code for bugs and fix them. Two agents checked, changing nothing: one read all 17 files of the rough cut and confirmed suspicions on rendered frames; the other ran lint, the full render, the stills, the bundle and the Studio (all exit 0, no warnings), probed the file (h264 High, yuv420p, 1920×1080, 1,170 frames at 30 fps, 39.000 s; AAC stereo 48 kHz, 39.019 s), and read the styleframe code, the script, the configuration and the two guides. Nothing found in: timeline constants, interpolation ranges and clamping, springs, determinism, hooks and keys, cursor coordinates, audio start frames, assets and fonts.
+
+Fixed one item per agent per turn. B1–B4 are faults on screen; B5–B11 are project faults and cleanups.
+
+- [x] **B1** (fixed 2026-11-28, with F10) A pressed button was hidden by its pane leaving: the exit started 7 frames before `T.negotiate` and `T.deals`, a frame before the click. `Pane` in `src/Notch.tsx` now leaves from `to` on for 8 frames and stays mounted that long, and the arriving pane starts 3 frames behind it, so the two cross over blurred. At the dip peaks (449, 877) the pane is opaque and sharp; no frame of either change has an empty panel; the closing (1040–1060) is pixel-identical; `timeline.ts` untouched
+- [x] **B2** (fixed 2026-11-28) Centred text sat left of centre: every word, the last on a line too, carried a right margin of 0.24em. `src/Words.tsx` gives the last word of a line none. Text centre against x = 960: tagline −7.5 px before, −0.5 px after (frames 190 and 1140); the question's second line −15.0 to +1.0 px, its first line −11.5 to +4.5 px (frame 70; the rest is not the margin and was not isolated). The left-aligned captions do not move by a pixel; the baseline still is byte-identical
+- [x] **B3** (fixed 2026-11-28) `$0 – $0` and `BUILD $0` were drawn over "Select a service" around frames 724–726: the three counters started at 0. `Quoter` in `src/panes/NegotiationPane.tsx` starts them at the first quote, and the placeholder is gone (4 frames) before the range appears. Frames 722–724 show the placeholder only, 725 on the range reading `$8,000 – $10,400`; from frame 742 the film is pixel-identical to before
+- [ ] **B4** The new deal row's wrapper is 50 px for a 46 px row, so its gap is 8 px against 4 px (frame 960). `src/panes/DealsPane.tsx` 150. Goes away with F1
+- [x] **B5** (fixed 2026-11-28) `saas-video/.gitignore` re-included only `public/audio/*.mp3` and `*.wav`. It now re-includes the six audio types the repo root ignores (`wav`, `mp3`, `m4a`, `flac`, `ogg`, `webm`) at any depth under `public/`, and nothing else: `public/.env`, `*.pem`, `*.db` and audio outside `public/` stay ignored (checked with `git check-ignore`). A folder under `public/` named `build`, `logs`, `dist`, `out` or `venv` would still be ignored whole
+- [x] **B6** (fixed 2026-11-28) `HOW_TO_WATCH.md` said the video ends at frame 1170; it now says 1,170 frames numbered 0 to 1169 (`--frame=1170` fails, 1169 renders). Its silent-render command, and the same one in `README.md`, carry `--jpeg-quality=95 --crf=16`; run once: 1,170 frames, no audio stream
+- [ ] **B7** `scripts/render-styleframes.mjs` and `remotion.config.ts` are outside lint and the type check; `eslint scripts` gives 4 `no-undef` errors
+- [ ] **B8** Styleframe code: `timerPlace: 'header'` is dead; the comment in `Styleframes.tsx` 11–12 blames springs where `<Freeze>` clamping is the cause; `cueAccent` matches whole words with their punctuation. Done with step 4d: the "Step 4b"/"Step 4c" comments are gone, and `ROUGH_CUT_LOOK` again names what it holds now that the film has `FILM_LOOK`
+- [ ] **B9** Unused: JetBrains Mono 600 (`src/theme.ts`), `drop` in what `useNotch` returns, the `pulse` prop of `Dot`, the `color` prop of `Arrow`, the `AlfredPromoProps` export; no caller passes `duration` to `Words`
+- [ ] **B10** Panel strings that differ from the application, same kind as F4: `Max concession $4,500` (the application prints `-$4,500`), lever effects `−$2,500` and `+$600 ARR` (the application prints `- $2,500` and `+ $600 ARR`)
+- [ ] **B11** The styleframe script bundles the project again for every still
+
+Causes found for earlier findings, for whoever fixes them: **F9** `Notch.tsx` 230–231, the pill's face reaches 0 at `wide ≥ 0.3125` (frame 209) and the panel appears only at `tall > 0.45` (frame 217), `tall` starting 6 frames later (line 29); closing, empty from 1045 to 1053. **F10** `Notch.tsx` 49–50, the exit ends at `to + 1` and the enter starts at `from = to`, so the windows touch and do not overlap. **F11** `Hook.tsx` 17 fades the hook to 0 by frame 112; `Notch.tsx` 34 starts the pill at y = −90, on screen only from 114. **F13** `Soundtrack.tsx` 25–33 has no `trimBefore`; lead-ins measured: click 123 ms, ding 146 ms, switch 101–120 ms, whoosh 46 ms. **F14** now 25 files, the six styleframe files among them.
 
 ## Improvements for rough cut v0.1, in order of impact (proposed 2026-11-27, none started)
 
@@ -187,13 +208,18 @@ Steps 3 and 4 split into small items on 2026-11-28 and shared between two agents
 - [x] D10 step 3a (lane A, done 2026-11-28): claims register (§6) carries the new quote, $16,250 – $21,125 with no retainer, and every figure shots 09–12 show: the two ranges on the way, the three live prices, +$600 ARR, conceded $3,500, $1,000 above the floor, and the toast
 - [x] D10 step 3b (lane A, done 2026-11-28): attention map (§13.3) rows 09–12 in the new order; the second look of shot 11 is the `$1,000 above your floor` figure, since the badge it named left in version 1.1
 - [x] D10 step 3c (lane A, done 2026-11-28): cut-downs (§14) use the new shot numbers and times. Social cut: shot 09 for 4.5 s (13–17.5), then 10 with the end of 11 for 6.5 s (17.5–24), still 30 s. Teaser: the close-up is shot 11. Stills: shot 09 at 4.5 s and shot 11 at 1.3 s
-- [ ] D10 step 3d (lane A): reasons to believe (§5) in the order Hear, Quote, Hold, Keep, without the retainer in the quote
+- [x] D10 step 3d (lane A, done 2026-11-28): reasons to believe (§5) in the order Hear, Quote, Hold, Keep; the Quote line reads "Services and timeline in; a price range out.", as shot 09's caption has it. The State row and the D10 row in §18 say so
 - [x] D10 step 4a (lane B, done 2026-11-28): shot numbers in this checklist follow the new order: phase 5 (the margin close-up is shot 11), phase 8 (09 Quote, 10 Hold, 11 Hold close) and improvement I8
-- [ ] D10 step 4b (lane A, after 3a–3d): brief marked version 1.2 with the change listed in §21
-- [ ] Found in step 3a (lane A): shots 10–12 use the panel's exact strings. The application prints `+ $600 ARR` and `Conceded -$3,500` where the brief writes `+$600 ARR` and `Conceded $3,500`; the Deals form also shows `Send SOW with $18.5k Anchor` and `75% - In Negotiation`, which the claims register does not list and which sit oddly beside a $15,000 deal. Found in styleframe step 2, same kind: the application's cue ends "first before finalizing scoping."; its leverage line begins "Client has firm 6-week launch."; its header badge reads `● Listening`; its tab reads `Negotiation •`. The brief shortens or restyles all four; the owner decides which are simplifications (§9.4) and which must be the application's text (§6)
-- [ ] Small corrections found on the way (lane A): shot 06 names `STATUS` in `ui/notch.py`, the name is `STATE_VIEWS`; decision D7 says a 45 s version drops shots 08, 11 and 13, which are 10 s together, so that gives 50 s
+- [ ] D10 step 4b (lane A, after 3a–3d): brief marked version 1.2 with the change listed in §21, D11 and D12 included
+Found in step 3a and in styleframe step 2: strings the brief writes differently from the application. Split into three small items on 2026-11-28.
 
-For the owner, noticed in step 1 and not changed: the quote selects `FastAPI backend` and `Web application`, yet the first lever is "Trade scope: Drop 3D modeler". Selecting `FastAPI backend` and `3D rendering` gives the same $16,250 – $21,125 and makes that lever follow from the quote.
+- [x] Exact strings, part 1 (lane A, done 2026-11-28): the brief writes the two margin-card figures as the application prints them, `+ $600 ARR` and `Conceded -$3,500`, wherever it quotes the panel: shot 10's motion line and shot 11's seen and text lines; §6 already quoted them, and §13.3, §14 and shot 12 do not name them. Amounts in running prose keep their form. §21 still shows the old `Conceded $3,500`, left for step 4b
+- [ ] Exact strings, part 2 (owner, as D13): six more strings. The Deals form shows `Send SOW with $18.5k Anchor` and `75% - In Negotiation`, which the claims register does not list and which sit oddly beside a $15,000 deal. The application's cue ends "first before finalizing scoping."; its leverage line begins "Client has firm 6-week launch."; its header badge reads `● Listening`; its tab reads `Negotiation •`. The brief shortens or restyles the last four. The owner decides which are simplifications (§9.4) and which must be the application's text (§6)
+- [ ] Exact strings, part 3 (lane A, after part 2): D13 written into the brief
+- [x] Found in styleframe step 4c (done 2026-11-28): shot 07's motion line no longer has "the header waveform is tall while it types"; the application has no waveform. The other waveforms in the brief are the caller's in shots 01, 02 and 14, not the panel's
+- [x] Small corrections found on the way (lane A, done 2026-11-28): shot 06 names `STATE_VIEWS` in `ui/notch.py`, not `STATUS`; decision D7 says a 50 s version drops shots 08, 11 and 13, which are 10 s together; the one-paragraph summary (§1) names the proofs as hear, quote, hold; the comma after "negotiation line)" is in the State row. Left for step 4b: §21 still says `STATUS`. Noticed: the idle badge in `STATE_VIEWS` is `● Idle`, the brief writes `Idle` (same kind as the header badge in D13)
+
+Settled as D12 on 2026-11-28 and written into the brief (§6 and shot 09): the quote selects `FastAPI backend` and `3D rendering`, not `Web application`, so the first lever, "Trade scope: Drop 3D modeler", follows from the quote. The ranges are unchanged: $8,000 – $10,400, $13,000 – $16,900, $16,250 – $21,125.
 
 ## Owner decisions (settled 2026-11-28; brief §18)
 
@@ -207,6 +233,8 @@ For the owner, noticed in step 1 and not changed: the quote selects `FastAPI bac
 - [x] **D8** Typeface. Default accepted: Inter and JetBrains Mono
 - [x] **D9** Which deliverables. Default accepted: A, D, E first; B, C after picture lock
 - [x] **D10** The quote range ($19,500 – $25,350) sits above the target ($18,500) and the saved deal ($15,000). Settled: Quote before Hold, quoted without a retainer ($16,250 – $21,125). Written into the brief by the four D10 steps in phase 4
+- [x] **D11** Whether the 28 px legibility rule means font size or letter height. Settled: font size (brief §9.2 and §17), so the 31 px cue passes as set
+- [x] **D12** The quote selected `Web application` while the first lever drops a 3D modeler. Settled: the quote selects `FastAPI backend` and `3D rendering`; same ranges (brief §6 and shot 09)
 
 ---
 
@@ -231,12 +259,12 @@ T2 split layout, shot 07 at 3.8 s (also re-checks type sizes against §9.2). Spl
   | 8 | Inactive tabs | `#737373` on `#15151a`, contrast 3.84:1 | §17: 4.5:1 | 4d |
   | 9 | Colors outside the palette | `#8b8b94`, `#0b0b0e`, `#c4c7c8`, `#15151a`, `#2a2a31` | §9.1 | 4d |
 
-  Chosen where the brief is silent, the owner may overrule: the leverage card stays in shot 07 as an empty card with its caption (default for 5); stills have no sway (default for 6). Left open: whether the 28 px rule means font size or glyph height (the cue is 31 px, its digits 23–24 px tall), and whether the 20 px transcript is text the viewer must read. Later items, not differences to fix now: grain is absent, the light behind the panel does not follow it, and a blue light (`Background.tsx` 46) sits beside the "only accent" rule.
+  Chosen where the brief is silent, the owner may overrule: the leverage card stays in shot 07 as an empty card with its caption (default for 5); stills have no sway (default for 6). Settled as D11 on 2026-11-28: the 28 px rule is a font size, so the 31 px cue passes (its digits are 23–24 px tall). Left open: whether the 20 px transcript is text the viewer must read; taken as texture under §9.2 unless the owner says otherwise. Later items, not differences to fix now: grain is absent, the light behind the panel does not follow it, and a blue light (`Background.tsx` 46) sits beside the "only accent" rule.
 - [x] Styleframe 07, step 3 (closed 2026-11-28, nothing to change): the caption column is already as the brief has it. Checked in `src/Captions.tsx`: eyebrow mono 500 at 23 px with 0.16em tracking, headline Inter 700 at 86 px in three lines, supporting line Inter 400 at 36 px, four-part bar, x 100–840, all three texts
-- [ ] Styleframe 07, step 4a: `Styleframe07`, the same picture as the baseline but built from static parts in `src/styleframes/` (its own panel, set by props and not by frame numbers), so the next steps can change it without touching the rough cut
-- [ ] Styleframe 07, step 4b: panel content follows the application (rows 1–3 of the table)
-- [ ] Styleframe 07, step 4c: panel state at 3.8 s and the tilt (rows 4–6)
-- [ ] Styleframe 07, step 4d: panel type, contrast and colors (rows 7–9), once the two open questions on reading size are answered
+- [x] Styleframe 07, step 4a (lane B, done 2026-11-28): `Styleframe07` renders `shot07.png`, the same picture as the baseline, from static parts in `src/styleframes/panel/` (`StaticPanel` takes `content`, `state` and `look`; `Tilt` takes yaw, pitch and sway), so the next steps change props and not the rough cut. Measured against the baseline: 10,450 of 2,073,600 pixels differ, 9,625 of them by one level and 825 in the `High Power` badge, because the still shows the leverage card fully landed and the cue words without the rough cut's zero blur; with those two put back the difference was 0 pixels. Lint clean; the rough cut's files are untouched. Notes for 4b: `Styleframe07` must stay a `<Composition>`; line heights and letter spacing are not yet in `look`
+- [x] Styleframe 07, step 4b (lane B, done 2026-11-28): panel content follows the application (rows 1–3 of the table). Status row: a drawn microphone icon for the application's 🎤, `Listening to client discussion`, `00:05 elapsed`, and the `Stop Listening` button (`LISTEN_TEXT[True]`); the header's right side is empty; the badge reads `Target $18.5k` (the stylesheet does not uppercase it). The timer is 0:21.8 less the press at 0:16.8 in shot 06, exactly 5.0 s, so a frame earlier reads `00:04`. `ui/theme.py` has no rule for this button, so it takes the secondary button's colors at 17 px / 500. The row keeps its 36 px, nothing else moved. Baseline still byte-identical; lint clean
+- [x] Styleframe 07, step 4c (lane B, done 2026-11-28): panel state at 3.8 s and the tilt (rows 4–6). The cue glow is risen and held (`cueGlow: 1`); the leverage card shows only `LEVERAGE DETECTED` and `Open Matrix`, at its full size, the badge and the sentence wait for shot 08 (`leverageShown: false`); the tilt is yaw −5°, pitch 1.6°, no float; the status dot is fully lit. No frame arithmetic is left in `Styleframe07.tsx`. The panel is inside the frame: 84 px to the right edge, 111 px to the bottom, 115 px to the top. Baseline still byte-identical; lint clean
+- [x] Styleframe 07, step 4d (done 2026-11-28): panel type, contrast and colors (rows 7–9). `FILM_LOOK` in `src/styleframes/panel/look.ts`: every text is 17 px or more (captions, badges and the timer were 12–16 px) in weight 500 or 600 (the logo letter stays 800, as a mark); inactive tabs are `#a3a3a3` on `#141418`, 7.28:1 (was 3.84:1); the five colors outside the palette are replaced: caption and transcript `#a3a3a3`, transcript card `#09090b`, tab track `#141418`, active tab `#1b1c22`. Lowest text contrast in the panel is 7.28:1. Italic 500 is loaded in `src/theme.ts` for the transcript; the rough cut does not use it and the baseline still is byte-identical. Nothing overflows; no height changed. The 28 px rule is a font size (D11): only the cue (31 px) is must-read text; the 20 px transcript is taken as texture. Lint clean
 - [ ] Styleframe 07, step 5: final still rendered, sizes measured against §9.2 and looked at; lint clean
 - [ ] T3 close-up: shot 08 at 1.5 s, cue card at 1.8× with focus blur
 - [ ] T3 close-up: shot 11 at 1.3 s, margin card with the two film annotations outside it

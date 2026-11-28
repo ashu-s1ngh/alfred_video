@@ -1,7 +1,15 @@
 import {Audio} from '@remotion/media';
 import type React from 'react';
 import {interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {CLICKS, T} from './timeline';
+import {CLICKS, FPS, T} from './timeline';
+
+// Each effect file opens with silence. It is cut, in frames, so that a sound
+// is heard on the frame it is placed at. The whoosh has none: it fades in.
+const LEAD = {
+  click: 0.122 * FPS,
+  switch: 0.1 * FPS,
+  ding: 0.142 * FPS,
+};
 
 const Music: React.FC = () => {
   const frame = useCurrentFrame();
@@ -26,10 +34,31 @@ export const Soundtrack: React.FC = () => (
     <Audio src={staticFile('audio/whoosh.wav')} from={T.expand} volume={0.45} />
     <Audio src={staticFile('audio/whoosh.wav')} from={T.collapse} volume={0.4} />
     {CLICKS.map((at) => (
-      <Audio key={at} src={staticFile('audio/mouse-click.wav')} from={at - 1} volume={0.5} />
+      <Audio
+        key={at}
+        src={staticFile('audio/mouse-click.wav')}
+        from={at}
+        trimBefore={LEAD.click}
+        volume={0.5}
+      />
     ))}
-    <Audio src={staticFile('audio/switch.wav')} from={T.negotiate - 3} volume={0.3} />
-    <Audio src={staticFile('audio/switch.wav')} from={T.deals - 3} volume={0.3} />
-    <Audio src={staticFile('audio/ding.wav')} from={T.clickSave + 4} volume={0.3} />
+    <Audio
+      src={staticFile('audio/switch.wav')}
+      from={T.negotiate - 3}
+      trimBefore={LEAD.switch}
+      volume={0.3}
+    />
+    <Audio
+      src={staticFile('audio/switch.wav')}
+      from={T.deals - 3}
+      trimBefore={LEAD.switch}
+      volume={0.3}
+    />
+    <Audio
+      src={staticFile('audio/ding.wav')}
+      from={T.clickSave + 4}
+      trimBefore={LEAD.ding}
+      volume={0.3}
+    />
   </>
 );

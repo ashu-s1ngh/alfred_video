@@ -18,7 +18,7 @@ npm run lint     # eslint + tsc
 npm run styleframes   # write the launch film's stills to out/styleframes/
 ```
 
-To render without sound: `npx remotion render AlfredPromo out/silent.mp4 --props='{"audio":false}'`.
+To render without sound: `npx remotion render AlfredPromo out/silent.mp4 --props='{"audio":false}' --jpeg-quality=95 --crf=16`.
 
 ## Storyboard
 

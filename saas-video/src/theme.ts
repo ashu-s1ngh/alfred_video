@@ -5,7 +5,7 @@ export const sans = loadInter('normal', {
   weights: ['400', '500', '600', '700', '800'],
   subsets: ['latin'],
 }).fontFamily;
-loadInter('italic', {weights: ['400'], subsets: ['latin']});
+loadInter('italic', {weights: ['400', '500'], subsets: ['latin']});
 
 export const mono = loadMono('normal', {
   weights: ['400', '500', '600'],

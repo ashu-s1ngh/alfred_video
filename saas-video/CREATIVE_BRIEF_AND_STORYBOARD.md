@@ -4,7 +4,7 @@
 | :--- | :--- |
 | Document | Creative brief, script, storyboard, motion and sound direction, production plan |
 | Version | 1.1, 2026-11-27. Written as 1.0; corrected the same day after a check against the application (section 21) |
-| State | Planning complete. Implementation of this plan has **not** started. The owner settled decisions D1–D10 on 2026-11-28 (section 18); D10 is written into the shot list and shots 09–12 (sections 13.1 and 13.2: Quote, Hold, Hold close, Save). The script (section 12: V5 is the quoter line, V6 the negotiation line) the claims register (section 6), the attention map (section 13.3) and the cut-downs (section 14) follow. Only section 5 still shows Hold before Quote |
+| State | Planning complete. Implementation of this plan has **not** started. The owner settled decisions D1–D12 on 2026-11-28 (section 18); D10 is written into the shot list and shots 09–12 (sections 13.1 and 13.2: Quote, Hold, Hold close, Save). The script (section 12: V5 is the quoter line, V6 the negotiation line), the claims register (section 6), the attention map (section 13.3) and the cut-downs (section 14) follow. Section 5 follows too: its reasons to believe run Hear, Quote, Hold, Keep |
 | Progress tracker | `TODO_CHECKLIST.md` in this folder |
 | What exists today | Rough cut v0.1: `out/alfred-promo.mp4`, 39 s, 1920×1080, 30 fps. It proves the look and the pill-to-panel morph. This plan replaces its structure; section 19 lists what carries over |
 
@@ -14,7 +14,7 @@ How to read it: sections 1–6 say what the film must do and what it may claim. 
 
 ## 1. The film in one paragraph
 
-Every agency sales call reaches the same moment: the client asks what it will cost, and the person selling goes quiet while they do the sums. The film opens inside that silence, lets it run long enough to hurt, then drops ALFRED's pill into the frame and never lets it leave. One continuous object opens into the panel and shows three proofs, one at a time: it hears the question and hands you the next line, it holds your floor while you trade scope, and it produces a price range on the spot. The film ends by replaying the opening question, this time answered without a pause.
+Every agency sales call reaches the same moment: the client asks what it will cost, and the person selling goes quiet while they do the sums. The film opens inside that silence, lets it run long enough to hurt, then drops ALFRED's pill into the frame and never lets it leave. One continuous object opens into the panel and shows three proofs, one at a time: it hears the question and hands you the next line, it produces a price range on the spot, and it holds your floor while you trade scope. The film ends by replaying the opening question, this time answered without a pause.
 
 **Working title:** "The Beat". **Length:** 60 seconds. **Feeling:** calm, exact, quietly confident.
 
@@ -51,8 +51,8 @@ Length is set by the objective. For brand awareness and social, videos under a m
 - **Single-minded proposition:** ALFRED gives you the next line and the right number while the client is still on the call.
 - **Reasons to believe (one per act):**
   1. *Hear.* A live transcript in, a ready-to-say cue out.
-  2. *Hold.* Trade levers with a price on each, measured against your target and your floor.
-  3. *Quote.* Services, timeline and retainer in; a price range out.
+  2. *Quote.* Services and timeline in; a price range out.
+  3. *Hold.* Trade levers with a price on each, measured against your target and your floor.
   4. *Keep.* The deal is saved on your own computer; you decide when it listens.
 - **Tone of voice:** a senior colleague at your shoulder. Short declarative sentences. No hype words, no exclamation marks, no "revolutionary", "AI-powered" or "10x". The product is named once at the reveal and once at the end.
 - **Tagline (existing, from the mockup):** "Your agency. In sync."
@@ -72,7 +72,7 @@ Everything shown or said must be traceable to the repository. This table is the 
 | Target $18,500, floor $14,000, maximum concession −$4,500, three levers (−$2,500, −$1,000, +$600 ARR) | `core/quoter.py`, `context/context.md` | Allowed; sample data. Lever three's note in `LEVERS` names `$1,200/mo`; that figure appears nowhere else in the film |
 | Live price $18,500, then $16,000, then $15,000; the retainer lock leaves the price and adds +$600 ARR; conceded $3,500; $1,000 above the floor | `negotiate()` in `core/quoter.py` with the levers `scope`, `logo` and `retainer` applied in that order (`current`, `arr_bonus`, `concession`, `headroom`). The panel prints `+ $600 ARR` and `Conceded -$3,500` (`recalculate()` in `ui/tabs.py`) | Allowed; sample data. `FLOOR $14,000` and `$1,000 above your floor` are film annotations, drawn outside the panel |
 | "Your floor holds" | The floor is a fixed input; the panel warns when a quote falls below it (`margin_warning`, `below_floor`) | Allowed. Do not say ALFRED *prevents* a price below the floor |
-| Quote range $8,000 – $10,400, then $13,000 – $16,900, then $16,250 – $21,125 with the detail line `Build $16,250`. No retainer and no support figure | `quote()` in `core/quoter.py`: `FastAPI backend`; then `Web application` added; then `4–6 weeks`; retainer `None` throughout. Result card text from `requote()` in `ui/tabs.py` | Allowed; sample data. The $18,500 target lies inside the final range |
+| Quote range $8,000 – $10,400, then $13,000 – $16,900, then $16,250 – $21,125 with the detail line `Build $16,250`. No retainer and no support figure | `quote()` in `core/quoter.py`: `FastAPI backend`; then `3D rendering` added (D12); then `4–6 weeks`; retainer `None` throughout. Result card text from `requote()` in `ui/tabs.py` | Allowed; sample data. The $18,500 target lies inside the final range |
 | Deals and quotes are saved on your machine | `core/store.py`; Privacy tab disclosure | Allowed |
 | A saved deal is confirmed by a toast: "Saved to Deals DB · name · value". In the film: `Saved to Deals DB · Acme · SaaS MVP Build & Retainer · $15,000` | `save_deal()` in `ui/notch.py`. The name is `DEMO_DEAL_NAME` in `ui/tabs.py`; the expected value follows the negotiated price (`_show_negotiated_value` in `ui/notch.py`) | Allowed; this is the confirmation the film shows. Sample data |
 | A list of saved deals inside the notch | The Deals tab holds a form and a save button only; a deal list exists only in the dashboard mockup, which is not built | **Not allowed** |
@@ -146,7 +146,7 @@ Accent discipline: at most one emerald focal point per frame. If two things are 
 | Headline (split layout) | Inter 700 | 86 px | Three lines at most, 15 characters a line |
 | Supporting line | Inter 400 | 36 px | Two lines at most |
 | Eyebrow and labels | JetBrains Mono 500 | 22–23 px | Uppercase, tracking 0.16em |
-| Interface text | Inter 500–600 | 17–31 px in the panel | At least 28 px on screen for anything the viewer must read; smaller text is texture and must not carry meaning |
+| Interface text | Inter 500–600 | 17–31 px in the panel | A font size of at least 28 px on a 1080p frame for anything the viewer must read (D11); smaller text is texture and must not carry meaning |
 
 Minimums follow the Remotion layout rule scaled to this width: a main headline of about 150 px and supporting text of about 78 px would be the strict reading for a 1920 px frame with nothing else in it; in split layouts the panel shares the frame, so the headline is 86 px and is held longer instead (section 10.5).
 
@@ -422,7 +422,7 @@ Each shot lists what is seen, how it moves (times are from the start of the shot
 
 - **Seen:** The camera pulls back and the pill is revealed to be sitting at the top of a simplified desktop: a thin menu bar line, and a call window with two rounded tiles marked `AC` and `You`. Caption at the right. The cursor enters and clicks the pill, which opens into the panel over the call window; the cursor then presses `Start Listening`.
 - **Motion:** 0.0–0.8 s camera pull-back to 0.7× (`ease.move`): the desktop elements fade and scale up from 92% as they are revealed. 0.5 s caption arrives by word rise. 1.1 s cursor enters from the lower right and travels to the pill (500 ms). 1.7 s press: the pill opens into the full panel (`spring.morph`), showing the copilot tab with its idle status line and the `Start Listening` button. 2.3 s cursor moves to the button (400 ms). 2.8 s press: the button changes to `Stop Listening`, the header badge changes to `LISTENING`, and the dot begins to pulse. 3.0 s the `AC` tile's border lights softly as the client starts to speak. 3.4–4.0 s the camera begins to move right and in, toward the T2 position.
-- **Text:** Caption headline: "Top of your screen." Supporting line: "Listens only when you say so." Pill: `LIVE COPILOT`; header badge after the press: `LISTENING`. Idle wording from `STATUS` in `ui/notch.py`: badge `Idle`, status line "Not listening".
+- **Text:** Caption headline: "Top of your screen." Supporting line: "Listens only when you say so." Pill: `LIVE COPILOT`; header badge after the press: `LISTENING`. Idle wording from `STATE_VIEWS` in `ui/notch.py`: badge `Idle`, status line "Not listening".
 - **Sound:** Click, morph whoosh, click, soft switch. Voiceover V3: "It listens only when you say so."
 - **Why:** Answers "where is it and is it always recording?" before the viewer asks. Consent is a product decision; showing it earns the trust the next three shots spend.
 
@@ -431,7 +431,7 @@ Each shot lists what is seen, how it moves (times are from the start of the shot
 **Shot 07. Hear.** 0:18.0–0:23.0
 
 - **Seen:** T2. The camera closes on the open panel until it stands on the right of the frame; the desktop falls away behind it. Left: eyebrow, headline, supporting line, and a four-part progress bar. In the panel: header, tabs, the cue card (empty, shimmering), the leverage card, the live transcript, two buttons.
-- **Motion:** 0.0–0.8 s the camera move completes (`ease.move`) while the call window and menu bar fade and slide out left. 0.8 s eyebrow line draws and the headline arrives by word rise; supporting line 400 ms later. 1.0–2.4 s the transcript types the client's sentence at about 65 characters a second; the header waveform is tall while it types. 1.8 s the cue card's skeleton lines begin to shimmer. 2.6 s the cue resolves by word rise, 45 ms a word, `$18,500` in emerald; the card's border and glow rise with it; two-note chime. 3.6–4.4 s hold. 4.4 s the camera begins the push-in for shot 08.
+- **Motion:** 0.0–0.8 s the camera move completes (`ease.move`) while the call window and menu bar fade and slide out left. 0.8 s eyebrow line draws and the headline arrives by word rise; supporting line 400 ms later. 1.0–2.4 s the transcript types the client's sentence at about 65 characters a second. 1.8 s the cue card's skeleton lines begin to shimmer. 2.6 s the cue resolves by word rise, 45 ms a word, `$18,500` in emerald; the card's border and glow rise with it; two-note chime. 3.6–4.4 s hold. 4.4 s the camera begins the push-in for shot 08.
 - **Text:** `01 LIVE COPILOT` · "Hears the call. Tells you what to say next." · "Live transcript in. A ready-to-say cue out." Panel text as in section 12.
 - **Sound:** Soft air on the camera move. Key ticks under the transcript. Chime on the cue. Voiceover V4: "It hears the question, and hands you the next line."
 - **Why:** Proof one, and the centre of the film: question in, sentence out.
@@ -447,7 +447,7 @@ Each shot lists what is seen, how it moves (times are from the start of the shot
 **Shot 09. Quote.** 0:26.0–0:32.0
 
 - **Seen:** T2. The tab highlight slides to `Negotiation`. The pane arrives with the margin card at its top, `QUOTE TARGET $18,500` readable for a moment, then scrolls on to the Smart Quoter: three service chips, two segmented controls (`TIMELINE`, and `RETAINER`, which stays at `None`), a large result card reading `Select a service`, two buttons. New caption on the left.
-- **Motion:** 0.0 s cursor clicks `Negotiate & Estimate`; the tab highlight glides right, stretching 14% in transit; the copilot pane leaves left (250 ms) as the negotiation pane arrives from the right (450 ms). 0.3 s the old caption exits up; 0.5 s the new one arrives. 0.6–1.3 s the content scrolls to the Smart Quoter and settles (`spring.glide`). 1.6 s press `FastAPI backend`: tick, chip tints, the result card swaps to a range and rolls to $8,000 – $10,400. 2.4 s press `Web application`: $13,000 – $16,900. 3.3 s press `4–6 weeks`: the segment highlight glides; $16,250 – $21,125, the detail line reads `Build $16,250`, the card's border and glow rise. 3.8–5.3 s hold on the final range. 5.4 s the content begins to scroll back up to the margin card; the scroll settles in shot 10.
+- **Motion:** 0.0 s cursor clicks `Negotiate & Estimate`; the tab highlight glides right, stretching 14% in transit; the copilot pane leaves left (250 ms) as the negotiation pane arrives from the right (450 ms). 0.3 s the old caption exits up; 0.5 s the new one arrives. 0.6–1.3 s the content scrolls to the Smart Quoter and settles (`spring.glide`). 1.6 s press `FastAPI backend`: tick, chip tints, the result card swaps to a range and rolls to $8,000 – $10,400. 2.4 s press `3D rendering`: $13,000 – $16,900. 3.3 s press `4–6 weeks`: the segment highlight glides; $16,250 – $21,125, the detail line reads `Build $16,250`, the card's border and glow rise. 3.8–5.3 s hold on the final range. 5.4 s the content begins to scroll back up to the margin card; the scroll settles in shot 10.
 - **Text:** `02 SMART QUOTER` · "A quote before they finish asking." · "Services and timeline in. One price range out." Result card: `$16,250 – $21,125` · `Build $16,250`. No retainer is chosen and no support figure is shown.
 - **Sound:** Switch on the tab. Clicks, a switch on the segment, a ratchet on each roll, slightly brighter each time. Voiceover V5: "Need a number? Services, timeline. The range is already there."
 - **Why:** Proof two. Three clicks, three visible answers, one range big enough to read from across a room, and the $18,500 target sits inside it.
@@ -455,16 +455,16 @@ Each shot lists what is seen, how it moves (times are from the start of the shot
 **Shot 10. Hold.** 0:32.0–0:37.0
 
 - **Seen:** T2. The same tab, back at its top: the target, floor and maximum concession, the margin bar, the live price at $18,500, and three trade levers. New caption on the left.
-- **Motion:** 0.0–0.6 s the scroll settles (`spring.glide`). 0.3 s the old caption exits up; 0.5 s the new one arrives. 1.2 s cursor to lever one, press at 1.5 s: tick draws, row tints emerald, the price rolls by odometer from $18,500 to $16,000, the knob glides left. 2.5 s cursor to lever two, press at 2.8 s: $16,000 to $15,000. 3.8 s cursor to lever three, the retainer lock, press at 4.1 s: the price stays at $15,000 and the `+$600 ARR` badge pops beside it. 4.5 s the camera begins the push-in for shot 11.
+- **Motion:** 0.0–0.6 s the scroll settles (`spring.glide`). 0.3 s the old caption exits up; 0.5 s the new one arrives. 1.2 s cursor to lever one, press at 1.5 s: tick draws, row tints emerald, the price rolls by odometer from $18,500 to $16,000, the knob glides left. 2.5 s cursor to lever two, press at 2.8 s: $16,000 to $15,000. 3.8 s cursor to lever three, the retainer lock, press at 4.1 s: the price stays at $15,000 and the `+ $600 ARR` badge pops beside it. 4.5 s the camera begins the push-in for shot 11.
 - **Text:** `03 NEGOTIATION` · "Trade scope, not margin." · "Every concession has a price." Levers as in `core/quoter.py`.
 - **Sound:** Soft air on the scroll. Click and a fine ratchet on each roll. Voiceover V6: "When they push on price, trade scope, not margin."
 - **Why:** Proof three. The quote is on the table and the client pushes; each click is a trade, and the price visibly answers each one. The retainer enters here, as something gained in the trade, not as part of the first quote.
 
 **Shot 11. Hold, close.** 0:37.0–0:40.0
 
-- **Seen:** T3. The margin card as the application draws it: the bar, the knob, `Live quoted $15,000`, `+$600 ARR`, `Conceded $3,500`. The film adds two annotations outside the card, in the caption typeface: a fine marker line at the left end of the bar with `FLOOR $14,000`, and a bracket over the remaining emerald span reading `$1,000 above your floor`.
+- **Seen:** T3. The margin card as the application draws it: the bar, the knob, `Live quoted $15,000`, `+ $600 ARR`, `Conceded -$3,500`. The film adds two annotations outside the card, in the caption typeface: a fine marker line at the left end of the bar with `FLOOR $14,000`, and a bracket over the remaining emerald span reading `$1,000 above your floor`.
 - **Motion:** 0.0–0.8 s push-in to 2.0×. 0.9 s the floor marker draws upward (300 ms) and a soft pulse runs along the remaining emerald span between the floor and the knob. 1.1 s the bracket and its figure rise in. 1.3–2.4 s hold. 2.4 s the annotations fade and the camera pulls back to T2 (500 ms); the tilt returns.
-- **Text:** In the panel: `$15,000` · `+$600 ARR` · `Conceded $3,500`. Film annotations: `FLOOR $14,000` · `$1,000 above your floor`. Super: "Your floor holds."
+- **Text:** In the panel: `$15,000` · `+ $600 ARR` · `Conceded -$3,500`. Film annotations: `FLOOR $14,000` · `$1,000 above your floor`. Super: "Your floor holds."
 - **Sound:** Low confirm tone on the floor pulse. Voiceover: "Your floor holds."
 - **Why:** The emotional payoff of the negotiation: there is still room, and you can see it.
 
@@ -581,7 +581,7 @@ A shot, and then the film, is done when all of these are true.
 | :--- | :--- |
 | Truth | Every word and number on screen appears in the claims register as Allowed |
 | Readability | Every line holds for at least 0.3 s a word plus 0.5 s; every final number holds 0.8 s |
-| Legibility | Anything the viewer must read is at least 28 px tall on a 1080p frame; text contrast is at least 4.5:1 against what is behind it |
+| Legibility | Anything the viewer must read is set at a font size of at least 28 px on a 1080p frame (D11); text contrast is at least 4.5:1 against what is behind it |
 | Safe area | No key text within 100 px of the edge at 16:9, or inside the platform zones at 9:16 |
 | One mover | At no moment are two unrelated primary elements in motion |
 | Tokens | No easing or duration outside section 10.2 |
@@ -596,7 +596,7 @@ A shot, and then the film, is done when all of these are true.
 
 ## 18. Open decisions and risks
 
-Settled on 2026-11-28: the owner accepted the default for each of D1–D9 and the recommendation for D10. No decision is open.
+Settled on 2026-11-28: the owner accepted the default for each of D1–D9 and the recommendations for D10, D11 and D12. No decision is open.
 
 | ID | Decision | Default | Affects |
 | :--- | :--- | :--- | :--- |
@@ -606,10 +606,12 @@ Settled on 2026-11-28: the owner accepted the default for each of D1–D9 and th
 | D4 | Platform and screen-share claims | Held out of the film until checked on real Windows | Claims register |
 | D5 | Publishing before the live pipeline has run on a real call | Build the film now; do not publish until one real call has run end to end | Review 6 |
 | D6 | Frame rate | 60 fps | Section 7, render time |
-| D7 | Length of the hero film | 60 s. A 45 s version would drop shots 08, 11 and 13 | Section 13 |
+| D7 | Length of the hero film | 60 s. A 50 s version would drop shots 08, 11 and 13 | Section 13 |
 | D8 | Typeface | Inter and JetBrains Mono in the film, although the application uses system fonts | Section 9.2 |
 | D9 | Which deliverables | A, D and E first; B and C after picture lock; A2 on request | Section 7, phase 11 |
-| D10 | The numbers in version 1.1 do not tell one story: the price is traded from $18,500 to $15,000 (then shot 09), then the quoter shows $19,500 – $25,350 (then shot 11), then the deal is saved at $15,000 (shot 12). Each figure is what the application computes, but the quote sits above both the target and the saved deal | **Settled 2026-11-28. Written into sections 6, 12, 13.1–13.3 and 14; section 5 follows.** Put Quote before Hold and quote without a retainer, which gives $16,250 – $21,125. The $18,500 target then sits inside the range, the levers trade it down to $15,000 by cutting scope, and the retainer arrives as the third lever. Quote is now shot 09, Hold 10 and Hold close 11; V5 and V6 change with them | Shots 09–12, script, cut-downs |
+| D10 | The numbers in version 1.1 do not tell one story: the price is traded from $18,500 to $15,000 (then shot 09), then the quoter shows $19,500 – $25,350 (then shot 11), then the deal is saved at $15,000 (shot 12). Each figure is what the application computes, but the quote sits above both the target and the saved deal | **Settled 2026-11-28. Written into sections 5, 6, 12, 13.1–13.3 and 14.** Put Quote before Hold and quote without a retainer, which gives $16,250 – $21,125. The $18,500 target then sits inside the range, the levers trade it down to $15,000 by cutting scope, and the retainer arrives as the third lever. Quote is now shot 09, Hold 10 and Hold close 11; V5 and V6 change with them | Shots 09–12, script, cut-downs |
+| D11 | Whether the 28 px legibility rule measures the font size or the height of the letters. The cue is set at 31 px and its digits are 23–24 px tall, so it passes one reading and fails the other | **Settled 2026-11-28.** Font size. The cue passes as set, and shot 08 shows it at 1.8× | Sections 9.2 and 17, styleframes |
+| D12 | The quote selected `FastAPI backend` and `Web application`, yet the first lever in shot 10 is "Trade scope: Drop 3D modeler", for work that was never quoted | **Settled 2026-11-28. Written into section 6 and shot 09.** Select `FastAPI backend` and `3D rendering`. Both second services cost $5,000 in `core/quoter.py`, so every range stays as it was, ending at $16,250 – $21,125 | Shot 09, claims register |
 
 | Risk | Likelihood | Effect | Response |
 | :--- | :--- | :--- | :--- |

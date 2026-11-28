@@ -36,18 +36,24 @@ export const useNotch = () => {
   return {x: centerX - w / 2, y, w, h, wide, tall, drop};
 };
 
+// A pane leaves from `to` on, so a press just before `to` is seen whole. The
+// next pane (its `from` is this `to`) arrives PANE_LAG frames behind it: the
+// two cross over blurred and the panel is never empty.
+const PANE_EXIT = 8;
+const PANE_LAG = 3;
+
 const Pane: React.FC<{
   readonly from: number;
   readonly to: number;
   readonly children: React.ReactNode;
 }> = ({from, to, children}) => {
   const frame = useCurrentFrame();
-  if (frame < from - 1 || frame > to + 1) {
+  if (frame < from - 1 || frame > to + PANE_EXIT) {
     return null;
   }
 
-  const enter = prog(frame, from, 16);
-  const exit = prog(frame, to - 7, 8, EASE_IN_OUT);
+  const enter = prog(frame, from + PANE_LAG, 16);
+  const exit = prog(frame, to, PANE_EXIT, EASE_IN_OUT);
   return (
     <div
       style={{

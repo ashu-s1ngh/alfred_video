@@ -257,18 +257,27 @@ const Matrix: React.FC = () => {
 
 const Quoter: React.FC = () => {
   const frame = useCurrentFrame();
-  const changes = (values: readonly number[]) =>
-    [
-      [T.service1 + 2, values[0]],
-      [T.service2 + 2, values[1]],
-      [T.timeline + 2, values[2]],
-      [T.retainer + 2, values[3]],
-    ] as const;
-  const low = steps(frame, 0, changes([8000, 13000, 16250, 19500]), 18);
-  const high = steps(frame, 0, changes([10400, 16900, 21125, 25350]), 18);
-  const build = steps(frame, 0, changes([8000, 13000, 16250, 16250]), 18);
+  // A counter starts at the first quote, so the card never reads $0, and then
+  // rolls to each later value.
+  const roll = (values: readonly [number, number, number, number]) =>
+    steps(
+      frame,
+      values[0],
+      [
+        [T.service2 + 2, values[1]],
+        [T.timeline + 2, values[2]],
+        [T.retainer + 2, values[3]],
+      ],
+      18,
+    );
+  const low = roll([8000, 13000, 16250, 19500]);
+  const high = roll([10400, 16900, 21125, 25350]);
+  const build = roll([8000, 13000, 16250, 16250]);
   const support = prog(frame, T.retainer + 2, 18);
-  const hasQuote = prog(frame, T.service1 + 1, 12);
+  // The placeholder is all but gone before the range starts to appear, so the
+  // two are never readable together.
+  const placeholder = 1 - prog(frame, T.service1 + 1, 4);
+  const hasQuote = prog(frame, T.service1 + 2, 12);
   const done = prog(frame, T.retainer + 18, 20);
   const pressed = prog(frame, T.clickLog, 10, Easing.linear);
 
@@ -351,7 +360,7 @@ const Quoter: React.FC = () => {
               fontWeight: 600,
               letterSpacing: '-0.03em',
               color: C.faint,
-              opacity: 1 - hasQuote,
+              opacity: placeholder,
             }}
           >
             Select a service

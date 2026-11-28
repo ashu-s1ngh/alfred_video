@@ -44,7 +44,7 @@ npm run dev        # Remotion Studio at http://localhost:3000
 
 ```console
 npx remotion still AlfredPromo out/frame.jpg --frame=320
-npx remotion render AlfredPromo out/silent.mp4 --props='{"audio":false}'
+npx remotion render AlfredPromo out/silent.mp4 --props='{"audio":false}' --jpeg-quality=95 --crf=16
 ```
 
 A frame number is seconds × 30. Where each beat starts:
@@ -59,7 +59,7 @@ A frame number is seconds × 30. Where each beat starts:
 | Deals | 29 | 880 |
 | End card | 34.5 | 1040 |
 
-The video ends at frame 1170. Exact timings are in `src/timeline.ts`.
+The video has 1,170 frames, numbered 0 to 1169, so the last one is `--frame=1169`. Exact timings are in `src/timeline.ts`.
 
 ## What to keep in mind while watching
 

@@ -16,7 +16,7 @@ export const Words: React.FC<{
     <div style={style}>
       {lines.map((line) => (
         <div key={line} style={{whiteSpace: 'nowrap'}}>
-          {line.split(' ').map((word) => {
+          {line.split(' ').map((word, i, words) => {
             const p = prog(frame, from + index * stagger, duration);
             index++;
             return (
@@ -24,7 +24,9 @@ export const Words: React.FC<{
                 key={`${word}-${index}`}
                 style={{
                   display: 'inline-block',
-                  marginRight: '0.24em',
+                  // The gap between words; none after the last, or a centred
+                  // line would sit half a gap to the left.
+                  marginRight: i === words.length - 1 ? 0 : '0.24em',
                   opacity: p,
                   translate: `0px ${lerp(0.42, 0, p)}em`,
                   filter: `blur(${lerp(14, 0, p)}px)`,

@@ -6,6 +6,10 @@ dist
 # Ignore the output video from Git but not videos you import into src/.
 out
 
-# Root .gitignore drops audio; the soundtrack is part of this project.
-!public/audio/*.mp3
-!public/audio/*.wav
+# The repo root ignores audio everywhere (call recordings); the film's own sound under public/ is tracked.
+!public/**/*.wav
+!public/**/*.mp3
+!public/**/*.m4a
+!public/**/*.flac
+!public/**/*.ogg
+!public/**/*.webm

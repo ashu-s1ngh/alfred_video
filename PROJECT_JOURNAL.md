@@ -45,6 +45,66 @@ Oldest first. "Tests" is the size of the passing suite at the end of the step.
 | 32 | 2026-11-27 | Check of the video project (no source code changed) | 16 findings in rough cut v0.1 listed (3 medium, 13 low); 8 errors in the brief, 7 corrected and 1 left as decision D10; a `.venv` for this checkout | 817 | not committed |
 | 33 | 2026-11-27 | Improvements for the rough cut recorded (no code changed) | 18 proposed improvements, I1–I18, in five groups by impact, each tied to the finding or decision it closes | 817 (not re-run) | not committed |
 | 34 | 2026-11-28 | Launch film: owner decisions settled (no code changed) | Review 2 given; the defaults for D1–D9 accepted; D10 settled as Quote before Hold, quoted without a retainer; four steps listed to write D10 into the brief | 817 (not re-run) | not committed |
+| 35 | 2026-11-28 | Guide to watching the video (no code changed) | `saas-video/HOW_TO_WATCH.md`: render and open the file, preview in the Studio, check single frames, known limits, fixes for common failures | 817 (not re-run) | not committed |
+| 36 | 2026-11-28 | Launch film: D10 step 1 of 4 (no code changed) | The brief's shot list and shots 09–12 reordered to Quote, Hold, Hold close, Save; the quote shown without a retainer | 817 (not re-run) | not committed |
+| 37 | 2026-11-28 | Launch film: D10 step 2 of 4 (no code changed) | Script lines V5 and V6 swapped; the quoter line rewritten without the retainer; 92 words | 817 (not re-run) | not committed |
+| 38 | 2026-11-28 | Launch film: D10 steps 3a and 4a, by two agents (no code changed) | Steps 3 and 4 split into six small items; the claims register carries the new figures; the film checklist's shot numbers follow the new order | 817 (not re-run) | not committed |
+| 39 | 2026-11-28 | Launch film: D10 step 3b and the first styleframe step, by two agents | The attention map in the new order; `npm run styleframes` and a baseline still of the rough cut; the first video code since the rough cut | 817 (not re-run) | not committed |
+| 40 | 2026-11-28 | Launch film: D10 step 3c and the styleframe comparison, by the same two agents (no code changed) | Cut-downs in the new order; nine differences between the baseline still and the brief, all in the panel; the caption column needs nothing | 817 (not re-run) | not committed |
+
+## 2026-11-28 — Launch film: D10 step 3c, and the baseline compared with the brief (no code changed)
+
+- **A correction from the owner:** two rounds had started four agents, a new pair each time. The owner's limit is two agents in all. From this round the same two are reused and given their next item; the other two are finished and not used again.
+- **3c, lane A:** section 14 of the brief. The social cut shows Quote before Hold: shot 09 for 4.5 s, then shot 10 with the end of 11 for 6.5 s, the total still 30 s. The teaser's close-up is shot 11. The stills are shot 09 at 4.5 s (inside the 3.8–5.3 s hold) and shot 11 at 1.3 s.
+- **Styleframe step 2, lane B:** the baseline still read against shot 07, sections 6, 9 and 17 of the brief, and the application. Nine differences, all in the panel, written as a table into the film's checklist: the status row, the timer, the target badge's wording, a faded cue glow, leverage content that belongs to shot 08, the tilt, type sizes and weights, tab contrast (3.84:1 against 4.5:1), five colors outside the palette. Measured from the code and by decoding the PNG.
+- **What followed from it:** step 3 (caption column) is closed with nothing to change, checked in `src/Captions.tsx`. Step 4 was too large for one turn and is now four items: a static rebuild of the still, then content, state and tilt, then type and color.
+- **For the owner, recorded in the checklist:** the brief shortens four of the application's strings (the cue's ending, the leverage line, `● Listening`, `Negotiation •`); the 28 px reading rule can mean font size or glyph height; two small errors in the brief (`STATUS` should be `STATE_VIEWS`; the 45 s version in D7 comes to 50 s).
+- **State:** 56 of 180. Next: lane A, step 3d (reasons to believe); lane B, styleframe 07 step 4a.
+- **Not run:** pytest and the video's lint; no code changed in this round.
+
+## 2026-11-28 — Launch film: D10 step 3b, and a way to render styleframes
+
+- **Split first:** the first styleframe (layout T2, shot 07 at 3.8 s) became five items in the film's checklist: tooling and a baseline, a comparison with the brief, the caption column, the panel, the final still. The checklist now has 176 items.
+- **3b, lane A:** section 13.3 of the brief. Row 09 is "the chip or segment being pressed" then "the range"; row 10 the lever and the rolling price; row 11 the gap between knob and floor, then the `$1,000 above your floor` figure. The old second look for the close-up, "the badge", named the `ABOVE FLOOR` badge that left in version 1.1. Row 12 unchanged.
+- **Styleframe step 1, lane B:** `src/styleframes/Styleframes.tsx` registers still compositions in a Studio folder; `src/styleframes/Styleframe07Baseline.tsx` holds the rough cut at frame 396 with `<Freeze>`; `scripts/render-styleframes.mjs` renders every listed id to `out/styleframes/`; `package.json` gains `npm run styleframes`; `src/Root.tsx` adds the folder beside `AlfredPromo`.
+- **Two things learned:** frame 396 and not 420, because the cursor fades in from 396 and the caption starts to leave at 436. And Remotion's `<Still>` cannot hold the rough cut: it forces one frame at 1 fps, the springs and the closing fade read both, and the picture comes out black; a `<Composition>` with the film's own length and rate is used.
+- **Checked:** `npm run styleframes` wrote a 1920×1080 PNG, looked at in the main conversation (caption left, open panel right, cue complete, leverage card present); `npm run lint` clean; `AlfredPromo` frame 420 has the same sha256 before and after.
+- **Not checked:** the application's pytest suite was not run; no Python changed and this checkout has no `.venv`. npm wrote its debug logs to `~/.npm/_logs`, outside the repository; `TMPDIR` does not move them.
+- **State:** 53 of 176. Next: lane A, step 3c (cut-downs); lane B, styleframe 07 step 2 (compare the baseline with the brief).
+
+## 2026-11-28 — Launch film: D10 steps 3a and 4a, done by two agents (no code changed)
+
+- **How the work was shared:** the owner asked for two agents, one task each at a time. D10 steps 3 and 4 were split into six items (3a–3d, 4a, 4b). Lane A edits only the brief, lane B only the film's checklist, so the two never write the same file; the main conversation ticks the items and writes this journal.
+- **3a, lane A:** section 6 of the brief. The quote row is now $8,000 – $10,400, then $13,000 – $16,900, then $16,250 – $21,125 with `Build $16,250`, no retainer and no support figure. A new row covers the live prices $18,500, $16,000 and $15,000, +$600 ARR, conceded $3,500 and $1,000 above the floor; the target row gains the maximum concession; the toast row names the film's exact toast. Figures taken from `quote()` and `negotiate()` run by the agent; the diff touches section 6 only.
+- **4a, lane B:** in `saas-video/TODO_CHECKLIST.md`, the margin close-up styleframe is shot 11, phase 8 lists 09 Quote, 10 Hold, 11 Hold close, and improvement I8 points to shot 11. A search of the file found no other reference in the old numbering.
+- **Found on the way, not fixed:** the application prints `+ $600 ARR` and `Conceded -$3,500`; the brief's shots write them without the space and the minus. The Deals form also shows `Send SOW with $18.5k Anchor` and `75% - In Negotiation`, unlisted in the claims register. Added to the film's checklist as one item.
+- **State:** 51 of 172 items. Next: lane A, step 3b (attention map); lane B, phase 5's first styleframe, to be split into small items first.
+- **Not run:** pytest and the video's lint, because only Markdown changed.
+
+## 2026-11-28 — Launch film: D10 step 2, the script lines swapped (no code changed)
+
+- **What:** in section 12 of the brief, V5 is now the quoter line, "Need a number? Services, timeline. The range is already there." (10 words, 4.0 s in the 5.5 s window 0:26.5–0:32.0, 73% fill), and V6 the negotiation line, wording unchanged (12 words, 4.8 s in the 7.5 s window 0:32.5–0:40.0, 64% fill). Both are under the 90% limit. The eyebrows are `02 SMART QUOTER` and `03 NEGOTIATION`.
+- **Why the quoter line changed:** the quote is now made without a retainer, so "retainer" left the line. The negotiation line needed no change; "When they push on price" reads better after a quote than before one.
+- **Totals:** 92 words (was 93), still about 37 seconds of speech. "Your floor holds." stays the sentence held for the close-up, now shot 11, so the note under the table names V4 and V6.
+- **Also:** shots 09 and 10 quote their lines again; the temporary note above the script table is gone.
+- **Left for steps 3 and 4:** the claims register, the attention map, the cut-downs, the reasons to believe in section 5, the shot numbers in the film's checklist, the version mark.
+- **Not run:** pytest and the video's lint, because only Markdown changed.
+
+## 2026-11-28 — Launch film: D10 step 1, the shots reordered (no code changed)
+
+- **What:** in `saas-video/CREATIVE_BRIEF_AND_STORYBOARD.md`, shot 09 is now Quote (0:26.0–0:32.0), shot 10 Hold (0:32.0–0:37.0), shot 11 Hold close (0:37.0–0:40.0); shot 12 Save keeps its time. The fifteen shots still sum to 60.0 s on the 0.5 s grid (checked by script: lengths, frames and joins).
+- **The story of the numbers:** three presses give $8,000 – $10,400, $13,000 – $16,900 and $16,250 – $21,125 with `Build $16,250` and no retainer; the pane then scrolls back to the margin card at $18,500, inside that range; the levers take it to $16,000 and $15,000, the third adds `+$600 ARR`; the deal is saved at $15,000. Every figure re-run through `quote()` and `negotiate()`.
+- **Changes that follow from the order:** the tab press moves to the Quote shot, which shows the target for a moment before scrolling to the quoter; the Save shot is reached by pressing the `Deals CRM` tab, not `Log Deal to CRM & Pipeline` (the form's value follows the negotiation either way, `_show_negotiated_value` in `ui/notch.py`); the one allowed overlap of two large moves is gone, so the "one mover" criterion in section 17 has no exception. Shot numbers in sections 11.2, 17 and 18 updated.
+- **Left for steps 2–4:** script lines V5 and V6 and the eyebrow numbers in section 12, the claims register, the attention map, the cut-downs, the reasons to believe in section 5, the shot numbers in the film's checklist, and the version mark. The brief says so at its head and above the script table.
+- **For the owner:** the quote selects `FastAPI backend` and `Web application`, yet the first lever drops the 3D modeler. `FastAPI backend` with `3D rendering` gives the same range. Not changed; noted in the film's checklist.
+- **Not run:** pytest and the video's lint, because only Markdown changed.
+
+## 2026-11-28 — Guide to watching the video (no code changed)
+
+- **Why:** the owner asked for a manual on how a viewer or a developer watches the video. The video's `README.md` had four command lines and nothing for someone who only wants to see it.
+- **What:** `saas-video/HOW_TO_WATCH.md`, linked from that README: what exists to watch (rough cut v0.1 only), requirements, the render-and-open path, the Studio preview, single frames with a table of where each beat starts, what not to mistake for final, and a short troubleshooting table.
+- **Checked in this checkout, which had no `node_modules` or `out/`:** `npm i`, `npm run render` (39.0 s, 1920×1080, 30 fps, H.264 with AAC, 17.6 MB), the Studio answering on its port, and a still of frame 320.
+- **Not checked:** the Windows and Linux open commands, the silent render, and the no-network failure described in the troubleshooting table. Pytest and the video's lint were not run, because only Markdown changed; this checkout has no `.venv`.
 
 ## 2026-11-28 — Launch film: owner decisions settled (no code changed)
 

@@ -13,12 +13,12 @@ Tracks the plan in `CREATIVE_BRIEF_AND_STORYBOARD.md` ("the brief"). Phase numbe
 
 | | |
 | :--- | :--- |
-| Phase | Phases 0–4 of 0–12 are written: discovery, strategy, script, art direction, storyboard. Review 2 was given on 2026-11-28, so building may start. Decision D10 is settled but not yet written into the brief's script and storyboard |
+| Phase | Phases 0–4 of 0–12 are written: discovery, strategy, script, art direction, storyboard. Review 2 was given on 2026-11-28, so building may start. Decision D10 is settled and written into the script, the shot list, shots 09–12, the claims register, the attention map and the cut-downs; only the reasons to believe (§5) still show the old order. Phase 5 has started: stills can be rendered and the baseline is compared with the brief |
 | Waiting on | Nothing that blocks. Review 1 (proposition and audience) was not asked separately and stays open |
-| Next item | Apply D10 to the brief, first step: the shot list and shots 09–12 (phase 4). After the four D10 steps: phase 5's first styleframe (layout T2, shot 07) |
+| Next item | Lane A: D10 step 3d, the reasons to believe (phase 4). Lane B: styleframe 07, step 4a, the still rebuilt from static parts (phase 5). After the D10 steps: phase 5's first styleframe (layout T2, shot 07) |
 | Last check | 2026-11-27: 16 findings in rough cut v0.1 (3 medium, 13 low, none fixed); 8 errors in the brief (7 corrected, 1 open as D10) |
-| Built so far | Rough cut v0.1 only: 39 s, 30 fps, `out/alfred-promo.mp4` |
-| Implementation of the brief | Not started |
+| Built so far | Rough cut v0.1: 39 s, 30 fps, `out/alfred-promo.mp4`. One baseline still of it: `out/styleframes/shot07-baseline.png` (`npm run styleframes`) |
+| Implementation of the brief | Started 2026-11-28 with the styleframe tooling; nothing of the new look is built yet |
 
 | Phase | Items | Done |
 | :--- | ---: | ---: |
@@ -29,9 +29,9 @@ Tracks the plan in `CREATIVE_BRIEF_AND_STORYBOARD.md` ("the brief"). Phase numbe
 | 1 Strategy | 5 | 4 |
 | 2 Script | 6 | 6 |
 | 3 Art direction | 7 | 7 |
-| 4 Storyboard | 12 | 8 |
+| 4 Storyboard | 18 | 14 |
 | Owner decisions | 10 | 10 |
-| 5 Styleframes | 10 | 0 |
+| 5 Styleframes | 17 | 3 |
 | 6 Animatic | 8 | 0 |
 | 7 Build system | 13 | 0 |
 | 8 Animation | 17 | 0 |
@@ -39,7 +39,7 @@ Tracks the plan in `CREATIVE_BRIEF_AND_STORYBOARD.md` ("the brief"). Phase numbe
 | 10 Polish | 7 | 0 |
 | 11 Versions | 7 | 0 |
 | 12 Delivery and upkeep | 8 | 0 |
-| **Total** | **167** | **47** |
+| **Total** | **180** | **56** |
 
 ---
 
@@ -107,7 +107,7 @@ For the 39-second cut as it stands. Doing an item closes the findings named besi
 
 - [ ] **I6** Hold the reveal and the end card about 2 seconds longer each (closes F2)
 - [ ] **I7** Add a close-up of the cue card, so the suggested line can be read on a phone (brief, shot 08)
-- [ ] **I8** Add a close-up of the margin bar (brief, shot 10)
+- [ ] **I8** Add a close-up of the margin bar (brief, shot 11)
 
 **3. Stronger story**
 
@@ -149,7 +149,7 @@ Findings no improvement covers: F8 (blank first frame), F11 (empty frames before
 
 ## Phase 2. Script (done 2026-11-27)
 
-- [x] Ten voiceover lines written, 93 words
+- [x] Ten voiceover lines written, 93 words (92 since D10 step 2)
 - [x] Each line timed against its window at 2.5 words a second; all at or under 89% fill
 - [x] On-screen text written for every line, so the film works muted
 - [x] Interface lines fixed: client question, transcript, cue, leverage, the answer
@@ -179,10 +179,21 @@ Findings no improvement covers: F8 (blank first frame), F11 (empty frames before
 
 D10 written into the brief (version 1.2). One step at a time; the figures are `quote()` for two services, 4–6 weeks, no retainer: $16,250 – $21,125.
 
-- [ ] D10 step 1: shot list (§13.1) and shots 09–12 (§13.2) reordered to Quote, Hold, Hold close, Save; the quote shown without a retainer; the retainer arrives as the third lever
-- [ ] D10 step 2: script (§12) lines V5 and V6 swapped and rewritten, each refitted to its window under 90% fill
-- [ ] D10 step 3: claims register (§6), attention map (§13.3) and cut-downs (§14) updated to the new order and figures
-- [ ] D10 step 4: shot numbers in this checklist (phases 5 and 8) updated; brief marked version 1.2 with the change listed in §21
+- [x] D10 step 1 (done 2026-11-28): shot list (§13.1) and shots 09–12 (§13.2) reordered to Quote (0:26–0:32), Hold (0:32–0:37), Hold close (0:37–0:40), Save; the quote shown without a retainer; the retainer arrives as the third lever. Shot references in §11.2, §17 and §18 follow
+- [x] D10 step 2 (done 2026-11-28): script (§12) lines V5 and V6 swapped. V5 is the quoter line, rewritten without the retainer (10 words, 0:26.5–0:32.0, 73% fill); V6 is the negotiation line, wording kept (12 words, 0:32.5–0:40.0, 64% fill). Eyebrows `02 SMART QUOTER` and `03 NEGOTIATION`. 92 words in all
+
+Steps 3 and 4 split into small items on 2026-11-28 and shared between two agents, one item each per turn. Lane A works only in the brief. Lane B worked in this checklist for step 4a and works in `src/` from phase 5 on. The main conversation ticks the items and keeps the counts.
+
+- [x] D10 step 3a (lane A, done 2026-11-28): claims register (§6) carries the new quote, $16,250 – $21,125 with no retainer, and every figure shots 09–12 show: the two ranges on the way, the three live prices, +$600 ARR, conceded $3,500, $1,000 above the floor, and the toast
+- [x] D10 step 3b (lane A, done 2026-11-28): attention map (§13.3) rows 09–12 in the new order; the second look of shot 11 is the `$1,000 above your floor` figure, since the badge it named left in version 1.1
+- [x] D10 step 3c (lane A, done 2026-11-28): cut-downs (§14) use the new shot numbers and times. Social cut: shot 09 for 4.5 s (13–17.5), then 10 with the end of 11 for 6.5 s (17.5–24), still 30 s. Teaser: the close-up is shot 11. Stills: shot 09 at 4.5 s and shot 11 at 1.3 s
+- [ ] D10 step 3d (lane A): reasons to believe (§5) in the order Hear, Quote, Hold, Keep, without the retainer in the quote
+- [x] D10 step 4a (lane B, done 2026-11-28): shot numbers in this checklist follow the new order: phase 5 (the margin close-up is shot 11), phase 8 (09 Quote, 10 Hold, 11 Hold close) and improvement I8
+- [ ] D10 step 4b (lane A, after 3a–3d): brief marked version 1.2 with the change listed in §21
+- [ ] Found in step 3a (lane A): shots 10–12 use the panel's exact strings. The application prints `+ $600 ARR` and `Conceded -$3,500` where the brief writes `+$600 ARR` and `Conceded $3,500`; the Deals form also shows `Send SOW with $18.5k Anchor` and `75% - In Negotiation`, which the claims register does not list and which sit oddly beside a $15,000 deal. Found in styleframe step 2, same kind: the application's cue ends "first before finalizing scoping."; its leverage line begins "Client has firm 6-week launch."; its header badge reads `● Listening`; its tab reads `Negotiation •`. The brief shortens or restyles all four; the owner decides which are simplifications (§9.4) and which must be the application's text (§6)
+- [ ] Small corrections found on the way (lane A): shot 06 names `STATUS` in `ui/notch.py`, the name is `STATE_VIEWS`; decision D7 says a 45 s version drops shots 08, 11 and 13, which are 10 s together, so that gives 50 s
+
+For the owner, noticed in step 1 and not changed: the quote selects `FastAPI backend` and `Web application`, yet the first lever is "Trade scope: Drop 3D modeler". Selecting `FastAPI backend` and `3D rendering` gives the same $16,250 – $21,125 and makes that lever follow from the quote.
 
 ## Owner decisions (settled 2026-11-28; brief §18)
 
@@ -199,13 +210,36 @@ D10 written into the brief (version 1.2). One step at a time; the figures are `q
 
 ---
 
-## Phase 5. Styleframes (not started)
+## Phase 5. Styleframes (started 2026-11-28)
 
 One finished still per layout and per new element, rendered to `out/styleframes/`. No motion.
 
-- [ ] T2 split layout: shot 07 at 3.8 s (also re-checks type sizes against §9.2)
+T2 split layout, shot 07 at 3.8 s (also re-checks type sizes against §9.2). Split into five small items on 2026-11-28, lane B, one per turn. New code goes in `src/styleframes/`; the rough cut `AlfredPromo` must keep rendering as it does.
+
+- [x] Styleframe 07, step 1 (done 2026-11-28): a way to render stills (`npm run styleframes` to `out/styleframes/`, list in `scripts/render-styleframes.mjs`, compositions in `src/styleframes/`), proven with `shot07-baseline.png`, rough cut v0.1 held at frame 396. Lint clean; `AlfredPromo` renders byte for byte as before
+- [x] Styleframe 07, step 2 (done 2026-11-28): the baseline compared with the brief (shot 07, §6, §9, §17) and with the application. No file changed. Result: the caption column already matches; every difference is in the panel.
+
+  | # | In the panel | Baseline has | Required | Goes to |
+  | :--- | :--- | :--- | :--- | :--- |
+  | 1 | Status row | Waveform, status text, `MICROPHONE` (`CopilotPane.tsx` 74–77) | The application's row: status text, timer, `Stop Listening` (`ui/tabs.py` 74–79; shot 06 leaves it so) | 4b |
+  | 2 | Timer | `01:29 elapsed` in the header (`Notch.tsx` 151) | In the status row; listening began in shot 06, so about `00:05` | 4b |
+  | 3 | Target badge | `TARGET $18.5K` | `Target $18.5k` (`ui/tabs.py` 98) | 4b |
+  | 4 | Cue glow | Faded to 40% (`CopilotPane.tsx` 67) | "Border and glow rise", and held | 4c |
+  | 5 | Leverage badge and sentence | Shown | Shot 08 brings them in at 0.9 s, so not yet there in shot 07 at 3.8 s | 4c |
+  | 6 | Tilt | Yaw −6.56°, pitch 2.25°, 3.5 px of sway (`Video.tsx` 24–26) | §9.5: about −5° and 1.6°; no sway named | 4c |
+  | 7 | Sizes and weights | Text of 12–16 px; weights 400, 700, 800 | §9.2: Inter 500–600, 17–31 px | 4d |
+  | 8 | Inactive tabs | `#737373` on `#15151a`, contrast 3.84:1 | §17: 4.5:1 | 4d |
+  | 9 | Colors outside the palette | `#8b8b94`, `#0b0b0e`, `#c4c7c8`, `#15151a`, `#2a2a31` | §9.1 | 4d |
+
+  Chosen where the brief is silent, the owner may overrule: the leverage card stays in shot 07 as an empty card with its caption (default for 5); stills have no sway (default for 6). Left open: whether the 28 px rule means font size or glyph height (the cue is 31 px, its digits 23–24 px tall), and whether the 20 px transcript is text the viewer must read. Later items, not differences to fix now: grain is absent, the light behind the panel does not follow it, and a blue light (`Background.tsx` 46) sits beside the "only accent" rule.
+- [x] Styleframe 07, step 3 (closed 2026-11-28, nothing to change): the caption column is already as the brief has it. Checked in `src/Captions.tsx`: eyebrow mono 500 at 23 px with 0.16em tracking, headline Inter 700 at 86 px in three lines, supporting line Inter 400 at 36 px, four-part bar, x 100–840, all three texts
+- [ ] Styleframe 07, step 4a: `Styleframe07`, the same picture as the baseline but built from static parts in `src/styleframes/` (its own panel, set by props and not by frame numbers), so the next steps can change it without touching the rough cut
+- [ ] Styleframe 07, step 4b: panel content follows the application (rows 1–3 of the table)
+- [ ] Styleframe 07, step 4c: panel state at 3.8 s and the tilt (rows 4–6)
+- [ ] Styleframe 07, step 4d: panel type, contrast and colors (rows 7–9), once the two open questions on reading size are answered
+- [ ] Styleframe 07, step 5: final still rendered, sizes measured against §9.2 and looked at; lint clean
 - [ ] T3 close-up: shot 08 at 1.5 s, cue card at 1.8× with focus blur
-- [ ] T3 close-up: shot 10 at 1.3 s, margin card with the two film annotations outside it
+- [ ] T3 close-up: shot 11 at 1.3 s, margin card with the two film annotations outside it
 - [ ] T4 context: shot 06 at 3.0 s, desktop, call window, open panel
 - [ ] T1 opening: shot 02 at 2.5 s, question, counter, three fragments
 - [ ] T1 line: shot 03 at 1.0 s, "Silence is expensive."
@@ -253,9 +287,9 @@ In story order. Each shot is done when it passes the per-shot checks in brief §
 - [ ] Shot 06 Where it lives
 - [ ] Shot 07 Hear
 - [ ] Shot 08 Hear, close
-- [ ] Shot 09 Hold
-- [ ] Shot 10 Hold, close
-- [ ] Shot 11 Quote
+- [ ] Shot 09 Quote
+- [ ] Shot 10 Hold
+- [ ] Shot 11 Hold, close
 - [ ] Shot 12 Save
 - [ ] Shot 13 Control
 - [ ] Shot 14 Callback, with the match cut

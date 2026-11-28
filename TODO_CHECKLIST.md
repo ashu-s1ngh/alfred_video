@@ -592,8 +592,9 @@ Low
 - [ ] Privacy and data-handling statement
 - [ ] Contribution notes and changelog
 - [x] Promo video: a 39-second Remotion project in `saas-video/`, rendered to `saas-video/out/alfred-promo.mp4` (2026-11-27)
+- [x] Promo video: guide to watching and previewing it, `saas-video/HOW_TO_WATCH.md`, with every command run once in a fresh checkout (2026-11-28)
 - [x] Launch film planned: brief, script and storyboard in `saas-video/CREATIVE_BRIEF_AND_STORYBOARD.md` (2026-11-27)
-- [ ] Launch film: build it, tracked item by item in `saas-video/TODO_CHECKLIST.md` (Review 2 given 2026-11-28, decisions D1–D10 settled; next: write D10 into the brief, then phase 5's first styleframe)
+- [ ] Launch film: build it, tracked item by item in `saas-video/TODO_CHECKLIST.md` (Review 2 given 2026-11-28, decisions D1–D10 settled; D10 steps 1, 2, 3a–3c and 4a written in; styleframe tooling added (`npm run styleframes`) with a baseline still, compared with the brief; next: step 3d, the reasons to believe, and styleframe 07 step 4a; then phase 5's first styleframe)
 - [x] Video project checked for bugs and errors (2026-11-27): the brief corrected to version 1.1; 16 findings in the rough cut listed
 - [ ] Rough cut v0.1: findings F1–F16 in `saas-video/TODO_CHECKLIST.md` (3 medium, 13 low), none fixed
 - [ ] Rough cut v0.1: improvements I1–I18 in `saas-video/TODO_CHECKLIST.md`, in order of impact, none started

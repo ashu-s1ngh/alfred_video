@@ -8,11 +8,14 @@ The render described below is rough cut v0.1. The plan for the 60-second launch 
 
 ## Commands
 
+Step-by-step instructions for watching and previewing are in [`HOW_TO_WATCH.md`](HOW_TO_WATCH.md).
+
 ```console
 npm i            # install
 npm run dev      # open Remotion Studio to preview and scrub
 npm run render   # write out/alfred-promo.mp4
 npm run lint     # eslint + tsc
+npm run styleframes   # write the launch film's stills to out/styleframes/
 ```
 
 To render without sound: `npx remotion render AlfredPromo out/silent.mp4 --props='{"audio":false}'`.

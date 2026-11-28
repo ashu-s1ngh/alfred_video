@@ -47,7 +47,7 @@ A desktop copilot for agency sales calls. A small always-on-top "notch" at the t
 | `.env.example` | Template listing every environment variable | New |
 | `features/` | PRD and feature manual | Reference |
 | `design/` | Design system, HTML template, mockup image | Reference |
-| `saas-video/` | Remotion project for the 39-second promo video; its own `README.md` has the commands and storyboard | Separate from the app; Node, not Python |
+| `saas-video/` | Remotion project for the 39-second promo video; its own `README.md` has the commands and storyboard, and `HOW_TO_WATCH.md` is the guide to watching and previewing it | Separate from the app; Node, not Python |
 
 "Implemented" means the code is in the tree and was read for this document. Test results are recorded in `PROJECT_JOURNAL.md`.
 

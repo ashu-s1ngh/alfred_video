@@ -1,6 +1,7 @@
 import type React from 'react';
 import {lerp} from '../../anim';
 import {sans} from '../../theme';
+import {CUE_H, LEVERAGE_H, ROW_GAP, STATUS_H, TRANSCRIPT_H} from './layout';
 import {font, useLook} from './look';
 import {Arrow, Badge, Button, Caption, Card, CompactButton, Dot, MicIcon} from './parts';
 
@@ -13,7 +14,10 @@ export type CopilotContent = {
   readonly cueCaption: string;
   readonly targetBadge: string;
   readonly cue: string;
-  /** Words of the cue set in the accent color. */
+  /**
+   * Text inside the cue's words set in the accent color. Punctuation next to
+   * it keeps the cue's own color.
+   */
   readonly cueAccent: readonly string[];
   readonly leverageCaption: string;
   readonly leverageBadge: string;
@@ -33,6 +37,48 @@ export type CopilotState = {
   readonly leverageShown: boolean;
   /** Brightness of the pulsing status dots, 0 to 1. */
   readonly dotGlow: number;
+  /** How much of the line under the cue's accent figure is drawn, 0 to 1, from the left. */
+  readonly cueUnderline: number;
+};
+
+/**
+ * One word of the cue, with the part of it named in `accents` in the accent
+ * color and `underline` (0 to 1) of a line drawn under that part.
+ */
+const CueWord: React.FC<{
+  readonly word: string;
+  readonly accents: readonly string[];
+  readonly underline: number;
+}> = ({word, accents, underline}) => {
+  const {color, cueUnderline} = useLook();
+  const accent = accents.find((part) => word.includes(part));
+  if (accent === undefined) {
+    return word;
+  }
+
+  const at = word.indexOf(accent);
+  // The line is the figure's own background, in padding under its text box:
+  // padding under an inline box moves no text, and an element of its own
+  // between the figure and the next character would (it ends the run of
+  // letter-spacing, 0.7 px here).
+  const under = cueUnderline.offset + cueUnderline.thickness;
+  const line: React.CSSProperties =
+    underline > 0
+      ? {
+          paddingBottom: Math.max(0, under),
+          backgroundImage: `linear-gradient(${color.accent}, ${color.accent})`,
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: `${underline * 100}% ${cueUnderline.thickness}px`,
+          backgroundPosition: `left 0px bottom ${Math.max(0, -under)}px`,
+        }
+      : {};
+  return (
+    <>
+      {word.slice(0, at)}
+      <span style={{color: color.accent, ...line}}>{accent}</span>
+      {word.slice(at + accent.length)}
+    </>
+  );
 };
 
 /** The copilot tab of the rough cut's panel (src/panes/CopilotPane.tsx), held still. */
@@ -47,8 +93,8 @@ export const StaticCopilotPane: React.FC<{
   const {cueGlow} = state;
 
   return (
-    <div style={{display: 'flex', flexDirection: 'column', gap: 14, fontFamily: sans}}>
-      <div style={{height: 36, display: 'flex', alignItems: 'center', gap: 12}}>
+    <div style={{display: 'flex', flexDirection: 'column', gap: ROW_GAP, fontFamily: sans}}>
+      <div style={{height: STATUS_H, display: 'flex', alignItems: 'center', gap: 12}}>
         <span
           style={{
             display: 'flex',
@@ -68,7 +114,7 @@ export const StaticCopilotPane: React.FC<{
 
       <Card
         style={{
-          height: 236,
+          height: CUE_H,
           padding: 24,
           backgroundColor: color.cardRaised,
           borderColor: `rgba(${color.accentRgb},${lerp(0.1, 0.5, cueGlow)})`,
@@ -93,21 +139,26 @@ export const StaticCopilotPane: React.FC<{
           }}
         >
           {content.cue.split(' ').map((word, i) => (
-            <span
-              key={i}
-              style={{
-                display: 'inline-block',
-                marginRight: '0.26em',
-                color: content.cueAccent.includes(word) ? color.accent : undefined,
-              }}
-            >
-              {word}
+            <span key={i} style={{display: 'inline-block', marginRight: '0.26em'}}>
+              <CueWord
+                word={word}
+                accents={content.cueAccent}
+                underline={state.cueUnderline}
+              />
             </span>
           ))}
         </div>
       </Card>
 
-      <Card style={{height: 104, padding: '0 24px', display: 'flex', alignItems: 'center', gap: 20}}>
+      <Card
+        style={{
+          height: LEVERAGE_H,
+          padding: '0 24px',
+          display: 'flex',
+          alignItems: 'center',
+          gap: 20,
+        }}
+      >
         <div style={{flex: 1}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 12, height: 30}}>
             <Caption>{content.leverageCaption}</Caption>
@@ -148,7 +199,9 @@ export const StaticCopilotPane: React.FC<{
         </div>
       </Card>
 
-      <Card style={{height: 132, padding: '18px 24px', backgroundColor: color.transcriptCard}}>
+      <Card
+        style={{height: TRANSCRIPT_H, padding: '18px 24px', backgroundColor: color.transcriptCard}}
+      >
         <Caption>{content.transcriptCaption}</Caption>
         <div
           style={{
@@ -166,7 +219,7 @@ export const StaticCopilotPane: React.FC<{
         </div>
       </Card>
 
-      <div style={{display: 'flex', gap: 14}}>
+      <div style={{display: 'flex', gap: ROW_GAP}}>
         <Button primary flex={1.4}>
           {content.primaryButton}
           <Arrow />

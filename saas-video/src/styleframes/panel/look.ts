@@ -16,6 +16,8 @@ export type PanelLook = {
     readonly tabActive: string;
     readonly line: string;
     readonly lineStrong: string;
+    /** The panel's own outer edge. */
+    readonly panelLine: string;
     readonly strong: string;
     /** Text on a `strong` fill: the logo letter and the primary button. */
     readonly onStrong: string;
@@ -54,6 +56,17 @@ export type PanelLook = {
     /** Side of the microphone before the status text, in px. */
     readonly status: number;
   };
+  /** The line drawn under the cue's accent figure. */
+  readonly cueUnderline: {
+    /** Height of the line, in px. */
+    readonly thickness: number;
+    /**
+     * From the bottom of the figure's text box down to the top of the line,
+     * in px; negative lifts the line into the box. At the cue's 31 px that
+     * bottom is 7.5 px under the baseline.
+     */
+    readonly offset: number;
+  };
 };
 
 /**
@@ -70,6 +83,7 @@ export const ROUGH_CUT_LOOK: PanelLook = {
     tabActive: '#2a2a31',
     line: 'rgba(255,255,255,0.08)',
     lineStrong: 'rgba(255,255,255,0.16)',
+    panelLine: 'rgba(255,255,255,0.11)',
     strong: '#ffffff',
     onStrong: '#000000',
     text: '#e5e1e4',
@@ -106,6 +120,11 @@ export const ROUGH_CUT_LOOK: PanelLook = {
   },
   // Not in the rough cut: a little over the 18 px status text, as an emoji is.
   icon: {status: 20},
+  // Not in the rough cut. Thinner than the cue's 3.3 px stems, so it reads as
+  // a line and not as a bar. Its top is 8 px under the baseline: about its
+  // own thickness clear of the comma's tail (5.5 px under), and four times
+  // nearer the figure than the highest ink of the line below (18 px under).
+  cueUnderline: {thickness: 2, offset: 0.5},
 };
 
 /**
@@ -117,6 +136,9 @@ export const ROUGH_CUT_LOOK: PanelLook = {
 export const FILM_LOOK: PanelLook = {
   color: {
     ...ROUGH_CUT_LOOK.color,
+    // The stronger of the palette's two hairlines: the panel's edge has the
+    // frame's ground behind it, the cards' edges only the panel.
+    panelLine: ROUGH_CUT_LOOK.color.lineStrong,
     transcriptCard: '#09090b',
     tabTrack: '#141418',
     tabActive: '#1b1c22',
@@ -140,6 +162,7 @@ export const FILM_LOOK: PanelLook = {
     transcript: {size: 20, weight: 500},
   },
   icon: ROUGH_CUT_LOOK.icon,
+  cueUnderline: ROUGH_CUT_LOOK.cueUnderline,
 };
 
 export const font = ({size, weight}: TextLook) => ({fontSize: size, fontWeight: weight});

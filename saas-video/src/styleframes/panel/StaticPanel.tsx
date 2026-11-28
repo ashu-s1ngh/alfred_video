@@ -49,6 +49,30 @@ export const Tilt: React.FC<TiltProps> = ({yaw, pitch, sway, children}) => (
   </AbsoluteFill>
 );
 
+export type Point = {readonly x: number; readonly y: number};
+
+export type PushInProps = {
+  /** How many times its layout size the panel is drawn. */
+  readonly scale: number;
+  /** The point of the untilted layout the camera is on, in frame px. */
+  readonly focus: Point;
+  /** Where in the frame that point is drawn, in px. */
+  readonly at: Point;
+  readonly children: React.ReactNode;
+};
+
+/** The camera pushed in on the panel, square to the lens. */
+export const PushIn: React.FC<PushInProps> = ({scale, focus, at, children}) => (
+  <AbsoluteFill
+    style={{
+      transformOrigin: `${focus.x}px ${focus.y}px`,
+      transform: `translate(${at.x - focus.x}px, ${at.y - focus.y}px) scale(${scale})`,
+    }}
+  >
+    {children}
+  </AbsoluteFill>
+);
+
 const Timer: React.FC<{readonly text: string}> = ({text}) => {
   const {color, type} = useLook();
   return (
@@ -188,7 +212,7 @@ export const StaticPanel: React.FC<StaticPanelProps> = ({content, state, look}) 
         borderRadius: 38,
         overflow: 'hidden',
         backgroundColor: look.color.panel,
-        border: '1px solid rgba(255,255,255,0.11)',
+        border: `1px solid ${look.color.panelLine}`,
         boxShadow: [
           '0 70px 160px rgba(0,0,0,0.75)',
           `0 0 120px rgba(${look.color.accentRgb},0.07)`,

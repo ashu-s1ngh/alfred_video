@@ -3,8 +3,8 @@
 | | |
 | :--- | :--- |
 | Document | Creative brief, script, storyboard, motion and sound direction, production plan |
-| Version | 1.1, 2026-11-27. Written as 1.0; corrected the same day after a check against the application (section 21) |
-| State | Planning complete. Implementation of this plan has **not** started. The owner settled decisions D1–D12 on 2026-11-28 (section 18); D10 is written into the shot list and shots 09–12 (sections 13.1 and 13.2: Quote, Hold, Hold close, Save). The script (section 12: V5 is the quoter line, V6 the negotiation line), the claims register (section 6), the attention map (section 13.3) and the cut-downs (section 14) follow. Section 5 follows too: its reasons to believe run Hear, Quote, Hold, Keep |
+| Version | 1.2, 2026-11-28. Written as 1.0 on 2026-11-27 and corrected to 1.1 the same day after a check against the application; 1.2 writes in decisions D10, D11 and D12 and the corrections found on the way (section 21) |
+| State | Planning complete. Building started on 2026-11-28 with phase 5, the styleframes; progress is in the tracker. The owner settled decisions D1–D12 on 2026-11-28 (section 18); D10 is written into the shot list and shots 09–12 (sections 13.1 and 13.2: Quote, Hold, Hold close, Save). The script (section 12: V5 is the quoter line, V6 the negotiation line), the claims register (section 6), the attention map (section 13.3) and the cut-downs (section 14) follow. Section 5 follows too: its reasons to believe run Hear, Quote, Hold, Keep. Decision D13 is open (section 18) and is not part of version 1.2 |
 | Progress tracker | `TODO_CHECKLIST.md` in this folder |
 | What exists today | Rough cut v0.1: `out/alfred-promo.mp4`, 39 s, 1920×1080, 30 fps. It proves the look and the pill-to-panel morph. This plan replaces its structure; section 19 lists what carries over |
 
@@ -177,7 +177,7 @@ T3  CLOSE-UP (camera pushed in)       T4  CONTEXT (desktop)
 |  +----------------------------+  |  |  +------------------+            |
 |  one short super, bottom left    |  |                                  |
 +----------------------------------+  +----------------------------------+
- card fills 70-80% of frame width      simplified shapes, no real brands
+ card fills 78-92% of frame width      simplified shapes, no real brands
 ```
 
 ### 9.4 Interface simplification rules
@@ -297,7 +297,7 @@ Quiet, dry, close. Effects confirm what the eye already saw; none is louder than
 | Cue arrives | Two-note soft chime, rising | 07 |
 | Click | Short mouse click | Every press |
 | Tab or control slide | Soft switch | 09, 12, 13 |
-| Odometer | Fine ratchet under each roll | 09, 10, 11 |
+| Odometer | Fine ratchet under each roll | 09, 10 |
 | Floor holds | Low, short confirm tone | 11 |
 | Saved | Single warm ding | 12 |
 | Answer delivered | The rising chime from shot 07, resolved | 14 |
@@ -552,7 +552,7 @@ Thirteen phases. Each has an output, and a gate that must be passed before the n
 | 11 | Versions | Build the social cut, the teaser, the loop and the stills from the locked shots | Deliverables B–E | Each passes the format checks |
 | 12 | Delivery and upkeep | Render masters, verify files, write the release notes, archive the source. Record what must change when the interface changes | Files in `out/`, a delivery table, an upkeep note | **Review 6:** release approved (decision D5 satisfied) |
 
-Reviews 1 and 2 are requested with this document. Reviews 3 to 6 each produce something to look at before more work is spent.
+Reviews 1 and 2 were requested with this document; Review 2 was given on 2026-11-28, and Review 1 was not asked for separately and stays open. Reviews 3 to 6 each produce something to look at before more work is spent.
 
 **Upkeep after release.** The film is code, so it can follow the product. When a label, price or tab changes in the application, the matching text in `src/panes/` changes and the film is re-rendered. The claims register is re-read before every re-render.
 
@@ -596,7 +596,7 @@ A shot, and then the film, is done when all of these are true.
 
 ## 18. Open decisions and risks
 
-Settled on 2026-11-28: the owner accepted the default for each of D1–D9 and the recommendations for D10, D11 and D12. No decision is open.
+Settled on 2026-11-28: the owner accepted the default for each of D1–D9 and the recommendations for D10, D11 and D12. One decision is open: D13.
 
 | ID | Decision | Default | Affects |
 | :--- | :--- | :--- | :--- |
@@ -612,6 +612,7 @@ Settled on 2026-11-28: the owner accepted the default for each of D1–D9 and th
 | D10 | The numbers in version 1.1 do not tell one story: the price is traded from $18,500 to $15,000 (then shot 09), then the quoter shows $19,500 – $25,350 (then shot 11), then the deal is saved at $15,000 (shot 12). Each figure is what the application computes, but the quote sits above both the target and the saved deal | **Settled 2026-11-28. Written into sections 5, 6, 12, 13.1–13.3 and 14.** Put Quote before Hold and quote without a retainer, which gives $16,250 – $21,125. The $18,500 target then sits inside the range, the levers trade it down to $15,000 by cutting scope, and the retainer arrives as the third lever. Quote is now shot 09, Hold 10 and Hold close 11; V5 and V6 change with them | Shots 09–12, script, cut-downs |
 | D11 | Whether the 28 px legibility rule measures the font size or the height of the letters. The cue is set at 31 px and its digits are 23–24 px tall, so it passes one reading and fails the other | **Settled 2026-11-28.** Font size. The cue passes as set, and shot 08 shows it at 1.8× | Sections 9.2 and 17, styleframes |
 | D12 | The quote selected `FastAPI backend` and `Web application`, yet the first lever in shot 10 is "Trade scope: Drop 3D modeler", for work that was never quoted | **Settled 2026-11-28. Written into section 6 and shot 09.** Select `FastAPI backend` and `3D rendering`. Both second services cost $5,000 in `core/quoter.py`, so every range stays as it was, ending at $16,250 – $21,125 | Shot 09, claims register |
+| D13 | Six strings differ between the brief and the application. The application's Deals form shows `Send SOW with $18.5k Anchor` and `75% - In Negotiation`; section 6 does not list them, and they sit oddly beside a $15,000 deal. The application's cue ends "first before finalizing scoping." and its leverage line begins "Client has firm 6-week launch."; section 12 shortens both. Its header badge reads `● Listening` and its tab reads `Negotiation •`; the brief writes `LISTENING` and `Negotiation` | **Not settled; needs the owner.** For each string the owner decides whether the brief's form is a simplification (section 9.4) or whether the film must carry the application's text (section 6). Until then the brief is unchanged on all six | Shots 06–09, 12 and 13, script, claims register |
 
 | Risk | Likelihood | Effect | Response |
 | :--- | :--- | :--- | :--- |
@@ -637,7 +638,7 @@ Settled on 2026-11-28: the owner accepted the default for each of D1–D9 and th
 | Deal list in the Deals pane, the `ABOVE FLOOR` badge, the button that turns into "Saved" | Removed: none of them is in the application (section 21). Replaced by the real toast and by annotations outside the panel |
 | Count-up numbers | Replaced by the odometer |
 | 30 fps, frames as the unit | 60 fps, seconds as the unit |
-| Missing | Desktop context and consent (06), both close-ups (08, 10), control (13), callback (14), voiceover, captions, cut-downs |
+| Missing | Desktop context and consent (06), both close-ups (08, 11), control (13), callback (14), voiceover, captions, cut-downs |
 
 ## 20. Sources
 
@@ -657,7 +658,9 @@ Films named in source 3 as examples of the product-interface style, to watch dur
 
 Not verified from a primary source: the −14 LUFS loudness target (common practice for online platforms) and the 150-words-a-minute narration pace (a planning assumption, replaced by the measured scratch voice in phase 6).
 
-## 21. Corrections in version 1.1
+## 21. Corrections since version 1.0
+
+### Version 1.1 (2026-11-27)
 
 A check of this document against the application on 2026-11-27 found these errors in version 1.0. All are corrected above except the last, which is a decision.
 
@@ -671,3 +674,29 @@ A check of this document against the application on 2026-11-27 found these error
 | Shot 06 pointed to `ui/tabs.py` for the idle wording | It is `STATUS` in `ui/notch.py` |
 | The color rule allowed amber only before 0:08, but the application's `MUTED` badge is amber | One exception written into section 9.1 |
 | The quote range sits above the target and the saved deal | Decision D10, settled 2026-11-28 (Quote before Hold, no retainer); to be written into sections 6 and 12–14 as version 1.2 |
+
+### Version 1.2 (2026-11-28)
+
+The owner settled decisions D10, D11 and D12 on 2026-11-28 (section 18). Version 1.2 writes them into this document, with the corrections found on the way. All are made above except the last, which is an open decision. The version 1.1 list is a record and is left as it stood; the row before the last says which of its wordings are no longer current.
+
+| In 1.1 | Change in 1.2 |
+| :--- | :--- |
+| Hold came before Quote: shots 09 and 10 were Hold and Hold close, and shot 11 was Quote. The quote took a three-month retainer and ended at $19,500 – $25,350, above the $18,500 target and the $15,000 saved deal | Decision D10. Quote is shot 09 (0:26.0–0:32.0), Hold is shot 10 (0:32.0–0:37.0) and Hold close is shot 11 (0:37.0–0:40.0). The quote takes no retainer and ends at $16,250 – $21,125; the retainer arrives as the third lever in shot 10. Shot 12 opens with its own press on the `Deals CRM` tab, and its form shows an expected value of $15,000. Sections 13.1 and 13.2 |
+| V5 was the negotiation line and V6 the quoter line, which named the retainer. 93 words in all | V5 is the quoter line without the retainer, "Need a number? Services, timeline. The range is already there." (0:26.5–0:32.0, 10 words, 73% fill). V6 is the negotiation line, its wording kept (0:32.5–0:40.0, 64% fill). The eyebrows are `02 SMART QUOTER` and `03 NEGOTIATION`. 92 words in all. Section 12 |
+| The claims register gave the quote as $19,500 – $25,350 with build $16,250 and support $1,200/mo, and did not list the figures the Hold shots show | The quote row gives the three ranges on the way to $16,250 – $21,125, with no retainer and no support figure. A new row lists the live prices ($18,500, $16,000, $15,000), the $600 of ARR, the $3,500 conceded and the $1,000 above the floor. The target row adds the maximum concession, −$4,500. The toast row gives the film's exact toast. Section 6 |
+| The quote selected `FastAPI backend` and `Web application`, although the first lever drops a 3D modeler | Decision D12. The quote selects `FastAPI backend` and `3D rendering`. Both second services cost $5,000, so the ranges are unchanged. Section 6 and shot 09 |
+| The legibility rule said "at least 28 px on screen" in section 9.2 and "at least 28 px tall" in section 17 | Decision D11. Both say a font size of at least 28 px on a 1080p frame. Sections 9.2 and 17 |
+| The attention map followed the old order. The second look of the Hold close-up was "The badge", which left the film in version 1.1 | Rows 09–11 follow the new order. The second look of shot 11 is `$1,000 above your floor`. Section 13.3 |
+| The cut-downs used the old shot numbers and times | Social cut: shot 09 (13–17.5 s), then shot 10 with the end of 11 (17.5–24 s); still 30 s. Teaser: the close-up is shot 11. Stills: shot 09 at 4.5 s and shot 11 at 1.3 s. Section 14 |
+| The summary and the reasons to believe ran Hear, Hold, Quote. The Quote line read "Services, timeline and retainer in; a price range out." | Both run Hear, Quote, Hold; section 5 ends on Keep, as before. The Quote line reads "Services and timeline in; a price range out." Sections 1 and 5 |
+| The effects table and the "One mover" test followed the old order. The test noted one exception, in the old shot 10, where a pull-back and a scroll began together | The tab slide is in shots 09, 12 and 13 and the floor tone in shot 11. The exception is removed, because that overlap is no longer in the film. Sections 11.2 and 17 |
+| Decision D7 said a 45 s version would drop shots 08, 10 and 13. Those three shots were 10 s together | It says a 50 s version would drop shots 08, 11 and 13; the close-up is now shot 11. Section 18 |
+| The brief quoted the two margin-card figures as `+$600 ARR` and `Conceded $3,500` | It quotes them as the application prints them, `+ $600 ARR` and `Conceded -$3,500`, wherever it quotes the panel. Amounts in running prose keep their form. Section 6, shots 10 and 11 |
+| Shot 06 named `STATUS` in `ui/notch.py` as the source of the idle wording | The name in the code is `STATE_VIEWS`. Shot 06 |
+| Shot 07's motion line had a header waveform that is tall while the transcript types | The application's panel has no waveform, so the phrase is removed. The waveforms that remain are the caller's, in shots 01, 02 and 14. Shot 07 |
+| Section 19 named the two close-ups as shots 08 and 10 | Since D10 they are shots 08 and 11. Section 19 |
+| The effects table put the odometer in shots 09, 10 and 11. The Hold close-up has no rolling figure, as shot 10 then or as shot 11 now | The row names shots 09 and 10, where the range and the live price roll. Section 11.2 |
+| Section 15 said that Reviews 1 and 2 are requested with this document | It says that Review 2 was given on 2026-11-28, and that Review 1 was not asked for separately and stays open. Section 15 |
+| Layout T3 said the card fills 70–80% of the frame's width at 1.7–2.0×. The two figures disagreed: a card that spans the panel is 884 px wide, so 70–80% needs 1.52–1.74×, and shot 08's 1.8× gives 83% | The width figure is 78–92%, which is what 1.7–2.0× gives. The scales stay, because shot 08's 55 px cue is built on 1.8×, and because at 2.0× text set 12 px or more inside the card is still 100 px from the frame's edge (section 17). Section 9.3 |
+| Three rows of the version 1.1 list above carry wording that is no longer current | They are not edited here. In the shot 06 row, `STATUS` is superseded by `STATE_VIEWS`. In the shot 10 row, `Conceded $3,500` is superseded by `Conceded -$3,500`, and the shot it calls 10 is now shot 11. The last row read "Open as decision D10" in version 1.1 and was reworded on 2026-11-28, when D10 was settled; its "to be written" is done by this version, and D10 also reached sections 1, 5, 11.2, 17 and 18 |
+| Six more strings differ between the brief and the application | Not changed in version 1.2. Open as decision D13 (section 18) |

@@ -1,12 +1,14 @@
 import type React from 'react';
 import {AbsoluteFill, Freeze} from 'remotion';
 import {Background} from '../Background';
+import {C} from '../theme';
 import {HEAR_HOLD, HEAR_PANEL, HELD} from './hear';
 import {CUE_CARD, LEVERAGE_CARD} from './panel/layout';
-import {FILM_LOOK} from './panel/look';
-import {PushIn, StaticPanel} from './panel/StaticPanel';
-import type {PanelContent} from './panel/StaticPanel';
+import {FILM_LOOK, PUSH_IN_FOCUS} from './panel/look';
+import {PushIn, soften, StaticPanel} from './panel/StaticPanel';
+import type {PanelContent, PanelFocus, Soften} from './panel/StaticPanel';
 import type {CopilotState} from './panel/StaticCopilotPane';
+import {Super} from './Super';
 
 // The film's shot 08 at 1.5 s (0:24.5), in the hold of the close-up on the cue
 // card: shot 07's panel, square to the lens. The caption column has left the
@@ -17,7 +19,7 @@ import type {CopilotState} from './panel/StaticCopilotPane';
 const SCALE = 1.8;
 
 // The camera is on the cue card and the leverage card beneath it as one block.
-const FOCUS = {
+const TARGET = {
   x: CUE_CARD.x + CUE_CARD.w / 2,
   y: (CUE_CARD.y + LEVERAGE_CARD.y + LEVERAGE_CARD.h) / 2,
 };
@@ -26,6 +28,9 @@ const FOCUS = {
 // line (y 520), a little above the middle: both cards are whole, and the
 // room under them is the super's.
 const AT = {x: 960, y: 520};
+
+// Where the leverage card ends on screen: the super's ground starts there.
+const CARDS_END = AT.y + (LEVERAGE_CARD.y + LEVERAGE_CARD.h - TARGET.y) * SCALE;
 
 // Shot 07's panel, 2.7 s on: ui/formatting.py clock() drops the fraction of
 // the 7.7 s since Start Listening was pressed at 0:16.8.
@@ -42,19 +47,34 @@ const STATE: CopilotState = {
   cueUnderline: 1,
 };
 
+// The push-in ended at 0.8 s, so its focus is whole: the ground is softened
+// in frame px, the panel in its own, 1.8 times larger on screen.
+const GROUND_FOCUS: Soften = {amount: 1, ...PUSH_IN_FOCUS};
+const PANEL_FOCUS: PanelFocus = {
+  ...GROUND_FOCUS,
+  blur: PUSH_IN_FOCUS.blur / SCALE,
+  cards: ['cue', 'leverage'],
+};
+
 /**
  * Shot 08 as a still: the static panel of shot 07 pushed in on its cue card,
- * over the rough cut's own background.
+ * over the rough cut's own background, in focus on the two cards alone, with
+ * the shot's super over it.
  */
 export const Styleframe08: React.FC = () => {
   return (
-    <AbsoluteFill>
-      <Freeze frame={HELD}>
-        <Background />
-      </Freeze>
-      <PushIn scale={SCALE} focus={FOCUS} at={AT}>
-        <StaticPanel content={PANEL} state={STATE} look={FILM_LOOK} />
+    // A blur takes in what lies past the frame's edge, which is nothing: the
+    // ground color under it keeps the edge opaque.
+    <AbsoluteFill style={{backgroundColor: C.bg}}>
+      <AbsoluteFill style={{filter: soften(GROUND_FOCUS)}}>
+        <Freeze frame={HELD}>
+          <Background />
+        </Freeze>
+      </AbsoluteFill>
+      <PushIn scale={SCALE} target={TARGET} at={AT}>
+        <StaticPanel content={PANEL} state={STATE} look={FILM_LOOK} focus={PANEL_FOCUS} />
       </PushIn>
+      <Super under={CARDS_END}>Ready to say out loud.</Super>
     </AbsoluteFill>
   );
 };

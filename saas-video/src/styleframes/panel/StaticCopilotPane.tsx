@@ -3,7 +3,18 @@ import {lerp} from '../../anim';
 import {sans} from '../../theme';
 import {CUE_H, LEVERAGE_H, ROW_GAP, STATUS_H, TRANSCRIPT_H} from './layout';
 import {font, useLook} from './look';
-import {Arrow, Badge, Button, Caption, Card, CompactButton, Dot, MicIcon} from './parts';
+import {
+  Arrow,
+  Badge,
+  Button,
+  Caption,
+  CompactButton,
+  Dot,
+  MicIcon,
+  PaneCard,
+  paneVisibility,
+} from './parts';
+import type {PaneShow} from './parts';
 
 export type CopilotContent = {
   /** The row above the cue card, as ui/tabs.py builds it: text, timer, button. */
@@ -87,13 +98,22 @@ export const StaticCopilotPane: React.FC<{
   readonly state: CopilotState;
   /** The timer, when it sits in the status row and not in the header. */
   readonly timer: React.ReactNode;
-}> = ({content, state, timer}) => {
+  readonly show?: PaneShow;
+}> = ({content, state, timer, show = 'all'}) => {
   const {color, type, icon} = useLook();
   const {status} = content;
   const {cueGlow} = state;
 
   return (
-    <div style={{display: 'flex', flexDirection: 'column', gap: ROW_GAP, fontFamily: sans}}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: ROW_GAP,
+        fontFamily: sans,
+        visibility: paneVisibility(show),
+      }}
+    >
       <div style={{height: STATUS_H, display: 'flex', alignItems: 'center', gap: 12}}>
         <span
           style={{
@@ -112,7 +132,9 @@ export const StaticCopilotPane: React.FC<{
         <CompactButton>{status.button}</CompactButton>
       </div>
 
-      <Card
+      <PaneCard
+        name="cue"
+        show={show}
         style={{
           height: CUE_H,
           padding: 24,
@@ -148,9 +170,11 @@ export const StaticCopilotPane: React.FC<{
             </span>
           ))}
         </div>
-      </Card>
+      </PaneCard>
 
-      <Card
+      <PaneCard
+        name="leverage"
+        show={show}
         style={{
           height: LEVERAGE_H,
           padding: '0 24px',
@@ -175,7 +199,7 @@ export const StaticCopilotPane: React.FC<{
               color: color.text,
               whiteSpace: 'nowrap',
               // Hidden, not removed: the caption above keeps its place.
-              visibility: state.leverageShown ? 'visible' : 'hidden',
+              visibility: state.leverageShown ? undefined : 'hidden',
             }}
           >
             {content.leverageLine}
@@ -197,9 +221,11 @@ export const StaticCopilotPane: React.FC<{
           {content.matrixButton}
           <Arrow size={16} />
         </div>
-      </Card>
+      </PaneCard>
 
-      <Card
+      <PaneCard
+        name="transcript"
+        show={show}
         style={{height: TRANSCRIPT_H, padding: '18px 24px', backgroundColor: color.transcriptCard}}
       >
         <Caption>{content.transcriptCaption}</Caption>
@@ -217,7 +243,7 @@ export const StaticCopilotPane: React.FC<{
           </span>
           {content.transcript}
         </div>
-      </Card>
+      </PaneCard>
 
       <div style={{display: 'flex', gap: ROW_GAP}}>
         <Button primary flex={1.4}>

@@ -29,6 +29,14 @@ export type PanelLook = {
     readonly accent: string;
     readonly accentFill: string;
     readonly accentLine: string;
+    /** The wash over a ticked lever's row. */
+    readonly accentTint: string;
+    /** The two figures of what has been given away. */
+    readonly concession: string;
+    /** The right-hand note of a heading row. */
+    readonly hint: string;
+    readonly barTrack: string;
+    readonly knob: string;
     /** The accent as `r,g,b`, for glows of any strength. */
     readonly accentRgb: string;
   };
@@ -51,11 +59,27 @@ export type PanelLook = {
     readonly speaker: TextLook;
     readonly button: TextLook;
     readonly compactButton: TextLook;
+    readonly title: TextLook;
+    readonly figure: TextLook;
+    /** The live price. */
+    readonly live: TextLook;
+    /** Monospaced text set as written: labels and amounts beside the live price, a lever's effect. */
+    readonly readout: TextLook;
+    readonly hint: TextLook;
+    readonly leverLabel: TextLook;
+    readonly leverNote: TextLook;
   };
   readonly icon: {
     /** Side of the microphone before the status text, in px. */
     readonly status: number;
   };
+  readonly check: {
+    /** Side of a tick box, in px. */
+    readonly size: number;
+    readonly radius: number;
+  };
+  /** Diameter of the margin bar's knob, in px; 0 draws none. */
+  readonly knob: number;
   /** The line drawn under the cue's accent figure. */
   readonly cueUnderline: {
     /** Height of the line, in px. */
@@ -94,6 +118,13 @@ export const ROUGH_CUT_LOOK: PanelLook = {
     accent: '#34d399',
     accentFill: 'rgba(52,211,153,0.12)',
     accentLine: 'rgba(52,211,153,0.38)',
+    accentTint: 'rgba(52,211,153,0.07)',
+    // Not in the rough cut, which prints neither figure in a color of its
+    // own: the application's amber (ui/theme.py 79 and 100).
+    concession: '#fbbf24',
+    hint: '#737373',
+    barTrack: '#26262b',
+    knob: '#ffffff',
     accentRgb: '52,211,153',
   },
   type: {
@@ -117,7 +148,16 @@ export const ROUGH_CUT_LOOK: PanelLook = {
     // Not in the rough cut. The application's compact button is its smallest
     // (11 px, weight 500, ui/theme.py 115): here the brief's floor of 17 px.
     compactButton: {size: 17, weight: 500},
+    title: {size: 23, weight: 600},
+    figure: {size: 27, weight: 500},
+    live: {size: 38, weight: 700},
+    readout: {size: 20, weight: 500},
+    hint: {size: 15, weight: 400},
+    leverLabel: {size: 21, weight: 600},
+    leverNote: {size: 16, weight: 400},
   },
+  check: {size: 26, radius: 8},
+  knob: 20,
   // Not in the rough cut: a little over the 18 px status text, as an emoji is.
   icon: {status: 20},
   // Not in the rough cut. Thinner than the cue's 3.3 px stems, so it reads as
@@ -145,6 +185,13 @@ export const FILM_LOOK: PanelLook = {
     tabInactive: '#a3a3a3',
     caption: '#a3a3a3',
     transcript: '#a3a3a3',
+    // Amber is the film's first eight seconds (section 9.1): the two figures
+    // take the body text color.
+    concession: ROUGH_CUT_LOOK.color.text,
+    // 4.05:1 on the panel as the application's faint grey.
+    hint: '#a3a3a3',
+    // The palette's 8% hairline over the card: the rough cut's track to a level.
+    barTrack: ROUGH_CUT_LOOK.color.line,
   },
   type: {
     ...ROUGH_CUT_LOOK.type,
@@ -160,9 +207,31 @@ export const FILM_LOOK: PanelLook = {
     leverageLine: {size: 19, weight: 500},
     matrixButton: {size: 17, weight: 600},
     transcript: {size: 20, weight: 500},
+    // The application sets the figures in its sans (ui/theme.py 77-79).
+    figure: {size: 27, weight: 600},
+    // The top of the interface row: it is the figure the shot is read by.
+    live: {size: 31, weight: 600},
+    readout: {size: 17, weight: 500},
+    hint: {size: 17, weight: 500},
+    leverNote: {size: 17, weight: 500},
   },
   icon: ROUGH_CUT_LOOK.icon,
+  check: ROUGH_CUT_LOOK.check,
+  // The application's bar is a readout, a track and a fill; a knob would read
+  // as a slider to drag (section 9.4).
+  knob: 0,
   cueUnderline: ROUGH_CUT_LOOK.cueUnderline,
+};
+
+/**
+ * The push-in's focus (brief section 10.3): everything outside the card the
+ * camera is on, once the move is whole. The move is `ease.move`, 800 ms.
+ */
+export const PUSH_IN_FOCUS = {
+  /** Gaussian blur, in px of the 1080p frame. */
+  blur: 6,
+  /** Brightness left, 0 to 1. */
+  dim: 0.55,
 };
 
 export const font = ({size, weight}: TextLook) => ({fontSize: size, fontWeight: weight});

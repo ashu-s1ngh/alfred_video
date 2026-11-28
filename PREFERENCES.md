@@ -1,0 +1,65 @@
+# Owner preferences
+
+Every standing preference the owner has given, in one place. They apply to the main conversation and to every agent it briefs. When the owner changes one, the line that says it is rewritten here; nothing is added beside it. Last updated 2026-11-28.
+
+## Replies
+
+- Concise explanations and short replies: under 5 bullets.
+- Every reply ends by saying what is next, so the owner never has to ask. It goes in its own named section at the very end of the reply ("Next"), never mixed into the body, and names the next task for each agent and anything waiting on the owner.
+- "Next" is information only. It is not a promise and not an offer: nothing in it is started until the owner says so, and it does not count when the owner asks whether any promises are left.
+- No offers of future actions.
+- A real promise (something already committed to that is still undone) goes in its own named section at the very end of the reply ("Promises"), separate from "Next".
+- A setup turn edits no source code and ends with a 3-bullet next-steps list only.
+
+## Task splitting
+
+- A long or multi-part task is never done in one try. It is split into bite-sized, atomic tasks, and those are added to the project's todo checklist.
+- Only one task is done per turn; the rest wait for later turns.
+- A task that turns out too large while it is being worked on is split into smaller items in the todo, and they are taken one at a time.
+- Creative or multi-phase work gets a full written plan first (every phase and the whole lifecycle, in a Markdown file) and a maintained todo list, before building.
+
+## Agents
+
+- Exactly two agents, never more than two, ever. "Two agents" is a cap on agents that exist, not on how many run at once.
+- The same two are reused for every later round; a new pair is never started.
+- Each agent has a role of its own (the roles are divided) and works on one task at a time.
+- A task that gets too large for an agent is split into smaller todo items, and each agent takes one at a time.
+- The agents get no more work until the owner says to continue.
+- Every rule in this file is passed on to the agents.
+
+## History
+
+- Never change history or contaminate it.
+- Git: no amend, rebase, reset, force-push or squash of existing commits. No commits, stashes or branch changes unless the owner asks. Commits are the owner's.
+- Journals, logs and earlier records are append-only: entries are added, old ones are not rewritten or deleted.
+- No scratch files, stray commits or unrelated changes mixed in.
+
+## Online lookups
+
+- Never look up AI model details or benchmarks of any kind online, ever. This covers web search, web pages, docs sites and MCP lookups.
+- Use what the repository's own reports already say. Model choices are the owner's.
+
+## Background work
+
+- Nothing is left running in the background after a turn: no background tasks, monitors, routines or agents.
+
+## Workspace
+
+- Work strictly inside the repository root. Nothing outside it is read or created; temporary files (`TMPDIR`) and caches stay inside it too.
+
+## Tests
+
+- Concise, offline automated tests written with pytest.
+- External services, audio and OS-specific calls are mocked, so no real API keys, microphones or logins are needed.
+- The full pytest suite is run after every code change.
+
+## Project documents
+
+- Three living documents are kept current at the repository root: the todo checklist, the journal, and the walkthrough and lessons.
+
+## Decisions
+
+- Design is delegated ("design is not my thing"): no design questions to the owner. Decide, write the reason down, get an independent review by one of the two agents, and add tests where they help.
+- Rights, publishing, commits and scope stay with the owner.
+- Pending decisions are presented together in one table: what each means in plain words, the options, and the recommended pick. Not one question at a time.
+- Anything that needs the owner's credentials, real hardware or personal details is parked without asking again until the owner brings it up.

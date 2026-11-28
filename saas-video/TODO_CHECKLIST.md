@@ -9,13 +9,13 @@ Tracks the plan in `CREATIVE_BRIEF_AND_STORYBOARD.md` ("the brief"). Phase numbe
 - Planning comes before building: nothing in phases 5–12 starts until Review 2 is given.
 - Updated in the same change as the work it records. Dates are Pacific time.
 
-## Where it stands (2026-11-27)
+## Where it stands (2026-11-28)
 
 | | |
 | :--- | :--- |
-| Phase | Phases 0–4 of 0–12 are written: discovery, strategy, script, art direction, storyboard. Their two review gates are open |
-| Waiting on | Review 1 and Review 2 (the owner reads the brief); decisions D1–D9, each of which has a default; decision D10, which has none |
-| Next item | Whichever the owner picks: an improvement (I1–I18) or a finding (F1–F16) below, or phase 5's first styleframe (layout T2, shot 07) |
+| Phase | Phases 0–4 of 0–12 are written: discovery, strategy, script, art direction, storyboard. Review 2 was given on 2026-11-28, so building may start. Decision D10 is settled but not yet written into the brief's script and storyboard |
+| Waiting on | Nothing that blocks. Review 1 (proposition and audience) was not asked separately and stays open |
+| Next item | Apply D10 to the brief, first step: the shot list and shots 09–12 (phase 4). After the four D10 steps: phase 5's first styleframe (layout T2, shot 07) |
 | Last check | 2026-11-27: 16 findings in rough cut v0.1 (3 medium, 13 low, none fixed); 8 errors in the brief (7 corrected, 1 open as D10) |
 | Built so far | Rough cut v0.1 only: 39 s, 30 fps, `out/alfred-promo.mp4` |
 | Implementation of the brief | Not started |
@@ -29,8 +29,8 @@ Tracks the plan in `CREATIVE_BRIEF_AND_STORYBOARD.md` ("the brief"). Phase numbe
 | 1 Strategy | 5 | 4 |
 | 2 Script | 6 | 6 |
 | 3 Art direction | 7 | 7 |
-| 4 Storyboard | 8 | 7 |
-| Owner decisions | 10 | 0 |
+| 4 Storyboard | 12 | 8 |
+| Owner decisions | 10 | 10 |
 | 5 Styleframes | 10 | 0 |
 | 6 Animatic | 8 | 0 |
 | 7 Build system | 13 | 0 |
@@ -39,7 +39,7 @@ Tracks the plan in `CREATIVE_BRIEF_AND_STORYBOARD.md` ("the brief"). Phase numbe
 | 10 Polish | 7 | 0 |
 | 11 Versions | 7 | 0 |
 | 12 Delivery and upkeep | 8 | 0 |
-| **Total** | **163** | **36** |
+| **Total** | **167** | **47** |
 
 ---
 
@@ -62,7 +62,7 @@ No finding stops the film from rendering or playing. "Carries over" marks a faul
 
 - [ ] **F1** The Deals pane shows a list of deals (`DEALS · LOCAL DATABASE`, two rows becoming three). The application's Deals tab has only the form and the save button; a deal list exists only in the unbuilt dashboard mockup. `src/panes/DealsPane.tsx`. Carries over: no (removed from the brief, shot 12)
 - [ ] **F2** Three lines are on screen too briefly to read. At the reveal the descriptor is complete for 0.5 s and the tagline for 0.7 s before the exit starts; on the end card the end line is complete for 0.9 s before the fade to black. The brief's rule asks for 2.3 to 2.6 s. `src/timeline.ts` (`brandOut`, `DURATION`). Carries over: no (shots 05 and 15 hold longer)
-- [ ] **F3** The numbers contradict each other as a story: traded to $15,000, then quoted at $19,500 – $25,350, then saved at $15,000. Each is what `core/quoter.py` computes. Carries over: yes, decision D10
+- [ ] **F3** The numbers contradict each other as a story: traded to $15,000, then quoted at $19,500 – $25,350, then saved at $15,000. Each is what `core/quoter.py` computes. Carries over: no, once D10 (settled 2026-11-28) is written into the brief
 
 **Low: truth to the application**
 
@@ -100,7 +100,7 @@ For the 39-second cut as it stands. Doing an item closes the findings named besi
 - [ ] **I1** Remove the deal list and its two invented deals from the Deals pane (closes F1, F7)
 - [ ] **I2** Remove the `$1,000 ABOVE FLOOR` badge; show the application's `Conceded $3,500` (closes F4)
 - [ ] **I3** Confirm the save with the application's toast, "Saved to Deals DB · name · value", instead of the button that turns into "Saved" (closes F5)
-- [ ] **I4** Make the quote, the target and the saved deal agree (closes F3; needs decision D10 first)
+- [ ] **I4** Make the quote, the target and the saved deal agree (closes F3; D10 settled 2026-11-28: Quote before Hold, quoted without a retainer)
 - [ ] **I5** Change the caption "Your floor never moves." to "Your floor holds." (closes F6)
 
 **2. Readable**
@@ -175,20 +175,27 @@ Findings no improvement covers: F8 (blank first frame), F11 (empty frames before
 - [x] Lifecycle, build approach, acceptance criteria, decisions and risks (brief §15–18)
 - [x] What carries over from v0.1 (brief §19)
 - [x] Brief checked against the application and corrected to version 1.1 (brief §21)
-- [ ] **Review 2:** the owner signs off the storyboard, answers or accepts the defaults for D1–D9, and settles D10
+- [x] **Review 2** (given 2026-11-28): the owner accepted the defaults for D1–D9 and the recommendation for D10, and agreed to start phase 5
 
-## Owner decisions (defaults apply until answered; brief §18)
+D10 written into the brief (version 1.2). One step at a time; the figures are `quote()` for two services, 4–6 weeks, no retainer: $16,250 – $21,125.
 
-- [ ] **D1** Call to action and address for the end card. Default: none
-- [ ] **D2** Voiceover: none, generated or recorded, and which voice. Default: muted-first, scratch voice for timing only
-- [ ] **D3** Music track and written licence. Default: v0.1 track is temporary; replaced in phase 9
-- [ ] **D4** Platform and screen-share claims. Default: held until checked on real Windows
-- [ ] **D5** Publishing before a real call has run end to end. Default: build now, publish after
-- [ ] **D6** Frame rate. Default: 60 fps
-- [ ] **D7** Length. Default: 60 s
-- [ ] **D8** Typeface. Default: Inter and JetBrains Mono
-- [ ] **D9** Which deliverables. Default: A, D, E first; B, C after picture lock
-- [ ] **D10** The quote range ($19,500 – $25,350) sits above the target ($18,500) and the saved deal ($15,000). No default. Recommended: Quote before Hold, quoted without a retainer ($16,250 – $21,125)
+- [ ] D10 step 1: shot list (§13.1) and shots 09–12 (§13.2) reordered to Quote, Hold, Hold close, Save; the quote shown without a retainer; the retainer arrives as the third lever
+- [ ] D10 step 2: script (§12) lines V5 and V6 swapped and rewritten, each refitted to its window under 90% fill
+- [ ] D10 step 3: claims register (§6), attention map (§13.3) and cut-downs (§14) updated to the new order and figures
+- [ ] D10 step 4: shot numbers in this checklist (phases 5 and 8) updated; brief marked version 1.2 with the change listed in §21
+
+## Owner decisions (settled 2026-11-28; brief §18)
+
+- [x] **D1** Call to action and address for the end card. Default accepted: none
+- [x] **D2** Voiceover: none, generated or recorded, and which voice. Default accepted: muted-first, scratch voice for timing only
+- [x] **D3** Music track and written licence. Default accepted: v0.1 track is temporary; replaced in phase 9
+- [x] **D4** Platform and screen-share claims. Default accepted: held until checked on real Windows
+- [x] **D5** Publishing before a real call has run end to end. Default accepted: build now, publish after
+- [x] **D6** Frame rate. Default accepted: 60 fps
+- [x] **D7** Length. Default accepted: 60 s
+- [x] **D8** Typeface. Default accepted: Inter and JetBrains Mono
+- [x] **D9** Which deliverables. Default accepted: A, D, E first; B, C after picture lock
+- [x] **D10** The quote range ($19,500 – $25,350) sits above the target ($18,500) and the saved deal ($15,000). Settled: Quote before Hold, quoted without a retainer ($16,250 – $21,125). Written into the brief by the four D10 steps in phase 4
 
 ---
 

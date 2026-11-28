@@ -4,7 +4,7 @@
 | :--- | :--- |
 | Document | Creative brief, script, storyboard, motion and sound direction, production plan |
 | Version | 1.1, 2026-11-27. Written as 1.0; corrected the same day after a check against the application (section 21) |
-| State | Planning complete. Implementation of this plan has **not** started |
+| State | Planning complete. Implementation of this plan has **not** started. The owner settled decisions D1–D10 on 2026-11-28 (section 18); D10 is not yet written into sections 6 and 12–14, which still show Hold before Quote |
 | Progress tracker | `TODO_CHECKLIST.md` in this folder |
 | What exists today | Rough cut v0.1: `out/alfred-promo.mp4`, 39 s, 1920×1080, 30 fps. It proves the look and the pill-to-panel morph. This plan replaces its structure; section 19 lists what carries over |
 
@@ -595,7 +595,7 @@ A shot, and then the film, is done when all of these are true.
 
 ## 18. Open decisions and risks
 
-Each decision has a default. Work proceeds on the default unless the owner says otherwise.
+Settled on 2026-11-28: the owner accepted the default for each of D1–D9 and the recommendation for D10. No decision is open.
 
 | ID | Decision | Default | Affects |
 | :--- | :--- | :--- | :--- |
@@ -608,7 +608,7 @@ Each decision has a default. Work proceeds on the default unless the owner says 
 | D7 | Length of the hero film | 60 s. A 45 s version would drop shots 08, 10 and 13 | Section 13 |
 | D8 | Typeface | Inter and JetBrains Mono in the film, although the application uses system fonts | Section 9.2 |
 | D9 | Which deliverables | A, D and E first; B and C after picture lock; A2 on request | Section 7, phase 11 |
-| D10 | The numbers do not tell one story: the price is traded from $18,500 to $15,000 (shot 09), then the quoter shows $19,500 – $25,350 (shot 11), then the deal is saved at $15,000 (shot 12). Each figure is what the application computes, but the quote sits above both the target and the saved deal | **Not settled; needs the owner.** Recommended: put Quote before Hold and quote without a retainer, which gives $16,250 – $21,125. The $18,500 target then sits inside the range, the levers trade it down to $15,000 by cutting scope, and the retainer arrives as the third lever. This swaps shots 09–10 with 11 and changes V5 and V6 | Shots 09–12, script, cut-downs |
+| D10 | The numbers do not tell one story: the price is traded from $18,500 to $15,000 (shot 09), then the quoter shows $19,500 – $25,350 (shot 11), then the deal is saved at $15,000 (shot 12). Each figure is what the application computes, but the quote sits above both the target and the saved deal | **Settled 2026-11-28, not yet written into sections 6 and 12–14.** Put Quote before Hold and quote without a retainer, which gives $16,250 – $21,125. The $18,500 target then sits inside the range, the levers trade it down to $15,000 by cutting scope, and the retainer arrives as the third lever. This swaps shots 09–10 with 11 and changes V5 and V6 | Shots 09–12, script, cut-downs |
 
 | Risk | Likelihood | Effect | Response |
 | :--- | :--- | :--- | :--- |
@@ -667,4 +667,4 @@ A check of this document against the application on 2026-11-27 found these error
 | Section 19 called the `LISTENING` pill of v0.1 a mistake | v0.1 joins a call in progress, so it is not false; the plan changes it to show consent first |
 | Shot 06 pointed to `ui/tabs.py` for the idle wording | It is `STATUS` in `ui/notch.py` |
 | The color rule allowed amber only before 0:08, but the application's `MUTED` badge is amber | One exception written into section 9.1 |
-| The quote range sits above the target and the saved deal | Open as decision D10 |
+| The quote range sits above the target and the saved deal | Decision D10, settled 2026-11-28 (Quote before Hold, no retainer); to be written into sections 6 and 12–14 as version 1.2 |

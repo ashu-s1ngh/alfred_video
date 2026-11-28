@@ -44,6 +44,15 @@ Oldest first. "Tests" is the size of the passing suite at the end of the step.
 | 31 | 2026-11-27 | Launch film planned (no code changed) | Creative brief, claims register, script, 15-shot storyboard, motion and sound direction, 13 production phases; a checklist for the film | 817 (not re-run) | not committed |
 | 32 | 2026-11-27 | Check of the video project (no source code changed) | 16 findings in rough cut v0.1 listed (3 medium, 13 low); 8 errors in the brief, 7 corrected and 1 left as decision D10; a `.venv` for this checkout | 817 | not committed |
 | 33 | 2026-11-27 | Improvements for the rough cut recorded (no code changed) | 18 proposed improvements, I1–I18, in five groups by impact, each tied to the finding or decision it closes | 817 (not re-run) | not committed |
+| 34 | 2026-11-28 | Launch film: owner decisions settled (no code changed) | Review 2 given; the defaults for D1–D9 accepted; D10 settled as Quote before Hold, quoted without a retainer; four steps listed to write D10 into the brief | 817 (not re-run) | not committed |
+
+## 2026-11-28 — Launch film: owner decisions settled (no code changed)
+
+- **What:** the owner accepted the default for each of D1–D9 (no call to action, muted-first, temp music replaced in phase 9, platform claims held, build now and publish after a real call, 60 fps, 60 s, Inter and JetBrains Mono, deliverables A, D and E first) and the recommendation for D10. Review 2 is given, so phases 5–12 may start.
+- **D10:** the Quote shot moves before the Hold shots and is quoted without a retainer. `quote()` for FastAPI backend and Web application at 4–6 weeks gives $16,250 – $21,125, so the $18,500 target sits inside the range; the scope and logo levers trade it to $15,000, which is the deal saved; the retainer arrives as the third lever. Figures re-derived from `core/quoter.py` by hand.
+- **Recorded in:** `saas-video/TODO_CHECKLIST.md` (D1–D10 and Review 2 ticked, 47 of 167 items done) and section 18 of the brief. The brief's script and storyboard still show Hold before Quote; four steps in the checklist's phase 4 write the change in as version 1.2.
+- **Left open:** Review 1 (proposition and audience) was not asked separately. Rough-cut findings F1–F16 and improvements I1–I18 are untouched; I4 is no longer blocked.
+- **Not run:** pytest and the video's lint, because only Markdown changed; this checkout has no `.venv` and no `node_modules`.
 
 ## 2026-11-27 — Improvements for the rough cut recorded (no code changed)
 

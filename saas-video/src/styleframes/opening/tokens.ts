@@ -93,3 +93,65 @@ export const COUNTER_CHIP = {
   // written, with no tracking.
   type: {size: 28, weight: 500, color: C.amber},
 } as const;
+
+/**
+ * What the three fragments share (section 9.3): an opaque plate in the
+ * raised card's color with a closed 1 px line of the stronger hairline
+ * inside its box. Section 9.2, `Fragments (opening)`: the words at 22 px,
+ * weight 500, muted, set as written, with no tracking; the face is the
+ * shape's.
+ */
+export const FRAGMENT = {
+  fill: C.cardRaised,
+  line: C.lineStrong,
+  type: {size: 22, weight: 500, color: C.muted},
+} as const;
+
+/**
+ * The tab (section 9.3): 40 px high, its upper corners rounded and its lower
+ * ones square, its name 14 px inside the box at either end. `at` is where
+ * the centre of its box rests; `turn` is its angle about that centre, in
+ * degrees, clockwise on the screen, so a negative one lifts its right end.
+ */
+export const FRAGMENT_TAB = {
+  at: {x: 470, y: 832},
+  turn: -3,
+  h: 40,
+  radius: 10,
+  pad: 14,
+} as const;
+
+/**
+ * A note (section 9.3): a slip of paper with corners of 3 px and its lower
+ * right corner cut off by a diagonal that takes `cut` of each of its two
+ * edges. Its words are left-aligned on lines 30 px high, 18 px inside the
+ * box at the left and right and 16 px at the top and bottom.
+ */
+export const FRAGMENT_NOTE = {
+  radius: 3,
+  cut: 14,
+  padX: 18,
+  padY: 16,
+  lineHeight: 30,
+} as const;
+
+/** Where the centre of each note's box rests (section 9.3). */
+export const FRAGMENT_NOTE_AT = {
+  long: {x: 1440, y: 868},
+  short: {x: 742, y: 916},
+} as const;
+
+/** Each note's turn about that centre, in degrees, clockwise on the screen (section 9.3). */
+export const FRAGMENT_NOTE_TURN = {
+  long: -5,
+  short: 6,
+} as const;
+
+/**
+ * How strongly a shot shows the fragments, each as a whole, as a share of
+ * full strength, which is the plate as it is set above (section 9.3).
+ * Shot 02 has the three "soft": at 80%, with no blur.
+ */
+export const FRAGMENT_STRENGTH = {
+  shot02: 0.8,
+} as const;

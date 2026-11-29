@@ -1,7 +1,7 @@
 import type React from 'react';
 import {mono, sans} from '../../theme';
 import {WordLines} from '../WordLines';
-import {CALL_LABEL, OPENING_CENTER, QUESTION} from './tokens';
+import {CALL_LABEL, COUNTER_CHIP, OPENING_CENTER, QUESTION, YOU_ROW} from './tokens';
 
 // Nothing here reads the frame: what moves in the film is a prop.
 
@@ -96,6 +96,95 @@ export const Opening: React.FC<{
       >
         <WordLines lines={question} />
       </div>
+    </div>
+  );
+};
+
+/** The silence counter in its chip: a tinted box of a set width, its text centered. */
+const CounterChip: React.FC<{readonly children: string | null}> = ({children}) => {
+  const {w, h, radius, fill, line, type} = COUNTER_CHIP;
+  return (
+    <span
+      style={{
+        flexShrink: 0,
+        boxSizing: 'border-box',
+        width: w,
+        height: h,
+        marginLeft: YOU_ROW.chipGap,
+        borderRadius: radius,
+        backgroundColor: fill,
+        border: `1px solid ${line}`,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        fontFamily: mono,
+        fontSize: type.size,
+        fontWeight: type.weight,
+        lineHeight: `${h - 2}px`,
+        color: type.color,
+        whiteSpace: 'pre',
+        // Before it has arrived its place is kept: the row is laid out once.
+        visibility: children === null ? 'hidden' : undefined,
+      }}
+    >
+      {children}
+    </span>
+  );
+};
+
+/**
+ * The row under the block (section 9.3): the speaker's name, the caret and
+ * the counter chip, centered as one row on x 960 and on the row's middle
+ * line. It is placed in the frame, so the block over it does not move. An
+ * unlit caret is not drawn and keeps its place, as a chip not yet there does.
+ */
+export const YouRow: React.FC<{
+  readonly speaker: string;
+  readonly caretLit: boolean;
+  /** What the counter reads, or null before the chip has arrived. */
+  readonly counter: string | null;
+}> = ({speaker, caretLit, counter}) => {
+  const {x, y, h, type, caretGap, caret} = YOU_ROW;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: x - 960,
+        top: y,
+        width: 1920,
+        height: h,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <span
+        style={{
+          fontFamily: sans,
+          fontSize: type.size,
+          fontWeight: type.weight,
+          lineHeight: `${h}px`,
+          letterSpacing: type.tracking,
+          // Tracking stands after the last letter too: given back, so that
+          // the caret is its gap from the colon as the face sets it.
+          marginRight: type.tracking.replace('-', ''),
+          color: type.color,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {speaker}
+      </span>
+      <span
+        style={{
+          flexShrink: 0,
+          width: caret.w,
+          height: caret.h,
+          marginLeft: caretGap,
+          backgroundColor: caret.color,
+          visibility: caretLit ? undefined : 'hidden',
+        }}
+      />
+      <CounterChip>{counter}</CounterChip>
     </div>
   );
 };

@@ -5,7 +5,7 @@ Every standing preference the owner has given, in one place. They apply to the m
 ## Replies
 
 - Concise explanations and short replies: under 5 bullets.
-- Every reply ends by saying what is next, so the owner never has to ask. It goes in its own named section at the very end of the reply ("Next"), never mixed into the body, and names the next task for each agent and anything waiting on the owner.
+- Every reply ends by saying what is next, so the owner never has to ask. It goes in its own named section at the very end of the reply ("Next"), never mixed into the body, and names the next tasks for each agent and anything waiting on the owner.
 - "Next" is information only. It is not a promise and not an offer: nothing in it is started until the owner says so, and it does not count when the owner asks whether any promises are left.
 - No offers of future actions.
 - A real promise (something already committed to that is still undone) goes in its own named section at the very end of the reply ("Promises"), separate from "Next".
@@ -22,8 +22,8 @@ Every standing preference the owner has given, in one place. They apply to the m
 
 - Exactly two agents, never more than two, ever. "Two agents" is a cap on agents that exist, not on how many run at once.
 - The same two are reused for every later round; a new pair is never started.
-- Each agent has a role of its own (the roles are divided) and works on one task at a time.
-- A task that is a little too big for an agent is split into smaller todo items, and each agent takes one at a time.
+- Each agent has a role of its own (the roles are divided) and is assigned two tasks per round, to move things faster (set 2026-11-29). It does them one after the other: the second is sent only after the first has been checked.
+- A task that is a little too big for an agent is broken into smaller ones, and those are added to the todo to be done later. A round's two tasks are two small todo items.
 - The agents get no more work until the owner says to continue.
 - Every rule in this file is passed on to the agents.
 

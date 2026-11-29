@@ -2,9 +2,10 @@ import {C} from '../../theme';
 
 // The film's opening, shots 01 to 03 (0:00-0:08): layout T1, centered type,
 // in the amber act. The brief sets the words, the hero line's row and the
-// label's row of its type table (section 9.2), the amber (9.1) and the
-// block's center, y 520 (9.3). Every other measure here is the still's, most
-// of them the rough cut's opening (src/Hook.tsx), in px of the 1080p frame.
+// label's row of its type table (section 9.2), the amber (9.1), the
+// block's center, y 520, and the `You:` row under the block (9.3). Every
+// other measure here is the still's, most of them the rough cut's opening
+// (src/Hook.tsx), in px of the 1080p frame.
 
 /** The ground under the opening (shot 01: "one amber light, upper right"). */
 export const OPENING_GROUND = {
@@ -52,4 +53,43 @@ export const QUESTION = {
   // 132 px is shot 01's. The lines are 140 px apart: the rough cut's 1.06,
   // to the whole pixel.
   type: {size: 132, weight: 700, lineHeight: 140, tracking: '-0.045em', color: C.strong},
+} as const;
+
+/**
+ * The row under the block (section 9.3, the `You:` row): `You:`, the caret
+ * and the counter chip, centered as one row on x 960. It is placed in the
+ * frame and is no part of the block, which does not move when it arrives:
+ * y 749-805, 56 px under the question's box, its middle line y 777.
+ */
+export const YOU_ROW = {
+  x: OPENING_CENTER.x,
+  y: 749,
+  /** The type's line, and the most the chip may have. */
+  h: 56,
+  // Section 9.2, `Supporting line`: Inter 400 at 36 px, tracking -0.015em;
+  // muted, as section 9.3 has it.
+  type: {size: 36, weight: 400, tracking: '-0.015em', color: C.muted},
+  /** From `You:` to the caret: a word space, to the whole pixel. */
+  caretGap: 10,
+  /** From the caret to the chip: the label row's 16 px and half as much again. */
+  chipGap: 24,
+  // A bar with square ends, y 757-797, in the question's color.
+  caret: {w: 4, h: 40, color: C.strong},
+} as const;
+
+/**
+ * The counter chip (section 9.3): the film's own, y 753-801, with no dot
+ * and no icon. Its width is set and does not follow its text. Its amber has
+ * the strengths of the emerald badge (section 9.1): text at 100%, fill at
+ * 12%, a 1 px line at 38% inside the box.
+ */
+export const COUNTER_CHIP = {
+  w: 288,
+  h: 48,
+  radius: 12,
+  fill: 'rgba(251,191,36,0.12)',
+  line: 'rgba(251,191,36,0.38)',
+  // Section 9.2, `Counter (opening)`: JetBrains Mono 500 at 28 px, set as
+  // written, with no tracking.
+  type: {size: 28, weight: 500, color: C.amber},
 } as const;

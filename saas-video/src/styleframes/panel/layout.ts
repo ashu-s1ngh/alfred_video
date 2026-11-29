@@ -14,6 +14,20 @@ export const CUE_H = 236;
 export const LEVERAGE_H = 104;
 export const TRANSCRIPT_H = 132;
 
+// LEVERAGE_H is the card with its sentence on one line. A sentence that does
+// not fit beside the button wraps, and the card grows by one line of the
+// sentence for each line more (brief section 9.4). The line is Inter's own
+// at the sentence's 19 px, 23 px, written out so the growth is a whole
+// number of px in any face.
+export const LEVERAGE_LINE_H = 23;
+
+/**
+ * The leverage card's height with its sentence on `lines` lines. A browser's
+ * layout cannot be read back into these measures, so the count comes with
+ * the panel's content, and the pane checks it against what it draws.
+ */
+export const leverageH = (lines: number) => LEVERAGE_H + (lines - 1) * LEVERAGE_LINE_H;
+
 // The pane's top left corner in the frame. The panel's 1 px border moves its
 // layout 1 px down; sideways StaticPanel takes that pixel back.
 const PANE = {x: PANEL.x + PAD, y: PANEL.y + 1 + CONTENT_TOP};
@@ -21,13 +35,16 @@ const PANE = {x: PANEL.x + PAD, y: PANEL.y + 1 + CONTENT_TOP};
 /** The cue card in the frame, before any tilt or push-in. */
 export const CUE_CARD = {x: PANE.x, y: PANE.y + STATUS_H + ROW_GAP, w: INNER_W, h: CUE_H};
 
-/** The leverage card in the frame, before any tilt or push-in. */
-export const LEVERAGE_CARD = {
+/**
+ * The leverage card in the frame, before any tilt or push-in, with its
+ * sentence on `lines` lines. The rows under it start that much lower.
+ */
+export const leverageCard = (lines: number) => ({
   x: PANE.x,
   y: CUE_CARD.y + CUE_H + ROW_GAP,
   w: INNER_W,
-  h: LEVERAGE_H,
-};
+  h: leverageH(lines),
+});
 
 // The negotiation pane's rows from the top: title, margin card, the levers'
 // heading and the three levers. They fill the pane's height to the pixel.

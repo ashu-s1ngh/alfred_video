@@ -15,7 +15,7 @@ export const HEAR_PANEL: PanelContent = {
   headerBadge: 'LISTENING',
   subtitle: 'Acme · SaaS discovery & MVP negotiation',
   // ui/formatting.py clock(): whole seconds since Start Listening is pressed at
-  // 0:16.8 (shot 06 at 2.8 s). Shot 07's still is 0:21.8 (shot 07 at 3.8 s).
+  // 0:16.8 (shot 06 at 2.8 s). Shot 07's still is 0:22.0 (shot 07 at 4.0 s).
   timer: '00:05 elapsed',
   timerPlace: 'status',
   tabs: ['Live copilot', 'Negotiation', 'Deals CRM', 'Privacy'],
@@ -37,6 +37,8 @@ export const HEAR_PANEL: PanelContent = {
     // ui/tabs.py DEMO_LEVERAGE, both parts in full (D13).
     leverageBadge: 'High Power',
     leverageLine: 'Client has firm 6-week launch. Hold target price; trade scope if pushed.',
+    // On one line beside the button, 26 px of the panel before it (section 9.4).
+    leverageLines: 1,
     matrixButton: 'Open Matrix',
     transcriptCaption: 'Live transcript',
     speaker: 'Client:',

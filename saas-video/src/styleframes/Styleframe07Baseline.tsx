@@ -6,7 +6,7 @@ import {AlfredPromo} from '../Video';
 // transcript and the cue are complete and the leverage card has landed.
 const FRAME = 396;
 
-/** Rough cut v0.1 held where it is closest to shot 07 at 3.8 s. */
+/** Rough cut v0.1 held where it is closest to shot 07 at 4.0 s. */
 export const Styleframe07Baseline: React.FC = () => {
   return (
     <Freeze frame={FRAME}>

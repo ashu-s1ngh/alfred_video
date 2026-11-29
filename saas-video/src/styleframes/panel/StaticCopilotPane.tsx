@@ -1,7 +1,9 @@
 import type React from 'react';
+import {useEffect, useRef, useState} from 'react';
+import {cancelRender, continueRender, delayRender} from 'remotion';
 import {lerp} from '../../anim';
 import {sans} from '../../theme';
-import {CUE_H, LEVERAGE_H, ROW_GAP, STATUS_H, TRANSCRIPT_H} from './layout';
+import {CUE_H, LEVERAGE_LINE_H, leverageH, ROW_GAP, STATUS_H, TRANSCRIPT_H} from './layout';
 import {font, useLook} from './look';
 import {
   Arrow,
@@ -33,6 +35,12 @@ export type CopilotContent = {
   readonly leverageCaption: string;
   readonly leverageBadge: string;
   readonly leverageLine: string;
+  /**
+   * The lines the sentence takes beside the button, 1 unless it wraps. The
+   * card's height and what is placed by it follow this count, and the pane
+   * stops the render if it draws another.
+   */
+  readonly leverageLines: number;
   readonly matrixButton: string;
   readonly transcriptCaption: string;
   readonly speaker: string;
@@ -92,6 +100,46 @@ const CueWord: React.FC<{
   );
 };
 
+/**
+ * The leverage sentence breaks where the browser breaks it, at a word
+ * space, but the card's height, the rows under it and the point a camera is
+ * on are worked out before any layout from the count its content gives
+ * (layout.ts). So the count is checked once the fonts are in: a sentence on
+ * other lines than its content says stops the render, and does not stand in
+ * a card of the wrong height. Returns the ref of the sentence to count.
+ */
+const useLineCount = (lines: number) => {
+  const sentence = useRef<HTMLDivElement>(null);
+  const [handle] = useState(() => delayRender('Counting the lines of the leverage sentence'));
+  useEffect(() => {
+    let live = true;
+    document.fonts.ready.then(() => {
+      if (!live) {
+        return;
+      }
+
+      // A pane that draws the card without its text has nothing to count.
+      const drawn = sentence.current
+        ? Math.round(sentence.current.offsetHeight / LEVERAGE_LINE_H)
+        : lines;
+      if (drawn === lines) {
+        continueRender(handle);
+      } else {
+        cancelRender(
+          new Error(
+            `The leverage sentence takes ${drawn} lines and its content says ${lines}: set leverageLines to ${drawn}.`,
+          ),
+        );
+      }
+    });
+    return () => {
+      live = false;
+      continueRender(handle);
+    };
+  }, [handle, lines]);
+  return sentence;
+};
+
 /** The copilot tab of the rough cut's panel (src/panes/CopilotPane.tsx), held still. */
 export const StaticCopilotPane: React.FC<{
   readonly content: CopilotContent;
@@ -103,6 +151,7 @@ export const StaticCopilotPane: React.FC<{
   const {color, type, icon} = useLook();
   const {status} = content;
   const {cueGlow} = state;
+  const sentence = useLineCount(content.leverageLines);
 
   return (
     <div
@@ -176,14 +225,16 @@ export const StaticCopilotPane: React.FC<{
         name="leverage"
         show={show}
         style={{
-          height: LEVERAGE_H,
+          height: leverageH(content.leverageLines),
           padding: '0 24px',
           display: 'flex',
           alignItems: 'center',
+          // What is left between the sentence and the button, at the least.
           gap: 20,
         }}
       >
-        <div style={{flex: 1}}>
+        {/* No wider than the room beside the button, whatever it holds. */}
+        <div style={{flex: 1, minWidth: 0}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 12, height: 30}}>
             <Caption>{content.leverageCaption}</Caption>
             {state.leverageShown ? (
@@ -193,11 +244,12 @@ export const StaticCopilotPane: React.FC<{
             ) : null}
           </div>
           <div
+            ref={sentence}
             style={{
               marginTop: 8,
               ...font(type.leverageLine),
+              lineHeight: `${LEVERAGE_LINE_H}px`,
               color: color.text,
-              whiteSpace: 'nowrap',
               // Hidden, not removed: the caption above keeps its place.
               visibility: state.leverageShown ? undefined : 'hidden',
             }}

@@ -37,8 +37,9 @@ const AT = {x: 960, y: 520};
 
 const CAMERA: Camera = {scale: SCALE, target: TARGET, at: AT};
 
-// The still is shot 11 at 1.3 s, the start of its hold: the marker has
-// dropped (0.9 s, 300 ms) and the bracket and its line have risen in (1.1 s).
+// The still is shot 11 at 2.0 s, inside its hold (1.5-2.4 s): the marker has
+// dropped (0.9 s, 300 ms) and the bracket and its line, which rise in from
+// 1.1 s (`ease.enter`, 400 ms), are whole since 1.5 s.
 const DRAWN = {marker: 1, bracket: 1};
 
 // The push-in ended at 0.8 s, so its focus is whole, as in shot 08: the

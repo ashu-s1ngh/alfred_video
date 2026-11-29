@@ -1,11 +1,11 @@
 import {C} from '../../theme';
 
 // The simplified desktop of layout T4 (brief sections 9.3 and 9.4): a thin
-// menu bar and a call window with two tiles. The brief gives it no sizes or
-// positions; these are the still's. Every measure is in px of the 1080p
-// frame as shot 06 has it after its pull-back: the desktop is the film's own
-// drawing and this is its full size, while the panel in that frame is drawn
-// at 0.7 of its layout (658 x 588 px, top center).
+// menu bar and a call window with two tiles. Its sizes and positions are
+// section 9.3's. Every measure is in px of the 1080p frame as shot 06 has it
+// after its pull-back: the desktop is the film's own drawing and this is its
+// full size, while the panel in that frame is drawn at 0.7 of its layout
+// (658 x 588 px at x 631, y 48, top center).
 
 /** The menu bar: a strip across the top of the frame, with a line under it. */
 export const MENU_BAR = {
@@ -21,16 +21,18 @@ export const MENU_BAR = {
 } as const;
 
 /**
- * The call window. Its left edge is the caption column's of layout T2 (x
- * 100) and its right edge stays left of the panel's (x 1289), so the right
- * of the frame is free for the caption. 1024 x 768, a 4:3 window, down to
- * 104 px over the frame's bottom edge.
+ * The call window (section 9.3). Its left edge is the caption column's of
+ * layout T2 (x 100) and its right edge (x 1012) stays left of the panel's
+ * (x 1289), so the right of the frame is free for the caption. 912 x 512 in
+ * the lower left, no taller than its strip and its tiles, down to 104 px
+ * over the frame's bottom edge: the ground over it is left empty, not a
+ * band inside it.
  */
 export const CALL_WINDOW = {
   x: 100,
-  y: 208,
-  w: 1024,
-  h: 768,
+  y: 464,
+  w: 912,
+  h: 512,
   radius: 24,
   /** The strip at its top, with a line under it. */
   titleH: 44,
@@ -39,19 +41,32 @@ export const CALL_WINDOW = {
 } as const;
 
 /**
- * The two tiles, side by side at the foot of the window. The room over them
- * is for the panel, which opens over the window: hung top center under the
- * menu bar it would reach left to x 631 and down to about y 636, so the
- * first tile stays clear of it (27 px) and both marks stay below it.
+ * The two tiles, side by side under the title strip: x 124 and x 568, y 532,
+ * with 24 px between them and on every side (section 9.3). The panel opens
+ * over the window, from x 631 down to y 636: the first tile stays 87 px
+ * clear of it, it crosses the second 63 px in, and both discs stay below it.
  */
 export const TILE = {
-  w: 480,
+  w: 420,
   h: 420,
-  gap: 16,
-  /** From the window's sides and bottom edge. */
+  gap: 24,
+  /** From the window's sides, its bottom edge and its title strip. */
   inset: 24,
   // The panel's cards have this radius.
   radius: 18,
+} as const;
+
+/**
+ * A tile whose speaker is talking (shot 06, the client's from 3.0 s): its
+ * 1 px line turns emerald and a faint emerald glow stands around it. The
+ * glow is a shadow of the tile's own shape with no offset. It has to end
+ * inside the 24 px the tile has on every side, short of the other tile and
+ * of the window's edge and strip line: at this blur and strength its last
+ * changed pixel is 18 px out on the still. Both measures are under the cue card's lit glow in the
+ * panel (60 px, 16%), because the tile is the shot's context.
+ */
+export const TILE_LIT = {
+  glow: {blur: 20, strength: 0.12},
 } as const;
 
 /** The tile of that place in the row (0 is the left one), in the frame. */
@@ -64,8 +79,9 @@ export const tileBox = (place: number) => ({
 
 /**
  * A tile's mark: initials on a disc in its middle, where a face would be.
- * The brief's type table has no row for it: the size is the supporting
- * line's, over the 28 px that text to be read needs, in the interface's 600.
+ * Section 9.2's row `Tile marks (desktop)`: Inter 600 at 36 px, over the
+ * 28 px that text to be read needs, in muted, because the desktop is the
+ * shot's context and not its subject.
  */
 export const MARK = {
   disc: 128,
@@ -86,7 +102,11 @@ export const DESKTOP_COLOR = {
   dot: C.lineStrong,
   tile: C.card,
   tileLine: C.line,
+  // Emerald at 38%: the line of a tile that is lit.
+  tileLitLine: C.emeraldLine,
+  /** The glow of a lit tile at that strength (0 to 1): the palette's emerald. */
+  tileGlow: (strength: number) => `rgba(52,211,153,${strength})`,
   disc: C.cardRaised,
   discLine: C.lineStrong,
-  mark: C.text,
+  mark: C.muted,
 } as const;

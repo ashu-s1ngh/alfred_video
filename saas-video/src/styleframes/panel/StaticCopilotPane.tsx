@@ -16,7 +16,7 @@ import {
   PaneCard,
   paneVisibility,
 } from './parts';
-import type {PaneShow} from './parts';
+import type {BadgeTone, PaneShow} from './parts';
 
 export type CopilotContent = {
   /** The row above the cue card, as ui/tabs.py builds it: text, timer, button. */
@@ -43,7 +43,8 @@ export type CopilotContent = {
   readonly leverageLines: number;
   readonly matrixButton: string;
   readonly transcriptCaption: string;
-  readonly speaker: string;
+  /** Who said the transcript's line; null for a line that nobody said. */
+  readonly speaker: string | null;
   readonly transcript: string;
   readonly primaryButton: string;
   readonly secondaryButton: string;
@@ -58,6 +59,25 @@ export type CopilotState = {
   readonly dotGlow: number;
   /** How much of the line under the cue's accent figure is drawn, 0 to 1, from the left. */
   readonly cueUnderline: number;
+};
+
+/**
+ * The leverage badge's tone, from its word, as ui/tabs.py _leverage_tone()
+ * has it: `high` is emerald, and a word with no level in it (`Pending`) is
+ * neutral. `med` is amber there and `low` red, which the film does not have
+ * (brief section 9.1), so neither is drawn.
+ */
+const leverageTone = (level: string): BadgeTone => {
+  const word = level.toLowerCase();
+  if (word.includes('high')) {
+    return 'accent';
+  }
+
+  if (word.includes('med') || word.includes('low')) {
+    throw new Error(`The film has no amber or red badge for the leverage level "${level}".`);
+  }
+
+  return 'neutral';
 };
 
 /**
@@ -238,7 +258,11 @@ export const StaticCopilotPane: React.FC<{
           <div style={{display: 'flex', alignItems: 'center', gap: 12, height: 30}}>
             <Caption>{content.leverageCaption}</Caption>
             {state.leverageShown ? (
-              <Badge type={type.leverageBadge} style={{fontFamily: sans, letterSpacing: 0}}>
+              <Badge
+                type={type.leverageBadge}
+                tone={leverageTone(content.leverageBadge)}
+                style={{fontFamily: sans, letterSpacing: 0}}
+              >
                 {content.leverageBadge}
               </Badge>
             ) : null}
@@ -290,9 +314,11 @@ export const StaticCopilotPane: React.FC<{
             color: color.transcript,
           }}
         >
-          <span style={{fontStyle: 'normal', ...font(type.speaker), color: color.strong}}>
-            {`${content.speaker} `}
-          </span>
+          {content.speaker === null ? null : (
+            <span style={{fontStyle: 'normal', ...font(type.speaker), color: color.strong}}>
+              {`${content.speaker} `}
+            </span>
+          )}
           {content.transcript}
         </div>
       </PaneCard>

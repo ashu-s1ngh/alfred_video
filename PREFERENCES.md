@@ -1,6 +1,6 @@
 # Owner preferences
 
-Every standing preference the owner has given, in one place. They apply to the main conversation and to every agent it briefs. When the owner changes one, the line that says it is rewritten here; nothing is added beside it. Last updated 2026-11-28.
+Every standing preference the owner has given, in one place. They apply to the main conversation and to every agent it briefs. When the owner changes one, the line that says it is rewritten here; nothing is added beside it. Last updated 2026-11-29.
 
 ## Replies
 
@@ -13,9 +13,9 @@ Every standing preference the owner has given, in one place. They apply to the m
 
 ## Task splitting
 
-- A long or multi-part task is never done in one try. It is split into bite-sized, atomic tasks, and those are added to the project's todo checklist.
-- Only one task is done per turn; the rest wait for later turns.
-- A task that turns out too large while it is being worked on is split into smaller items in the todo, and they are taken one at a time.
+- Whenever a task is even a little too big, it is broken into smaller tasks, and those are added to the project's todo checklist. It is never completed in a single run.
+- Only one of those smaller tasks is done at a time; the rest wait for later turns.
+- A task that turns out a little too big while it is being worked on is split the same way: the first part is done, the rest becomes new items in the todo, and they are taken one at a time.
 - Creative or multi-phase work gets a full written plan first (every phase and the whole lifecycle, in a Markdown file) and a maintained todo list, before building.
 
 ## Agents
@@ -23,7 +23,7 @@ Every standing preference the owner has given, in one place. They apply to the m
 - Exactly two agents, never more than two, ever. "Two agents" is a cap on agents that exist, not on how many run at once.
 - The same two are reused for every later round; a new pair is never started.
 - Each agent has a role of its own (the roles are divided) and works on one task at a time.
-- A task that gets too large for an agent is split into smaller todo items, and each agent takes one at a time.
+- A task that is a little too big for an agent is split into smaller todo items, and each agent takes one at a time.
 - The agents get no more work until the owner says to continue.
 - Every rule in this file is passed on to the agents.
 

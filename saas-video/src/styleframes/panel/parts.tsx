@@ -95,12 +95,32 @@ export const Caption: React.FC<{
   );
 };
 
+/**
+ * A badge's tone. `accent` is the application's emerald. `neutral` is its
+ * grey (ui/theme.py 84: muted text on a faint fill with a border), here in
+ * the palette's muted and its two hairlines.
+ */
+export type BadgeTone = 'accent' | 'neutral';
+
 export const Badge: React.FC<{
   readonly children: React.ReactNode;
   readonly type?: TextLook;
+  readonly tone?: BadgeTone;
   readonly style?: React.CSSProperties;
-}> = ({children, type, style}) => {
+}> = ({children, type, tone = 'accent', style}) => {
   const look = useLook();
+  const colors =
+    tone === 'accent'
+      ? {
+          color: look.color.accent,
+          backgroundColor: look.color.accentFill,
+          border: `1px solid ${look.color.accentLine}`,
+        }
+      : {
+          color: look.color.muted,
+          backgroundColor: look.color.line,
+          border: `1px solid ${look.color.lineStrong}`,
+        };
   return (
     <span
       style={{
@@ -113,9 +133,7 @@ export const Badge: React.FC<{
         padding: '5px 11px',
         borderRadius: 8,
         whiteSpace: 'nowrap',
-        color: look.color.accent,
-        backgroundColor: look.color.accentFill,
-        border: `1px solid ${look.color.accentLine}`,
+        ...colors,
         ...style,
       }}
     >

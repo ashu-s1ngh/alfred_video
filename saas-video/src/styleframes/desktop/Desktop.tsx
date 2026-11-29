@@ -1,7 +1,7 @@
 import type React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {sans} from '../../theme';
-import {CALL_WINDOW, DESKTOP_COLOR, MARK, MENU_BAR, TILE, tileBox} from './tokens';
+import {CALL_WINDOW, DESKTOP_COLOR, MARK, MENU_BAR, TILE, TILE_LIT, tileBox} from './tokens';
 
 // Every part is placed in the frame from the tokens, none inside another, so
 // a measure in tokens.ts is a measure on screen. A 1 px line is part of the
@@ -61,9 +61,17 @@ const MenuBar: React.FC = () => {
   );
 };
 
-/** One tile of the call: a rounded card with its mark on a disc, and no face. */
-const Tile: React.FC<{readonly place: number; readonly mark: string}> = ({place, mark}) => {
+/**
+ * One tile of the call: a rounded card with its mark on a disc, and no face.
+ * A `lit` tile has the emerald line and the glow of a speaker who is talking.
+ */
+const Tile: React.FC<{
+  readonly place: number;
+  readonly mark: string;
+  readonly lit: boolean;
+}> = ({place, mark, lit}) => {
   const box = tileBox(place);
+  const {glow} = TILE_LIT;
   return (
     <div
       style={{
@@ -75,7 +83,10 @@ const Tile: React.FC<{readonly place: number; readonly mark: string}> = ({place,
         boxSizing: 'border-box',
         borderRadius: TILE.radius,
         backgroundColor: DESKTOP_COLOR.tile,
-        border: `1px solid ${DESKTOP_COLOR.tileLine}`,
+        border: `1px solid ${lit ? DESKTOP_COLOR.tileLitLine : DESKTOP_COLOR.tileLine}`,
+        boxShadow: lit
+          ? `0 0 ${glow.blur}px ${DESKTOP_COLOR.tileGlow(glow.strength)}`
+          : undefined,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -107,7 +118,10 @@ const Tile: React.FC<{readonly place: number; readonly mark: string}> = ({place,
   );
 };
 
-const CallWindow: React.FC<{readonly tiles: readonly string[]}> = ({tiles}) => {
+const CallWindow: React.FC<{
+  readonly tiles: readonly string[];
+  readonly lit: string | undefined;
+}> = ({tiles, lit}) => {
   const {x, y, w, h, radius, titleH, dot} = CALL_WINDOW;
   return (
     <>
@@ -150,7 +164,7 @@ const CallWindow: React.FC<{readonly tiles: readonly string[]}> = ({tiles}) => {
         />
       ))}
       {tiles.map((mark, place) => (
-        <Tile key={mark} place={place} mark={mark} />
+        <Tile key={mark} place={place} mark={mark} lit={mark === lit} />
       ))}
     </>
   );
@@ -158,12 +172,16 @@ const CallWindow: React.FC<{readonly tiles: readonly string[]}> = ({tiles}) => {
 
 /**
  * The simplified desktop of layout T4: the menu bar and the call window,
- * flat, with the marks of the call's tiles from left to right. No brand of
- * any system or meeting software is drawn (section 9.4).
+ * flat, with the marks of the call's tiles from left to right. `lit` is the
+ * mark of the tile whose speaker is talking; without it no tile is lit. No
+ * brand of any system or meeting software is drawn (section 9.4).
  */
-export const Desktop: React.FC<{readonly tiles: readonly string[]}> = ({tiles}) => (
+export const Desktop: React.FC<{
+  readonly tiles: readonly string[];
+  readonly lit?: string;
+}> = ({tiles, lit}) => (
   <AbsoluteFill>
     <MenuBar />
-    <CallWindow tiles={tiles} />
+    <CallWindow tiles={tiles} lit={lit} />
   </AbsoluteFill>
 );

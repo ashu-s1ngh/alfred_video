@@ -1,6 +1,7 @@
 import type React from 'react';
 import {Composition, Folder} from 'remotion';
 import {DURATION, FPS} from '../timeline';
+import {Styleframe02} from './Styleframe02';
 import {Styleframe06} from './Styleframe06';
 import {Styleframe07} from './Styleframe07';
 import {Styleframe07Baseline} from './Styleframe07Baseline';
@@ -11,7 +12,16 @@ import {Styleframe11} from './Styleframe11';
 export const Styleframes: React.FC = () => {
   return (
     <Folder name="Styleframes">
-      {/* A <Composition> as the others are: it holds the rough cut's background. */}
+      {/* A <Composition> as the others are, though nothing in it reads the frame. */}
+      <Composition
+        id="Styleframe02"
+        component={Styleframe02}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1920}
+        height={1080}
+      />
+      {/* A <Composition> as the others are, though nothing in it reads the frame. */}
       <Composition
         id="Styleframe06"
         component={Styleframe06}

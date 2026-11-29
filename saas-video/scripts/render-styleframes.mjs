@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 // [composition id in src/styleframes/Styleframes.tsx, output file name]
 const STYLEFRAMES = [
+  ["Styleframe02", "shot02"],
   ["Styleframe06", "shot06"],
   ["Styleframe07Baseline", "shot07-baseline"],
   ["Styleframe07", "shot07"],

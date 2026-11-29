@@ -41,24 +41,40 @@ export const restingTip = (label: DrawnLabel, within = Infinity): Point => ({
 });
 
 /** The cursor with the point of its arrow at `tip`, in frame px. */
-export const RestingCursor: React.FC<{readonly tip: Point}> = ({tip}) => (
-  <svg
-    width={SIZE}
-    height={SIZE}
-    viewBox={`0 0 ${VIEW} ${VIEW}`}
-    style={{
-      position: 'absolute',
-      left: tip.x - (TIP.x * SIZE) / VIEW,
-      top: tip.y - (TIP.y * SIZE) / VIEW,
-      filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.6))',
-    }}
-  >
-    <path
-      d={`M${TIP.x} ${TIP.y}l${WING} 9.2-6.9 1.6-3.6 6.4z`}
-      fill={C.strong}
-      stroke={C.pill}
-      strokeWidth={STROKE}
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+export const RestingCursor: React.FC<{readonly tip: Point}> = ({tip}) => {
+  // Where the drawing's corner belongs, in frame px: rarely a whole pixel.
+  const x = tip.x - (TIP.x * SIZE) / VIEW;
+  const y = tip.y - (TIP.y * SIZE) / VIEW;
+
+  // Chrome draws an absolutely placed svg's box at whole pixels, so the box
+  // is put on the whole pixel and the rest of the way, under one pixel, is
+  // carried by the path inside it, in the units of the drawing. The arrow
+  // has more than a pixel of room in its box on every side.
+  const left = Math.floor(x);
+  const top = Math.floor(y);
+  const dx = ((x - left) * VIEW) / SIZE;
+  const dy = ((y - top) * VIEW) / SIZE;
+
+  return (
+    <svg
+      width={SIZE}
+      height={SIZE}
+      viewBox={`0 0 ${VIEW} ${VIEW}`}
+      style={{
+        position: 'absolute',
+        left,
+        top,
+        filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.6))',
+      }}
+    >
+      <path
+        d={`M${TIP.x} ${TIP.y}l${WING} 9.2-6.9 1.6-3.6 6.4z`}
+        transform={`translate(${dx} ${dy})`}
+        fill={C.strong}
+        stroke={C.pill}
+        strokeWidth={STROKE}
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};

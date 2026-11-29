@@ -15,7 +15,7 @@ import {RestingCursor, restingTip} from './RestingCursor';
 
 // The film's shot 06 (0:14.0-0:18.0), "Where it lives": layout T4, the
 // desktop the pill is found at the top of, and the panel the pill has opened
-// into, at 3.35 s, inside the shot's 3.3-3.4 s hold: Start Listening was
+// into, at 3.35 s, inside the shot's 3.3-4.0 s hold: Start Listening was
 // pressed at 2.8 s and the client began to speak at 3.0 s. The desktop is at
 // its full size and flat; the panel is at the shot's 0.7 and flat too
 // (section 9.3). The caption stands on the ground at the right of the panel,

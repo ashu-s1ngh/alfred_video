@@ -44,6 +44,8 @@ const Blob: React.FC<{
  * the emerald light behind the panel; without it there is none. `moodAt`
  * puts the first light's center there and not where the drift has it, and
  * `moodAlone` draws that light without the blue one and the white one.
+ * `vignette` is the black at the vignette's outer ellipse, 0 to 1 (brief
+ * section 9.5): 0.55 where no shot deepens it.
  */
 export const Ground: React.FC<{
   readonly drift: number;
@@ -51,7 +53,8 @@ export const Ground: React.FC<{
   readonly light?: GroundLight;
   readonly moodAt?: {readonly x: number; readonly y: number};
   readonly moodAlone?: boolean;
-}> = ({drift, mood, light, moodAt, moodAlone = false}) => (
+  readonly vignette?: number;
+}> = ({drift, mood, light, moodAt, moodAlone = false, vignette = 0.55}) => (
   <AbsoluteFill style={{backgroundColor: C.bg, overflow: 'hidden'}}>
     <Blob
       x={moodAt ? moodAt.x : 960 + Math.sin(drift / 110) * 420}
@@ -91,7 +94,7 @@ export const Ground: React.FC<{
     <AbsoluteFill
       style={{
         backgroundImage:
-          'radial-gradient(ellipse 85% 85% at 50% 50%, transparent 55%, rgba(0,0,0,0.55) 100%)',
+          `radial-gradient(ellipse 85% 85% at 50% 50%, transparent 55%, rgba(0,0,0,${vignette}) 100%)`,
       }}
     />
   </AbsoluteFill>

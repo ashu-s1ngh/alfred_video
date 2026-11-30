@@ -1,6 +1,6 @@
 # Owner preferences
 
-Every standing preference the owner has given, in one place. They apply to the main conversation and to every agent it briefs. When the owner changes one, the line that says it is rewritten here; nothing is added beside it. Last updated 2026-11-29.
+Every standing preference the owner has given, in one place. They apply to the main conversation and to every agent it briefs. When the owner changes one, the line that says it is rewritten here; nothing is added beside it. Last updated 2026-11-30.
 
 ## Replies
 
@@ -47,6 +47,7 @@ Every standing preference the owner has given, in one place. They apply to the m
 ## Workspace
 
 - Work strictly inside the repository root. Nothing outside it is read or created; temporary files (`TMPDIR`) and caches stay inside it too.
+- Stay in this folder only, at any cost, and never get out of it (set 2026-11-30). No other project, checkout, chat or folder of any kind is read, listed, searched, written to or run in, by the main conversation or by the agents, with no exceptions. The only things that come in from outside are the packages a setup the owner asked for installs into this folder.
 
 ## Tests
 

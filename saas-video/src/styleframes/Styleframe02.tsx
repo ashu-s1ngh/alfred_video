@@ -12,7 +12,7 @@ import {
   OPENING_GROUND,
 } from './opening/tokens';
 import {vignetteAt} from './opening/vignette';
-import {LABEL, NOTE_LONG, NOTE_SHORT, QUESTION_LINES, TAB} from './opening/words';
+import {LABEL, NOTE_LONG, NOTE_SHORT, QUESTION_LINES, SPEAKER, TAB} from './opening/words';
 
 // The film's shot 02 (0:03.0-0:06.0), "The silence": layout T1 in the amber
 // act, at 2.5 s. The frame that shots 01 and 02 share: the ground with its
@@ -26,9 +26,6 @@ import {LABEL, NOTE_LONG, NOTE_SHORT, QUESTION_LINES, TAB} from './opening/words
 // The still's time, in seconds into the shot: the ground's drift in
 // opening/tokens.ts is the same moment.
 const AT = 2.5;
-
-// Whose turn the row under the question is.
-const SPEAKER = 'You:';
 
 // How strongly this shot shows the three fragments.
 const STRENGTH = FRAGMENT_STRENGTH.shot02;

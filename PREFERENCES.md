@@ -4,13 +4,17 @@ Every standing preference the owner has given, in one place. They apply to the m
 
 ## Replies
 
-- Concise explanations and short replies: under 5 bullets.
-- Every reply ends by saying what is next, so the owner never has to ask. It goes in its own named section at the very end of the reply ("Next"), never mixed into the body, and names the next tasks for each agent and anything waiting on the owner.
+- Replies are one-liners only (set 2026-11-30): one short sentence, the result first and then what is next, with no bullets, cards or sections. The detail goes in the journal and the todo checklist.
+- Every reply says what is next, so the owner never has to ask: at the end of the one line, naming the next task for each agent and anything waiting on the owner.
 - The tasks for the two lanes are named in a few words each, wherever they are named to the owner (when a round starts, in the report, in "Next"), never as whole lines, so that they can be read quickly (set 2026-11-29). The detail is in the todo checklist.
 - "Next" is information only. It is not a promise and not an offer: nothing in it is started until the owner says so, and it does not count when the owner asks whether any promises are left.
 - No offers of future actions.
-- A real promise (something already committed to that is still undone) goes in its own named section at the very end of the reply ("Promises"), separate from "Next".
-- A setup turn edits no source code and ends with a 3-bullet next-steps list only.
+- A real promise (something already committed to that is still undone) is named as a promise at the very end of the reply, apart from what is next.
+- A setup turn edits no source code and its reply is one line too.
+
+## Scope
+
+- Only the video is worked on (set 2026-11-30): the launch film in `saas-video/`, its brief, its stills and its checklist, with the journal and the root documents kept current for it. The application itself (`core/`, `ui/`, `features/`, `context/`, `design/`, `main.py`, `tests/`) is not worked on: nothing in it is changed, and no task on it is given to an agent or taken from the root checklist, until the owner says otherwise. Its test suite is still run, as a check that nothing of it changed.
 
 ## Task splitting
 

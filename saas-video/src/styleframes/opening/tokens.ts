@@ -59,17 +59,30 @@ export const QUESTION = {
 } as const;
 
 /**
+ * What stands behind shot 03's line (sections 9.3 and 9.5; shot 03's Seen
+ * and Motion lines): at 30% of its full strength over what is behind it,
+ * and blurred by 6 px, the blur's standard deviation as CSS has it. The
+ * ground is none of it, and the `You:` row is none of it.
+ */
+export const BEHIND_LINE = {strength: 0.3, blur: 6} as const;
+
+/**
  * Shot 03's line (section 9.2, `Hero line (centered)`: Inter 700, 120-132 px,
- * -0.045em), on one line. Its place and its box are the still's choice, not
- * yet the brief's, which centers the block on y 520 and not this line.
+ * -0.045em), on one line. Its place and its box are the brief's (section
+ * 9.3): it stands in front of the block and is no part of it, placed in the
+ * frame by its box and not by its ink, as the block is.
  */
 export const COST_LINE = {
-  /** The center of its box: the block's, which it stands in front of. */
-  at: OPENING_CENTER,
-  // 120 px is shot 03's. Its box is 127 px high, y 456.5-583.5: the
-  // question's 140 to 132, to the whole pixel. Chrome draws the line as it
-  // does in a box at y 457-584, the half pixel rounded down the frame.
-  type: {size: 120, weight: 700, lineHeight: 127, tracking: '-0.045em', color: C.strong},
+  /**
+   * The center of its box: x 960, and y 553, the middle of the question's
+   * two lines (y 413-693), not the block's y 520 or the frame's 540.
+   */
+  at: {x: OPENING_CENTER.x, y: 553},
+  // 120 px is shot 03's. Its box is 128 px high, y 489-617: the question's
+  // 140 to 132 would be 127.3 px here, and an even height puts the box's
+  // edges and its center on whole pixels. One line, so the height sets
+  // nothing else.
+  type: {size: 120, weight: 700, lineHeight: 128, tracking: '-0.045em', color: C.strong},
 } as const;
 
 /**
@@ -167,8 +180,12 @@ export const FRAGMENT_NOTE_TURN = {
 /**
  * How strongly a shot shows the fragments, each as a whole, as a share of
  * full strength, which is the plate as it is set above (section 9.3).
- * Shot 02 has the three "soft": at 80%, with no blur.
+ * Shot 02 has the three "soft": at 80%, with no blur. Shot 03 has them at
+ * full strength inside the group behind its line, which is at 0.3
+ * (`BEHIND_LINE`), so that they end at 30% of full strength and not at a
+ * share of shot 02's share.
  */
 export const FRAGMENT_STRENGTH = {
   shot02: 0.8,
+  shot03: 1,
 } as const;

@@ -67,7 +67,7 @@ export const TabFragment: React.FC<{
   readonly at: Point;
   /** Its turn about that centre, in degrees, clockwise. */
   readonly turn: number;
-  /** Its share of full strength, 0 to 1. No shot has it at 1, so it is always given. */
+  /** Its share of full strength, 0 to 1. It is 1 only inside shot 03's dimmed group, so it is always given. */
   readonly strength: number;
   readonly children: string;
 }> = ({at, turn, strength, children}) => {
@@ -124,7 +124,7 @@ export const NoteFragment: React.FC<{
   readonly at: Point;
   /** Its turn about that centre, in degrees, clockwise. */
   readonly turn: number;
-  /** Its share of full strength, 0 to 1. No shot has it at 1, so it is always given. */
+  /** Its share of full strength, 0 to 1. It is 1 only inside shot 03's dimmed group, so it is always given. */
   readonly strength: number;
   readonly lines: readonly string[];
 }> = ({at, turn, strength, lines}) => {

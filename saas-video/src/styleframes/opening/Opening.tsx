@@ -1,7 +1,15 @@
 import type React from 'react';
 import {mono, sans} from '../../theme';
 import {WordLines} from '../WordLines';
-import {CALL_LABEL, COST_LINE, COUNTER_CHIP, OPENING_CENTER, QUESTION, YOU_ROW} from './tokens';
+import {
+  BEHIND_LINE,
+  CALL_LABEL,
+  COST_LINE,
+  COUNTER_CHIP,
+  OPENING_CENTER,
+  QUESTION,
+  YOU_ROW,
+} from './tokens';
 
 // Nothing here reads the frame: what moves in the film is a prop.
 
@@ -61,10 +69,11 @@ const CallLabel: React.FC<{readonly children: string}> = ({children}) => {
  * The opening's block (layout T1): the label's row and under it the
  * question on the lines given, each centered across the frame, and the two
  * as one block centered on y 520. Its place does not depend on what later
- * stands under it.
+ * stands under it. Without a label the row is not drawn and keeps its room,
+ * so that the question stands where it does under the row.
  */
 export const Opening: React.FC<{
-  readonly label: string;
+  readonly label?: string;
   readonly question: readonly string[];
 }> = ({label, question}) => {
   const {type, gap} = QUESTION;
@@ -82,7 +91,11 @@ export const Opening: React.FC<{
         fontFamily: sans,
       }}
     >
-      <CallLabel>{label}</CallLabel>
+      {label === undefined ? (
+        <div style={{height: CALL_LABEL.h}} />
+      ) : (
+        <CallLabel>{label}</CallLabel>
+      )}
       <div
         style={{
           marginTop: gap,
@@ -101,9 +114,31 @@ export const Opening: React.FC<{
 };
 
 /**
- * Shot 03's line: one line, set as the question is, centered across the
- * frame and by its box on the block's center. It is placed in the frame, in
- * front of the block, which does not move for it.
+ * What shot 03 has behind its line, as one group over the ground: dimmed
+ * and blurred together (section 9.5: the dim and the blur are on what
+ * stands on the ground, and the ground has neither).
+ */
+export const BehindLine: React.FC<{readonly children: React.ReactNode}> = ({children}) => (
+  <div
+    style={{
+      position: 'absolute',
+      left: 0,
+      top: 0,
+      width: 1920,
+      height: 1080,
+      opacity: BEHIND_LINE.strength,
+      filter: `blur(${BEHIND_LINE.blur}px)`,
+    }}
+  >
+    {children}
+  </div>
+);
+
+/**
+ * Shot 03's line: one line, set as the question is, centered by its box on
+ * x 960 and on y 553, the middle of the question's two lines (section 9.3).
+ * It is placed in the frame, in front of the block and no part of it, and
+ * the block does not move for it.
  */
 export const CostLine: React.FC<{readonly children: string}> = ({children}) => {
   const {at, type} = COST_LINE;

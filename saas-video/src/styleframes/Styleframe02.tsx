@@ -12,6 +12,7 @@ import {
   OPENING_GROUND,
 } from './opening/tokens';
 import {vignetteAt} from './opening/vignette';
+import {LABEL, NOTE_LONG, NOTE_SHORT, QUESTION_LINES, TAB} from './opening/words';
 
 // The film's shot 02 (0:03.0-0:06.0), "The silence": layout T1 in the amber
 // act, at 2.5 s. The frame that shots 01 and 02 share: the ground with its
@@ -26,22 +27,8 @@ import {vignetteAt} from './opening/vignette';
 // opening/tokens.ts is the same moment.
 const AT = 2.5;
 
-// Section 9.2 writes the label in capitals; it is set in them from these.
-const LABEL = 'Client · live call';
-
-// The client's question, in the quotation marks of speech and broken as the
-// rough cut has it (src/Hook.tsx).
-const QUESTION = ['“So… what would', 'this cost us?”'];
-
 // Whose turn the row under the question is.
 const SPEAKER = 'You:';
-
-// The name on the spreadsheet's tab, as written.
-const TAB = 'pricing-v7.xlsx';
-
-// The two notes, as written, on the lines they are broken into.
-const NOTE_LONG = ['what did we', 'quote last time?'];
-const NOTE_SHORT = ['margin??'];
 
 // How strongly this shot shows the three fragments.
 const STRENGTH = FRAGMENT_STRENGTH.shot02;
@@ -66,7 +53,7 @@ export const Styleframe02: React.FC = () => {
         strength={STRENGTH}
         lines={NOTE_SHORT}
       />
-      <Opening label={LABEL} question={QUESTION} />
+      <Opening label={LABEL} question={QUESTION_LINES} />
       <YouRow speaker={SPEAKER} caretLit={caretLit(AT)} counter={silenceCounter(AT)} />
     </AbsoluteFill>
   );

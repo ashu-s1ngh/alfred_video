@@ -69,11 +69,10 @@ const CallLabel: React.FC<{readonly children: string}> = ({children}) => {
  * The opening's block (layout T1): the label's row and under it the
  * question on the lines given, each centered across the frame, and the two
  * as one block centered on y 520. Its place does not depend on what later
- * stands under it. Without a label the row is not drawn and keeps its room,
- * so that the question stands where it does under the row.
+ * stands under it.
  */
 export const Opening: React.FC<{
-  readonly label?: string;
+  readonly label: string;
   readonly question: readonly string[];
 }> = ({label, question}) => {
   const {type, gap} = QUESTION;
@@ -91,11 +90,7 @@ export const Opening: React.FC<{
         fontFamily: sans,
       }}
     >
-      {label === undefined ? (
-        <div style={{height: CALL_LABEL.h}} />
-      ) : (
-        <CallLabel>{label}</CallLabel>
-      )}
+      <CallLabel>{label}</CallLabel>
       <div
         style={{
           marginTop: gap,

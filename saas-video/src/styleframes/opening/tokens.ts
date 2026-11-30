@@ -22,6 +22,9 @@ export const OPENING_GROUND = {
   moodAlone: true,
 } as const;
 
+/** The grid's drift in shot 03's still: the film's frame at that shot's 1.0 s (0:07.0 at 30 fps). */
+export const OPENING_DRIFT_SHOT03 = 210;
+
 /** The line the block of label and question is centered on (layout T1). */
 export const OPENING_CENTER = {x: 960, y: 520};
 
@@ -53,6 +56,20 @@ export const QUESTION = {
   // 132 px is shot 01's. The lines are 140 px apart: the rough cut's 1.06,
   // to the whole pixel.
   type: {size: 132, weight: 700, lineHeight: 140, tracking: '-0.045em', color: C.strong},
+} as const;
+
+/**
+ * Shot 03's line (section 9.2, `Hero line (centered)`: Inter 700, 120-132 px,
+ * -0.045em), on one line. Its place and its box are the still's choice, not
+ * yet the brief's, which centers the block on y 520 and not this line.
+ */
+export const COST_LINE = {
+  /** The center of its box: the block's, which it stands in front of. */
+  at: OPENING_CENTER,
+  // 120 px is shot 03's. Its box is 127 px high, y 456.5-583.5: the
+  // question's 140 to 132, to the whole pixel. Chrome draws the line as it
+  // does in a box at y 457-584, the half pixel rounded down the frame.
+  type: {size: 120, weight: 700, lineHeight: 127, tracking: '-0.045em', color: C.strong},
 } as const;
 
 /**

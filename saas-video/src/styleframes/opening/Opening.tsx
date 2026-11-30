@@ -1,7 +1,7 @@
 import type React from 'react';
 import {mono, sans} from '../../theme';
 import {WordLines} from '../WordLines';
-import {CALL_LABEL, COUNTER_CHIP, OPENING_CENTER, QUESTION, YOU_ROW} from './tokens';
+import {CALL_LABEL, COST_LINE, COUNTER_CHIP, OPENING_CENTER, QUESTION, YOU_ROW} from './tokens';
 
 // Nothing here reads the frame: what moves in the film is a prop.
 
@@ -96,6 +96,34 @@ export const Opening: React.FC<{
       >
         <WordLines lines={question} />
       </div>
+    </div>
+  );
+};
+
+/**
+ * Shot 03's line: one line, set as the question is, centered across the
+ * frame and by its box on the block's center. It is placed in the frame, in
+ * front of the block, which does not move for it.
+ */
+export const CostLine: React.FC<{readonly children: string}> = ({children}) => {
+  const {at, type} = COST_LINE;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: at.x - 960,
+        top: at.y - type.lineHeight / 2,
+        width: 1920,
+        textAlign: 'center',
+        fontFamily: sans,
+        fontSize: type.size,
+        fontWeight: type.weight,
+        lineHeight: `${type.lineHeight}px`,
+        letterSpacing: type.tracking,
+        color: type.color,
+      }}
+    >
+      <WordLines lines={[children]} />
     </div>
   );
 };

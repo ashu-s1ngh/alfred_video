@@ -91,12 +91,22 @@ export const TabFragment: React.FC<{
   );
 };
 
+// The right edge of a note's box, or its lower one, as it is drawn, and
+// `past` px beyond it, measured as a `clip-path` is: from the box as it is
+// laid out. A note is as wide as its words, a width with a fraction, and
+// `Placed` centres it on a whole pixel, so the edge is laid out between
+// pixels and drawn on the nearest whole one: half the box from its centre,
+// to the whole pixel.
+const drawnEnd = (past: number) => `calc(50% + round(50%, 1px) + ${past}px)`;
+
 // The cut of a note's lower right corner. The box is clipped along the
 // diagonal alone: the clip passes the box's other edges by 1 px, so that
-// they stay the box's own.
+// they stay the box's own. The diagonal is the drawn box's, as the cut's
+// line is.
 const cutClip = (cut: number) =>
-  `polygon(-1px -1px, calc(100% + 1px) -1px, calc(100% + 1px) calc(100% - ${cut + 1}px), ` +
-  `calc(100% - ${cut + 1}px) calc(100% + 1px), -1px calc(100% + 1px))`;
+  `polygon(-1px -1px, calc(100% + 1px) -1px, calc(100% + 1px) ${drawnEnd(-cut - 1)}, ` +
+  `${drawnEnd(1)} ${drawnEnd(-cut - 1)}, ${drawnEnd(-cut - 1)} ${drawnEnd(1)}, ` +
+  `${drawnEnd(-cut - 1)} calc(100% + 1px), -1px calc(100% + 1px))`;
 
 // The line along the cut: 1 px of the plate's line just inside the diagonal,
 // on a square twice the cut in the box's lower right corner, which the

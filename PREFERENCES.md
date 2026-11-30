@@ -6,6 +6,7 @@ Every standing preference the owner has given, in one place. They apply to the m
 
 - Concise explanations and short replies: under 5 bullets.
 - Every reply ends by saying what is next, so the owner never has to ask. It goes in its own named section at the very end of the reply ("Next"), never mixed into the body, and names the next tasks for each agent and anything waiting on the owner.
+- The tasks for the two lanes are named in a few words each, wherever they are named to the owner (when a round starts, in the report, in "Next"), never as whole lines, so that they can be read quickly (set 2026-11-29). The detail is in the todo checklist.
 - "Next" is information only. It is not a promise and not an offer: nothing in it is started until the owner says so, and it does not count when the owner asks whether any promises are left.
 - No offers of future actions.
 - A real promise (something already committed to that is still undone) goes in its own named section at the very end of the reply ("Promises"), separate from "Next".

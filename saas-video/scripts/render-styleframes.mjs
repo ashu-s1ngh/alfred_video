@@ -11,6 +11,7 @@ const STYLEFRAMES = [
   ["Styleframe07", "shot07"],
   ["Styleframe08", "shot08"],
   ["Styleframe11", "shot11"],
+  ["Styleframe14", "shot14"],
 ];
 
 const root = fileURLToPath(new URL("..", import.meta.url));

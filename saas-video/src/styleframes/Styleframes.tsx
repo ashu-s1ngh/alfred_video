@@ -8,6 +8,7 @@ import {Styleframe07} from './Styleframe07';
 import {Styleframe07Baseline} from './Styleframe07Baseline';
 import {Styleframe08} from './Styleframe08';
 import {Styleframe11} from './Styleframe11';
+import {Styleframe14} from './Styleframe14';
 
 // Each id here also needs a line in scripts/render-styleframes.mjs.
 export const Styleframes: React.FC = () => {
@@ -72,6 +73,14 @@ export const Styleframes: React.FC = () => {
       <Composition
         id="Styleframe11"
         component={Styleframe11}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Styleframe14"
+        component={Styleframe14}
         durationInFrames={DURATION}
         fps={FPS}
         width={1920}

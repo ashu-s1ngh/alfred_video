@@ -25,6 +25,9 @@ export const OPENING_GROUND = {
 /** The grid's drift in shot 03's still: the film's frame at that shot's 1.0 s (0:07.0 at 30 fps). */
 export const OPENING_DRIFT_SHOT03 = 210;
 
+/** The grid's drift in shot 14's still: the film's frame at that shot's 4.0 s (0:52.0 at 30 fps). */
+export const OPENING_DRIFT_SHOT14 = 1560;
+
 /** The line the block of label and question is centered on (layout T1). */
 export const OPENING_CENTER = {x: 960, y: 520};
 
@@ -34,9 +37,10 @@ export const CALL_LABEL = {
   h: 30,
   /** Between the dot and the label, and between the label and the waveform. */
   gap: 16,
+  /** The row's color in the amber act: the dot's, its glow's and the waveform's bars'. */
+  color: C.amber,
   dot: {
     size: 11,
-    color: C.amber,
     // A still shows a dot at the top of its pulse, as the panel's is shown.
     glow: 16,
   },
@@ -46,7 +50,7 @@ export const CALL_LABEL = {
   type: {size: 23, weight: 500, tracking: '0.16em', color: C.muted},
   // The rough cut's sixteen bars with nothing spoken: each as high as it is
   // wide, at the strength its least height has there (0.45 + 0.55 x 0.12).
-  wave: {bars: 16, bar: 4, gap: 4, color: C.amber, opacity: 0.516},
+  wave: {bars: 16, bar: 4, gap: 4, opacity: 0.516},
 } as const;
 
 /** The question (section 9.2, `Hero line (centered)`: Inter 700, 120-132 px, -0.045em, two lines). */

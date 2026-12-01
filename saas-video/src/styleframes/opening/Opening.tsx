@@ -14,8 +14,8 @@ import {
 // Nothing here reads the frame: what moves in the film is a prop.
 
 /** The client's voice as bars. With nothing spoken every bar is at its least, a flat dotted line. */
-const FlatWaveform: React.FC = () => {
-  const {bars, bar, gap, color, opacity} = CALL_LABEL.wave;
+const FlatWaveform: React.FC<{readonly color: string}> = ({color}) => {
+  const {bars, bar, gap, opacity} = CALL_LABEL.wave;
   return (
     <span style={{display: 'inline-flex', alignItems: 'center', gap}}>
       {Array.from({length: bars}, (_, i) => (
@@ -28,8 +28,8 @@ const FlatWaveform: React.FC = () => {
   );
 };
 
-/** The row over the question: who is speaking, and their voice. */
-const CallLabel: React.FC<{readonly children: string}> = ({children}) => {
+/** The row over the question: who is speaking, and their voice. The dot, its glow and the bars are in `color`. */
+const CallLabel: React.FC<{readonly color: string; readonly children: string}> = ({color, children}) => {
   const {h, gap, dot, type} = CALL_LABEL;
   return (
     <div style={{height: h, display: 'flex', alignItems: 'center', gap}}>
@@ -39,8 +39,8 @@ const CallLabel: React.FC<{readonly children: string}> = ({children}) => {
           width: dot.size,
           height: dot.size,
           borderRadius: dot.size,
-          backgroundColor: dot.color,
-          boxShadow: `0 0 ${dot.glow}px ${dot.color}`,
+          backgroundColor: color,
+          boxShadow: `0 0 ${dot.glow}px ${color}`,
         }}
       />
       <span
@@ -60,7 +60,7 @@ const CallLabel: React.FC<{readonly children: string}> = ({children}) => {
       >
         {children}
       </span>
-      <FlatWaveform />
+      <FlatWaveform color={color} />
     </div>
   );
 };
@@ -74,7 +74,9 @@ const CallLabel: React.FC<{readonly children: string}> = ({children}) => {
 export const Opening: React.FC<{
   readonly label: string;
   readonly question: readonly string[];
-}> = ({label, question}) => {
+  /** The label row's color: its dot, the dot's glow and the waveform's bars take it, and the label's words do not. The amber act's where none is given. */
+  readonly labelRowColor?: string;
+}> = ({label, question, labelRowColor = CALL_LABEL.color}) => {
   const {type, gap} = QUESTION;
   const height = CALL_LABEL.h + gap + question.length * type.lineHeight;
   return (
@@ -90,7 +92,7 @@ export const Opening: React.FC<{
         fontFamily: sans,
       }}
     >
-      <CallLabel>{label}</CallLabel>
+      <CallLabel color={labelRowColor}>{label}</CallLabel>
       <div
         style={{
           marginTop: gap,

@@ -1,7 +1,8 @@
 import {C} from '../../theme';
 
 // The film's opening, shots 01 to 03 (0:00-0:08): layout T1, centered type,
-// in the amber act. The brief sets the words, the hero line's row and the
+// in the amber act, and what shot 14, which repeats its frame, adds to it:
+// its grid's drift, its answer's color and the pill. The brief sets the words, the hero line's row and the
 // label's row of its type table (section 9.2), the amber (9.1), the
 // block's center, y 520, and the `You:` row under the block (9.3). Every
 // other measure here is the still's, most of them the rough cut's opening
@@ -30,6 +31,23 @@ export const OPENING_DRIFT_SHOT14 = 1560;
 
 /** The line the block of label and question is centered on (layout T1). */
 export const OPENING_CENTER = {x: 960, y: 520};
+
+/**
+ * The pill at rest in layout T1 (sections 9.1 and 9.3), at the film's full
+ * scale: a capsule whose ends are half circles, opaque, with a closed 1 px
+ * line of the stronger hairline inside its box. Its box is x 800-1120,
+ * y 236-296. The rough cut's shadow, glow and inner top line are not the
+ * film's.
+ */
+export const PILL = {
+  x: OPENING_CENTER.x,
+  top: 236,
+  w: 320,
+  h: 60,
+  radius: 30,
+  fill: C.pill,
+  line: C.lineStrong,
+} as const;
 
 /** The row over the question: a dot, the label and the waveform, centered as one. */
 export const CALL_LABEL = {
@@ -103,12 +121,39 @@ export const YOU_ROW = {
   // Section 9.2, `Supporting line`: Inter 400 at 36 px, tracking -0.015em;
   // muted, as section 9.3 has it.
   type: {size: 36, weight: 400, tracking: '-0.015em', color: C.muted},
-  /** From `You:` to the caret: a word space, to the whole pixel. */
+  /**
+   * From `You:` to the caret: a word space, to the whole pixel. In shot 14
+   * the answer's box begins there, where the caret stood.
+   */
   caretGap: 10,
   /** From the caret to the chip: the label row's 16 px and half as much again. */
   chipGap: 24,
   // A bar with square ends, y 757-797, in the question's color.
   caret: {w: 4, h: 40, color: C.strong},
+  // Shot 14's answer has the row's type and not its muted: the seller's
+  // own speech, in the question's color.
+  answerColor: C.strong,
+} as const;
+
+/**
+ * The tick after shot 14's answer (section 9.3): one stroke of two straight
+ * legs that meet at a right angle, each at 45 degrees to the line. `short`
+ * and `long` are what each leg runs, across and up or down alike, along the
+ * stroke's middle; the stroke's round ends and corner add half its width on
+ * every side, so the ink is 30 px by 22 px. Flat, at full strength.
+ */
+export const TICK = {
+  short: 8,
+  long: 18,
+  stroke: 4,
+  color: C.emerald,
+  /**
+   * From the right edge of the answer's box to the tick's ink: the 16 px
+   * from the closing mark's last ink to the tick's first, and what the face
+   * leaves after the mark, which is nothing to the pixel: as painted, the
+   * box ends where the mark's ink does.
+   */
+  afterAnswer: 16,
 } as const;
 
 /**
